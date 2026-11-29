@@ -618,7 +618,7 @@ function chatTocable(){
 /* ===== z26: enlace de respaldo visible "Abrir calendario" dentro de la ventana flotante de citas ===== */
 (function(){
  if(window.__z26)return;window.__z26=1;
- var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
+ var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP?hl=es';
  function pon(){
   var caja=document.querySelector('#cal-flot .cal-caja');
   if(!caja||caja.querySelector('.cal-resp'))return;
@@ -631,4 +631,17 @@ function chatTocable(){
  }
  new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});
  pon();
+})();
+
+
+/* ===== z27: el calendario de citas siempre en español (parametro hl=es en la ventana flotante) ===== */
+(function(){
+ if(window.__z27)return;window.__z27=1;
+ function es(){
+  var f=document.querySelector('#cal-flot iframe');
+  if(!f||!f.src||f.src.indexOf('hl=es')>=0)return;
+  f.src=f.src+(f.src.indexOf('?')<0?'?':'&')+'hl=es';
+ }
+ new MutationObserver(es).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class']});
+ setInterval(es,700);
 })();
