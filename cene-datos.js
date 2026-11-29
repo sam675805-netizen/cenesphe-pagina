@@ -430,6 +430,58 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    miniDrag(mini);
   }
  }
+
+/* ===== Chat tocable: botones de estudios y promociones (Sam 2026-11-29) ===== */
+function chatTocable(){
+ var msgs=document.getElementById('chat-msgs');if(!msgs)return;
+ if(!document.getElementById('chat-toc-css')){var st=document.createElement('style');st.id='chat-toc-css';
+  st.textContent='.toc-label{font-size:.75rem;color:#5a6b80;margin-top:8px}.chips-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip-toc{background:#eef4fb;border:1px solid #cfdeef;color:#123a75;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit}.chip-toc:active{transform:scale(.95)}.chip-toc.sel{background:#1b4f9c;color:#fff;border-color:#1b4f9c}.toc-acc{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}.chip-gen{background:#1b4f9c;color:#fff;border:1px solid #1b4f9c;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}.chip-gen[disabled]{opacity:.45;cursor:default}';
+  document.head.appendChild(st)}
+ if(msgs.__tocRet)return;msgs.__tocRet=1;
+ var COM=[['Biometría Hemática','BH','Biometría Hemática Completa'],['Glucosa','GLUC','Glucosa Sérica'],['Química Sanguínea','QS7','Química Sanguínea 7'],['Examen General de Orina','EGO','Examen General de Orina'],['Perfil de Lípidos','PL1','Perfil de Lípidos 1'],['Perfil Tiroideo','PT1','Perfil Tiroideo 1'],['Prueba de embarazo','PE','Prueba de embarazo (HGC)'],['Urocultivo','UROC','Urocultivo Extendido'],['Grupo sanguíneo y Rh','GRUPO','Grupo sanguíneo y factor Rh'],['Tiempos de Coagulación','TCC','Tiempos de Coagulación'],['Antidoping','A3','Antidoping 3 elementos'],['Perfil Hepático','PFH','Perfil Hepático Completo']];
+ function esc2(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function enviar(txt){var inp=document.getElementById('chat-input'),fm=document.getElementById('chat-form');if(!inp||!fm)return;inp.value=txt;if(fm.requestSubmit)fm.requestSubmit();else fm.dispatchEvent(new Event('submit',{cancelable:true}))}
+ function estDe(c){var D=window.CENE_DATOS;return(D.est||[]).filter(function(e){return String(e.c)===c})[0]}
+ function promoFicha(c){
+  var e=estDe(c);if(!e)return;
+  var p=e.p&&e.p.mxn!=null?'$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?' (promoción; la química confirma la vigencia)':''):'por confirmar con el laboratorio';
+  var t='🎉 <b>'+esc2(e.n)+'</b><br>💰 <b>Precio:</b> '+esc2(p);
+  if(e.pr&&e.pr.t)t+='<br>📋 <b>Preparación:</b> '+esc2(e.pr.t);else t+='<br>📋 <b>Preparación:</b> te la indica la química al agendar.';
+  if(e.m)t+='<br>🧪 <b>Muestra:</b> '+esc2(e.m);
+  t+='<br>⏱ <b>Entrega:</b> '+(e.en?esc2(e.en):'el tiempo lo confirma la química; no te prometo fecha.');
+  var d=document.createElement('div');d.className='msg bot';
+  d.innerHTML=t+'<div class="chips-toc"><button type="button" class="chip-toc" data-cmd="cart:add:'+esc2(c)+'">🛒 Agregar al carrito</button><button type="button" class="chip-toc" data-toc-pres="'+esc2(e.n)+'">📋 Generar presupuesto</button><button type="button" class="chip-toc" data-cmd="menu">🏠 Menú</button></div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+ msgs.addEventListener('click',function(ev){
+  var sel=ev.target.closest('[data-toc-sel]');
+  if(sel){sel.classList.toggle('sel');var wrap=sel.closest('.chips-toc');var n=wrap?wrap.querySelectorAll('[data-toc-sel].sel').length:0;var g=wrap&&wrap.parentElement.querySelector('[data-toc-gen]');if(g){g.textContent='🧮 Generar presupuesto ('+n+')';if(n)g.removeAttribute('disabled');else g.setAttribute('disabled','')}return}
+  var gen=ev.target.closest('[data-toc-gen]');
+  if(gen){var wrap2=gen.closest('.msg');var elegidos=[];(wrap2?wrap2.querySelectorAll('[data-toc-sel].sel'):[]).forEach(function(b){elegidos.push(b.getAttribute('data-toc-nom'))});if(elegidos.length)enviar('presupuesto de '+elegidos.join(', '));return}
+  var pr=ev.target.closest('[data-toc-promo]');
+  if(pr){promoFicha(pr.getAttribute('data-toc-promo'));return}
+  var ps=ev.target.closest('[data-toc-pres]');
+  if(ps){enviar('presupuesto de '+ps.getAttribute('data-toc-pres'));return}
+ });
+ function botonesComunes(cmd){var h='<div class="toc-label">O toca un estudio común:</div><div class="chips-toc">';COM.forEach(function(x){h+='<button type="button" class="chip-toc" data-cmd="'+cmd+x[1]+'">'+esc2(x[0])+'</button>'});return h+'</div>'}
+ function mejoraMsg(d){
+  if(d.__toc||d.className.indexOf('bot')<0)return;
+  var h=d.innerHTML;
+  if(h.indexOf('Escríbeme el nombre del estudio')>=0){d.__toc=1;d.insertAdjacentHTML('beforeend',botonesComunes('f:'))}
+  else if(h.indexOf('Escríbeme los estudios separados por comas')>=0){d.__toc=1;
+   var s='<div class="toc-label">O tócalos aquí (puedes elegir varios):</div><div class="chips-toc">';
+   COM.forEach(function(x){s+='<button type="button" class="chip-toc" data-toc-sel="'+x[1]+'" data-toc-nom="'+esc2(x[2])+'">'+esc2(x[0])+'</button>'});
+   s+='</div><div class="toc-acc"><button type="button" class="chip-gen" data-toc-gen disabled>🧮 Generar presupuesto (0)</button></div>';
+   d.insertAdjacentHTML('beforeend',s)}
+  else if(h.indexOf('🎉')>=0&&h.indexOf('<b>Promociones</b>')>=0&&h.indexOf('•')>=0){
+   d.__toc=1;
+   var PR=[['Prueba de embarazo','PE'],['Perfil coprológico','COPRL'],['Prueba de dengue','DENGD'],['Panel respiratorio','PRPCR'],['Panel viral','PVFT'],['Hemoglobina glucosilada (HbA1c)','HGL4']];
+   var s2='<div class="toc-label">Toca una promoción para ver sus datos:</div><div class="chips-toc">';
+   PR.forEach(function(x){s2+='<button type="button" class="chip-toc" data-toc-promo="'+x[1]+'">🎉 '+esc2(x[0])+'</button>'});
+   d.insertAdjacentHTML('beforeend',s2+'</div>')}
+ }
+ Array.prototype.forEach.call(msgs.children,function(d){mejoraMsg(d)});
+ new MutationObserver(function(muts){muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1){mejoraMsg(n)}})})}).observe(msgs,{childList:true});
+}
  var COMUNES=[['Biometría Hemática','biometría hemática'],['Glucosa','glucosa'],['Química Sanguínea','química sanguínea'],['Examen General de Orina','examen general de orina'],['Perfil de Lípidos','perfil de lípidos'],['Perfil Tiroideo','perfil tiroideo'],['Prueba de embarazo','prueba de embarazo'],['Urocultivo','urocultivo'],['Grupo sanguíneo y Rh','grupo sanguíneo'],['Tiempos de Coagulación','tiempos de coagulación'],['Antidoping','antidoping'],['Perfil Hepático','perfil hepático']];
  function leeUso(){try{return JSON.parse(localStorage.getItem('cene-uso')||'{}')}catch(e){return{}}}
  function subeUso(k){var u=leeUso();u[k]=(u[k]||0)+1;try{localStorage.setItem('cene-uso',JSON.stringify(u))}catch(e){}}
@@ -521,7 +573,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  },true);
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
-  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300);setTimeout(promoFix,400);miniMejora();setInterval(miniMejora,2000)}
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300);setTimeout(promoFix,400);miniMejora();setInterval(miniMejora,2000);chatTocable();setTimeout(chatTocable,1200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
