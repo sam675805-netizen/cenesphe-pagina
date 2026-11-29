@@ -35,7 +35,10 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   +'.cf2-ag{display:inline-block;margin:9px 6px 0 0;background:#0b5ea8;color:#fff;border:none;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit}'
   +'.cf2-cta{display:inline-block;margin-top:9px;background:#25D366;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;text-decoration:none}'
   +'.cf2-vermas{margin:18px auto 0;display:block;border:2px solid #d4e2ee;background:#fff;border-radius:999px;padding:9px 22px;font-weight:700;color:#40566c;cursor:pointer;font-family:inherit;font-size:.9rem}'
-  +'.cf2-cuenta{text-align:center;font-size:.82rem;color:var(--gris);margin-top:14px}';
+  +'.cf2-cuenta{text-align:center;font-size:.82rem;color:var(--gris);margin-top:14px}'
+  +'@media(max-width:760px){#catalogo .tab-panel{padding:14px 10px}#catalogo .tab-panel .chips{gap:6px}#catalogo .tab-panel .chip{padding:6px 12px;font-size:.8rem;line-height:1.25}'
+  +'.cf2-subchips{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:10px;padding:2px 2px 8px;max-width:100%}.cf2-subchips::-webkit-scrollbar{display:none}.cf2-subchips .chip{flex:none;white-space:nowrap}'
+  +'.cf2-grid{gap:8px;margin-top:10px}.cf2-card{padding:10px 12px;border-radius:12px}.cf2-nom{font-size:.92rem}.cf2-busca{padding:11px 16px;font-size:.95rem;margin-bottom:12px}}';
   document.head.appendChild(st);
   function tarjeta(e){
    var p=precioDe(e);
@@ -93,7 +96,8 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var subcats={};arr.forEach(function(e){var c=e.cat||'OTROS';subcats[c]=(subcats[c]||0)+1});
    var chipsViejos=panel.querySelector('.chips');
    var sub=document.createElement('div');sub.className='chips cf2-subchips';
-   sub.innerHTML='<button type="button" class="chip cf2-chip activa" data-c="">Todas ('+arr.length+')</button>'
+   var TL={sangre:'Sangre',orina:'Orina y cultivos',pruebas:'Pruebas',paquetes:'Paquetes'};
+   sub.innerHTML='<button type="button" class="chip cf2-chip" data-c="*">Todas ('+total+')</button><button type="button" class="chip cf2-chip activa" data-c="">'+(TL[tab]||'Esta pestaña')+' ('+arr.length+')</button>'
     +Object.keys(subcats).sort().map(function(c){return '<button type="button" class="chip cf2-chip" data-c="'+esc(c)+'">'+esc(titulo(c))+' ('+subcats[c]+')</button>'}).join('');
    chipsViejos.parentElement.insertBefore(sub,chipsViejos.nextSibling);
    grids[tab]=montaGrid(panel,arr);
@@ -105,7 +109,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
      var activo=v.classList.contains('activa');
      viejos.forEach(function(x){x.classList.remove('activa')});
      sub.querySelectorAll('.cf2-chip').forEach(function(x){x.classList.remove('activa')});
-     if(activo){sub.querySelector('.cf2-chip').classList.add('activa');grids[tab].pinta(arr);return}
+     if(activo){sub.querySelector('[data-c=""]').classList.add('activa');grids[tab].pinta(arr);return}
      v.classList.add('activa');
      var q=QV[nz(v.textContent)]||nz(v.textContent);
      grids[tab].pinta(est.filter(function(e){return nz((e.n||'')+' '+(e.a||[]).join(' ')+' '+(e.c||'')+' '+(e.cat||'')).indexOf(q)>=0}));
@@ -118,7 +122,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     var b=ev.target.closest('.cf2-chip');if(!b)return;
     sub.querySelectorAll('.cf2-chip').forEach(function(x){x.classList.remove('activa')});b.classList.add('activa');
     var c=b.getAttribute('data-c');
-    grids[tab].pinta(c?arr.filter(function(e){return (e.cat||'OTROS')===c}):arr);
+    grids[tab].pinta(c==='*'?est:(c?arr.filter(function(e){return (e.cat||'OTROS')===c}):arr));
    });
   });
   var panelRes=document.createElement('div');panelRes.className='tab-panel';panelRes.id='tab-resultados';panelRes.style.display='none';
