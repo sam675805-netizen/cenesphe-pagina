@@ -894,7 +894,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129z27"></script>
+<script src="cene-datos.js?v=20261129z28"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1063,7 +1063,7 @@ function unico(r){if(!r.length)return null;var t=r[0];if(t.nm===100||t.s===95)re
 function grupo(q){var g=D.grupos||{},qq=toks(q).join(' ');if(!qq)return null;var out=null;Object.keys(g).forEach(function(k){if(norm(k.replace(/\(propuesta\)/i,'')).replace(/\b(de|la|el)\b/g,'').replace(/\s+/g,' ').trim()===qq)out={n:k.replace(/\s*\(propuesta\)/i,''),g:g[k]}});return out}
 function cats(){var o=[];D.est.forEach(function(e){if(o.indexOf(e.cat)<0)o.push(e.cat)});return o}
 
-var WA_SAM='529583123986';
+var WA_SAM='529516516815';
 var CAL_URL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
 var MAPS_URL='https://maps.app.goo.gl/P8hjCZTjE975R2tL8';
 function waLink(texto){return 'https://wa.me/'+WA_SAM+'?text='+encodeURIComponent(texto)}
