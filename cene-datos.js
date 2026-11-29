@@ -628,7 +628,8 @@ function chatTocable(){
   if(inN)inN.className='';if(inT)inT.className='';if(er)er.textContent='';
   guarda(n,t);
   var hr=a.href,i=hr.indexOf('?text='),tx='';try{tx=i>=0?decodeURIComponent(hr.slice(i+6)):''}catch(e){tx=''}tx=tx.split('\nNombre:')[0];
-  tx+='\nNombre: '+n+'\nTeléfono: '+t;
+  tx=tx.replace(/^Hola, quiero cotizar:/,'Hola, quiero confirmar estos estudios y agendar mi cita por aquí:');
+  tx+='\nNombre: '+n+'\nTeléfono: '+t+'\n¿Qué día y hora tienen disponible?';
   a.href=hr.split('?')[0]+'?text='+encodeURIComponent(tx);
  },true);
  new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});pon();
