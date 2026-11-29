@@ -341,6 +341,25 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;
     var w=g.children[0].getBoundingClientRect().width+14;g.scrollTo({left:ps*w,behavior:'smooth'})});
   })}
+ function promoFix(){
+  var track=document.getElementById('pc-track');if(!track||track.__pf)return;track.__pf=1;
+  function pasoT(){var sl=track.querySelector('.pc-slide');return sl?sl.offsetWidth+10:track.clientWidth}
+  function idxVideo(){var ch=track.children;for(var i=0;i<ch.length;i++){if(!ch[i].classList.contains('pc-clone')&&ch[i].querySelector('video'))return i}return -1}
+  function alInicio(){var i=idxVideo();if(i<0)return;track.style.scrollSnapType='none';track.scrollLeft=i*pasoT();setTimeout(function(){track.style.scrollSnapType=''},60)}
+  setTimeout(alInicio,600);setTimeout(alInicio,1500);setTimeout(alInicio,3000);
+  setInterval(function(){
+   var v0=track.querySelector('.pc-slide:not(.pc-clone) video');if(!v0||!v0.src)return;
+   track.querySelectorAll('.pc-clone video').forEach(function(cv){
+    if(!cv.src){cv.src=v0.src;cv.loop=true;cv.muted=true}
+    cv.removeAttribute('controls');
+    var box=cv.closest('.pc-videobox');var cg=box&&box.querySelector('.pc-vcargando');if(cg)cg.remove();
+   });
+   v0.removeAttribute('controls');
+   var rc=track.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)return;
+   var p=Math.round(track.scrollLeft/pasoT());var sl=track.children[p];var v=sl&&sl.querySelector('video');
+   if(v&&v.src&&v.paused){v.muted=true;v.loop=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+  },1500);
+ }
  var COMUNES=[['Biometría Hemática','biometría hemática'],['Glucosa','glucosa'],['Química Sanguínea','química sanguínea'],['Examen General de Orina','examen general de orina'],['Perfil de Lípidos','perfil de lípidos'],['Perfil Tiroideo','perfil tiroideo'],['Prueba de embarazo','prueba de embarazo'],['Urocultivo','urocultivo'],['Grupo sanguíneo y Rh','grupo sanguíneo'],['Tiempos de Coagulación','tiempos de coagulación'],['Antidoping','antidoping'],['Perfil Hepático','perfil hepático']];
  function leeUso(){try{return JSON.parse(localStorage.getItem('cene-uso')||'{}')}catch(e){return{}}}
  function subeUso(k){var u=leeUso();u[k]=(u[k]||0)+1;try{localStorage.setItem('cene-uso',JSON.stringify(u))}catch(e){}}
@@ -417,7 +436,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  },true);
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
-  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300)}
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300);setTimeout(promoFix,400)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
