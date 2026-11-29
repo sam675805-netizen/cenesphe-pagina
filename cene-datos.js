@@ -152,7 +152,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
 /* ===== Agenda en el chat: horarios para tocar, nombre y teléfono. Sin datos en el repositorio. ===== */
 (function(){
  var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
- var WA='529583123986';
+ var WA='529516516815';
  var DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
  var FLUJO=false; /* flujo de horarios DESACTIVADO: Agendar abre el calendario de Google de siempre. Activar solo si Sam lo pide y da la URL del Apps Script. */
  var st=null,lastQ=[],rs=null,pd=null;
@@ -644,4 +644,34 @@ function chatTocable(){
  }
  new MutationObserver(es).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class']});
  setInterval(es,700);
+})();
+
+
+/* ===== z28: el carrito pide nombre y teléfono (obligatorios) antes de enviar por WhatsApp ===== */
+(function(){
+ if(window.__z28)return;window.__z28=1;
+ function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
+ function guarda(n,t){try{var v=lee();v.nom=n;v.tel=t;localStorage.setItem('cene-pac',JSON.stringify(v))}catch(e){}}
+ function pon(){
+  var ac=document.querySelector('#cart-panel .cart-acciones');
+  if(!ac||document.getElementById('cart-dat'))return;
+  if(!document.getElementById('cart-dat-css')){var s=document.createElement('style');s.id='cart-dat-css';s.textContent='#cart-dat{padding:6px 14px 2px}#cart-dat label{display:block;font:600 12.5px system-ui,sans-serif;color:#0b2650;margin:6px 0 3px}#cart-dat input{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #b9cbe0;border-radius:10px;font-size:16px}#cart-dat input.mal{border-color:#d33}#cart-dat .cd-err{color:#c22;font:600 12.5px system-ui,sans-serif;min-height:16px;margin-top:5px}#cart-dat small{display:block;color:#56677d;font:12px system-ui,sans-serif;margin-top:4px}';document.head.appendChild(s)}
+  var p=lee(),d=document.createElement('div');d.id='cart-dat';
+  d.innerHTML='<label for="cd-nom">Tu nombre completo *</label><input id="cd-nom" type="text" autocomplete="name" placeholder="Nombre y apellido"><label for="cd-tel">Tu teléfono (10 dígitos) *</label><input id="cd-tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="9511234567"><div class="cd-err" id="cd-err"></div><small>Tus datos solo van en tu mensaje de WhatsApp; no se guardan en la página.</small>';
+  ac.parentNode.insertBefore(d,ac);
+  if(p.nom)d.querySelector('#cd-nom').value=p.nom;if(p.tel)d.querySelector('#cd-tel').value=p.tel;
+ }
+ document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('#cart-wa');if(!a)return;
+  var n=(document.getElementById('cd-nom')||{}).value||'',t=((document.getElementById('cd-tel')||{}).value||'').replace(/\D/g,''),er=document.getElementById('cd-err'),inN=document.getElementById('cd-nom'),inT=document.getElementById('cd-tel');
+  n=n.trim().replace(/\s+/g,' ');
+  var mal=[];if(n.length<3||n.indexOf(' ')<0)mal.push('tu nombre completo (nombre y apellido)');if(t.length!==10)mal.push('tu teléfono de 10 dígitos');
+  if(mal.length){ev.preventDefault();ev.stopImmediatePropagation();if(inN)inN.className=(n.length<3||n.indexOf(' ')<0)?'mal':'';if(inT)inT.className=t.length!==10?'mal':'';if(er)er.textContent='Falta '+mal.join(' y ')+'.';return}
+  if(inN)inN.className='';if(inT)inT.className='';if(er)er.textContent='';
+  guarda(n,t);
+  var hr=a.href,i=hr.indexOf('?text='),tx='';try{tx=i>=0?decodeURIComponent(hr.slice(i+6)):''}catch(e){tx=''}tx=tx.split('\nNombre:')[0];
+  tx+='\nNombre: '+n+'\nTeléfono: '+t;
+  a.href=hr.split('?')[0]+'?text='+encodeURIComponent(tx);
+ },true);
+ new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});pon();
 })();
