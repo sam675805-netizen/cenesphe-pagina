@@ -156,6 +156,9 @@
   .contacto-card:hover{transform:translateY(-5px)}
   .contacto-card h4{color:var(--azul-osc);margin-bottom:6px}
   .contacto-card p{color:var(--gris);font-size:.9rem;margin-bottom:14px}
+  .contacto-card .btn{margin:4px 2px}
+  button.btn{cursor:pointer;font-family:inherit;font-size:.98rem}
+  .canal-nota{font-size:.78rem;line-height:1.55;margin-top:10px}
   .contacto-card .btn{width:100%}
 
   /* ===== Footer ===== */
@@ -435,6 +438,8 @@
         <h4>Canal de WhatsApp</h4>
         <p>Promociones y consejos de salud</p>
         <a class="btn btn-azul" href="https://whatsapp.com/channel/0029VacxYf0FMqrQAluf0515" target="_blank" rel="noopener">Seguir canal</a>
+        <button class="btn btn-linea btn-copiar" id="btn-copiar-canal" type="button">Copiar enlace del canal</button>
+        <p class="canal-nota">Si tu WhatsApp no abre el canal directo: toca "Copiar enlace del canal", pégalo en cualquier chat de WhatsApp (puede ser contigo mismo) y ábrelo desde ahí. Para citas y cotizaciones usa el botón verde de WhatsApp, que funciona en todos los teléfonos.</p>
       </div>
       <div class="contacto-card">
         <h4>Facebook</h4>
@@ -489,7 +494,23 @@
   document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
     q.parentElement.classList.toggle('abierto');
   }));
+
+  // Copiar enlace del canal
+  const btnCopiar = document.getElementById('btn-copiar-canal');
+  if (btnCopiar) btnCopiar.addEventListener('click', async ()=>{
+    const url = 'https://whatsapp.com/channel/0029VacxYf0FMqrQAluf0515';
+    const listo = ()=>{ const t = btnCopiar.dataset.txt || btnCopiar.textContent; btnCopiar.dataset.txt = t; btnCopiar.textContent = '¡Enlace copiado!'; setTimeout(()=>btnCopiar.textContent = t, 2200); };
+    try { await navigator.clipboard.writeText(url); listo(); }
+    catch(e) {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); listo(); }
+      catch(_) { window.prompt('Copia el enlace del canal:', url); }
+      ta.remove();
+    }
+  });
 </script>
 
 </body>
-</html>
+                      </html>
