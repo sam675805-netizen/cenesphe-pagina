@@ -258,8 +258,6 @@
   .chat-form button{background:var(--verde-wa);border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
   .chat-form button svg{width:20px;height:20px;fill:#fff}
   @media(max-width:760px){.chat-flotante{width:52px;height:52px;left:14px;bottom:14px}.chat-flotante svg{width:26px;height:26px}.chat-panel{left:12px;right:12px;bottom:78px;width:auto}}
-  .chat-panel.mini .chat-msgs,.chat-panel.mini .chat-form{display:none}
-  .chat-panel.mini{cursor:pointer}
   .flash-seccion{animation:flashSeccion 2.6s ease}
   @keyframes flashSeccion{0%,55%{outline:4px solid var(--teal);outline-offset:5px}100%{outline:4px solid transparent;outline-offset:5px}}
   .pc-media{width:100%;border-radius:10px;margin-bottom:10px;display:block;background:#0b2650}
@@ -664,7 +662,7 @@
 
 </script>
 
-<script src="cene-datos.js"></script>
+<script src="cene-datos.js?v=20261129a"></script>
 <script>
 /* ===== Asistente CENESPHE (determinista, portado del Sistema CENESPHE: capa MA62 + paquete de conocimiento) ===== */
 (function(){
@@ -694,12 +692,12 @@ var fab=document.getElementById('chat-fab'),panel=document.getElementById('chat-
 
 function irSeccion(id,resaltar){
  var sec=document.getElementById(id);if(!sec)return;
- if(window.innerWidth<=760){panel.classList.add('mini')}
+ if(window.innerWidth<=760){panel.classList.remove('abierto');if(cartPanel)cartPanel.classList.remove('abierto')}
  sec.scrollIntoView({behavior:'smooth',block:'start'});
  var alvo=resaltar?sec.querySelector(resaltar)||sec:sec;
  alvo.classList.remove('flash-seccion');void alvo.offsetWidth;alvo.classList.add('flash-seccion');
 }
-panel.querySelector('.chat-head').addEventListener('click',function(e){if(panel.classList.contains('mini')&&!e.target.closest('.chat-cerrar'))panel.classList.remove('mini')});
+
 
 function chipsHtml(chips){var h='<div class="chips-as">';chips.forEach(function(c){if(c.href)h+='<a class="chip-as" href="'+c.href+'" target="_blank" rel="noopener">'+esc(c.t)+'</a>';else h+='<button type="button" class="chip-as" data-cmd="'+esc(c.cmd)+'">'+esc(c.t)+'</button>'});return h+'</div>'}
 function say(html,chips){var d=document.createElement('div');d.className='msg bot';d.innerHTML=html+(chips?chipsHtml(chips):'');msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
