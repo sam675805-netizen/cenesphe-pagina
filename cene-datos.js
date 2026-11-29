@@ -750,13 +750,13 @@ function chatTocable(){
 (function(){
  if(window.__z36)return;window.__z36=1;
  var RX=/‹r:(\d+)›/;
- var st=document.createElement('style');st.textContent='.pm-b{display:inline-block;background:#e11d48;color:#fff;font:800 10.5px system-ui,sans-serif;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin:0 5px 0 6px;vertical-align:middle}.pm-r{color:#6b7c93;font-weight:600;text-decoration:line-through;margin-left:2px}';
+ var st=document.createElement('style');st.textContent='.pm-b{display:inline-block;background:#e11d48;color:#fff;font:800 10.5px system-ui,sans-serif;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin:0 5px 0 6px;vertical-align:middle}.pm-r{color:#6b7c93;font-weight:600;text-decoration:line-through;margin-left:2px}.pm-v{display:block;font:600 11.5px/1.3 system-ui,sans-serif;color:#0f766e;margin-top:2px;text-align:left;white-space:normal}';
  (document.head||document.documentElement).appendChild(st);
  function nodo(n){var v=n.nodeValue,m=RX.exec(v);if(!m||!n.parentNode)return;
   var f=document.createDocumentFragment();
   while(m){f.appendChild(document.createTextNode(v.slice(0,m.index)));
    var b=document.createElement('span');b.className='pm-b';b.textContent='PROMO';f.appendChild(b);
-   var r=document.createElement('s');r.className='pm-r';r.textContent='$'+m[1];f.appendChild(r);
+   var r=document.createElement('s');r.className='pm-r';r.textContent='$'+m[1];f.appendChild(r);var vg=document.createElement('span');vg.className='pm-v';vg.textContent='Vigencia: hasta el 31 de enero de 2027';f.appendChild(vg);
    v=v.slice(m.index+m[0].length);m=RX.exec(v)}
   f.appendChild(document.createTextNode(v));n.parentNode.replaceChild(f,n)}
  function deco(root){if(!root)return;
