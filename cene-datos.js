@@ -43,7 +43,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   function tarjeta(e){
    var p=precioDe(e);
    return '<div class="cf2-card"><div class="cf2-nom">'+esc(e.n)+'</div>'
-    +'<div class="cf2-meta">'+esc(titulo(e.cat||'Otros'))+(e.m?' · '+esc(e.m):'')+'</div>'
+    +'<div class="cf2-meta">Código '+esc(String(e.c))+' · '+esc(titulo(e.cat||'Otros'))+(e.m?' · '+esc(e.m):'')+'</div>'
     +(e.i?'<div class="cf2-meta"><b>Incluye:</b> '+esc(e.i)+'</div>':'')
     +(p?'<div class="cf2-precio">'+esc(p)+'</div>':'<div class="cf2-pend">Precio por confirmar con el laboratorio</div>')
     +'<button type="button" class="cf2-mas">Preparación y cita</button></div>';
