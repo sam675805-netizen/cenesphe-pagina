@@ -212,7 +212,7 @@
   .horas strong{color:var(--azul-osc)}
   .nota{font-size:.88rem;color:var(--gris);margin-top:12px}
   .direccion{font-size:1.05rem;color:#33465a;margin-bottom:16px}
-  .mapa{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);min-height:340px;background:#dde8f2;position:relative}
+  .mapa{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);min-height:340px;background:#dde8f2;position:relative;isolation:isolate}
   #mapa{position:absolute;inset:0;min-height:340px;z-index:1}
   .mapa-fila{position:absolute;left:10px;right:10px;z-index:1100;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
   .mapa-fila button,.mapa-fila a{pointer-events:auto}
@@ -1138,4 +1138,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-  </html>
+        </html>
