@@ -296,6 +296,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var c=b.getAttribute('data-cmd');
   if(FLUJO&&c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
+  if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();abreCal();return}
   if(FLUJO&&c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
   if(c==='rs:ok'){rsOk();return}
   if(c==='rs:cambiar'){pd={cb:'rs',paso:'nombre'};say('Escribe tu <b>nombre completo</b> abajo.');return}
@@ -304,7 +305,8 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(m){ev.stopImmediatePropagation();ev.preventDefault();var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===m[1].toLowerCase()})[0];inicia(e?e.n:'')}
  },true);
  var prev=window.CeneAgendar;
- window.CeneAgendar=function(c){if((!FLUJO||!ep())&&prev){prev(c);return}
+ window.CeneAgendar=function(c){abreCal();return;
+  if((!FLUJO||!ep())&&prev){prev(c);return}
   var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===String(c).toLowerCase()})[0];inicia(e?e.n:'')};
  var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'},{t:'📄 Mis resultados',cmd:'rs:go'}];
  function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)})}
@@ -337,6 +339,29 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;
     var w=g.children[0].getBoundingClientRect().width+14;g.scrollTo({left:ps*w,behavior:'smooth'})});
   })}
+ var CAL_GV='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP?gv=true';
+ function abreCal(){
+  var ov=document.getElementById('cal-flot');
+  if(!ov){
+   var st2=document.createElement('style');st2.textContent='#cal-flot{position:fixed;inset:0;z-index:9000;display:none;pointer-events:none}'
+    +'#cal-flot.on{display:block}'
+    +'.cal-caja{position:absolute;top:8px;left:8px;right:8px;height:52vh;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden;pointer-events:auto;border:2px solid #0b2650}'
+    +'.cal-caja iframe{width:100%;height:100%;border:0}'
+    +'.cal-x{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:#0b2650;color:#fff;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'
+    +'@media(min-width:761px){.cal-caja{left:50%;right:auto;transform:translateX(-50%);width:560px;top:24px;height:70vh}}';
+   document.head.appendChild(st2);
+   ov=document.createElement('div');ov.id='cal-flot';
+   ov.innerHTML='<div class="cal-caja"><button type="button" class="cal-x" aria-label="Cerrar calendario">✕</button><iframe title="Calendario de citas CENESPHE"></iframe></div>';
+   document.body.appendChild(ov);
+   ov.addEventListener('click',function(ev){if(ev.target.classList.contains('cal-x'))ov.classList.remove('on')});
+  }
+  var fr=ov.querySelector('iframe');if(!fr.src)fr.src=CAL_GV;
+  ov.classList.add('on');
+ }
+ document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href*="appointments/schedules"]');
+  if(a){ev.preventDefault();ev.stopImmediatePropagation();abreCal()}
+ },true);
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
   addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles()}
