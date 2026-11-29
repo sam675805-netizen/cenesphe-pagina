@@ -894,7 +894,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129z35"></script>
+<script src="cene-datos.js?v=20261129z36"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1100,7 +1100,7 @@ function promos(){irSeccion('promo-carrusel');var P=window.CENE_PROMOS||[],con=P
  say(t,[{t:'💬 Preguntar por WhatsApp',href:waLink('Hola, ¿qué promoción tienen vigente?')},{t:'🏠 Menú',cmd:'menu'}])}
 function resultados(){irSeccion('resultados');say('🔬 <b>Tus resultados</b><br>Se entregan como tú prefieras: en el laboratorio, a domicilio o por WhatsApp. Para pedir el tuyo escríbenos y lo confirmamos contigo.',[{t:'💬 Pedir mi resultado por WhatsApp',href:waLink('Hola, quiero pedir mi resultado.')},{t:'🏠 Menú',cmd:'menu'}])}
 
-function precioTxt(e){if(e.p&&e.p.mxn!=null)return '$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?' (promoción; la química confirma la vigencia)':'');return null}
+function precioTxt(e){if(e.p&&e.p.mxn!=null)return '$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?(e.p.reg?'‹r:'+e.p.reg+'›':'')+' (promoción; la química confirma la vigencia)':'');return null}
 function ficha(e){var p=precioTxt(e);
  var t='🔬 <b>'+esc(e.n)+'</b><br><span class="cat-ficha">'+esc(e.cat||'')+'</span>';
  t+='<br><br>💰 <b>Precio:</b> '+(p?esc(p):'por confirmar con el laboratorio');
