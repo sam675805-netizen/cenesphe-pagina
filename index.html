@@ -894,7 +894,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129z43"></script>
+<script src="cene-datos.js?v=20261129z44"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1107,6 +1107,7 @@ function ficha(e){var p=precioTxt(e);
  if(e.pr&&e.pr.t)t+='<br>📋 <b>Preparación:</b> '+(e.pr.pp?'(indicaciones del laboratorio) ':'')+esc(e.pr.t);
  else t+='<br>📋 <b>Preparación:</b> te la indica la química al agendar.';
  if(e.m)t+='<br>🧪 <b>Muestra:</b> '+esc(e.m);
+ if(e.i)t+='<br>🔎 <b>Incluye:</b> '+esc(e.i);
  t+='<br>⏱ <b>Entrega:</b> '+(e.en?esc(e.en):'el tiempo lo confirma la química; no te prometo fecha.');
  var ch=[{t:'🛒 Agregar a mi cotización',cmd:'cart:add:'+e.c},{t:'📅 Agendar',href:CAL_URL}];
  if(!p)ch.push({t:'💬 Pedir precio por WhatsApp',href:waLink('Hola, ¿me das el precio de '+e.n+'?')});
