@@ -210,8 +210,15 @@
   .nota{font-size:.88rem;color:var(--gris);margin-top:12px}
   .direccion{font-size:1.05rem;color:#33465a;margin-bottom:16px}
   .mapa{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);min-height:340px;background:#dde8f2;position:relative}
-  .mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;position:absolute;inset:0}
-  .mapa-centrar{position:absolute;top:10px;right:10px;z-index:2;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(11,38,80,.14);border-radius:999px;padding:8px 14px;font:600 .8rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--azul-osc);cursor:pointer;box-shadow:0 4px 14px rgba(11,38,80,.18);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+  #mapa{position:absolute;inset:0;min-height:340px}
+  .mapa-botones{position:absolute;top:10px;right:10px;z-index:1100;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .mapa-ruta{background:linear-gradient(135deg,var(--teal),#0e8a7a);color:#fff;border:none;border-radius:999px;padding:10px 16px;font:700 .82rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(18,122,110,.4);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+  .mapa-ruta:active{transform:scale(.94)}
+  .mapa-msg{margin:8px 2px 0;font-size:.84rem;color:#33465a;display:none}
+  .mapa-msg.visible{display:block}
+  .mapa-msg a{color:var(--teal);font-weight:700}
+  .leaflet-container{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .mapa-centrar{position:static;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(11,38,80,.14);border-radius:999px;padding:8px 14px;font:600 .8rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--azul-osc);cursor:pointer;box-shadow:0 4px 14px rgba(11,38,80,.18);transition:transform .3s cubic-bezier(.32,.72,0,1)}
   .mapa-centrar:active{transform:scale(.94)}
 
   /* ===== Contacto ===== */
@@ -303,18 +310,19 @@
   .cita-alt a{color:var(--teal);font-weight:700}
 
   /* ===== Carrusel de promociones ===== */
-  .promo-carrusel{padding:18px 22px 20px}
+  .promo-carrusel{padding:18px 10px 20px}
   .pc-tit{font-family:'Poppins',sans-serif;font-weight:800;color:var(--azul-osc);font-size:1.05rem;margin-bottom:10px}
   .pc-wrap{position:relative}
   .pc-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
   .pc-track::-webkit-scrollbar{display:none}
-  .pc-slide{flex:0 0 100%;scroll-snap-align:center;background:var(--fondo);border:1px solid #e2ecf4;border-radius:14px;padding:18px 16px;text-align:center;box-sizing:border-box;display:flex;flex-direction:column}
-  .pc-cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:90px}
-  .pc-slide .pc-nom{font-weight:700;color:var(--azul-osc);font-size:1.08rem}
-  .pc-slide .pc-precio{font-family:'Poppins',sans-serif;font-weight:800;color:var(--teal);font-size:2.2rem;margin:8px 0 4px}
-  .pc-slide .pc-desc{font-size:.86rem;color:#6b7f93;margin:6px 0 10px}
+  .pc-slide{flex:0 0 92%;scroll-snap-align:center;background:#fff;border:1px solid #e2ecf4;border-radius:14px;padding:20px 18px;text-align:center;box-sizing:border-box;display:flex;flex-direction:column}
+  .pc-cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:150px}
+  .pc-slide .pc-nom{font-weight:700;color:var(--azul-osc);font-size:1.3rem}
+  .pc-slide .pc-precio{font-family:'Poppins',sans-serif;font-weight:800;color:var(--teal);font-size:2.7rem;margin:10px 0 6px}
+  .pc-slide .pc-desc{font-size:.95rem;color:#6b7f93;margin:6px 0 12px}
   .pc-slide .pc-cta{display:inline-block;background:var(--verde-wa);color:#fff;border-radius:999px;padding:10px 20px;font-size:.9rem;font-weight:700;text-decoration:none;margin-top:10px;align-self:center}
-  .pc-media{width:100%;border-radius:10px;margin-bottom:8px;display:block;background:#0b2650;max-height:420px;object-fit:contain}
+  .pc-media{width:100%;border-radius:10px;margin-bottom:8px;display:block;background:transparent;max-height:400px;object-fit:contain}
+  .pc-videobox{background:#0b2650;border-radius:10px}
   .pc-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid #cfdeef;background:#fff;color:var(--azul);font-size:1.25rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(11,38,80,.18);z-index:2;padding:0 0 2px}
   .pc-prev{left:-6px}.pc-next{right:-6px}
   .pc-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
@@ -687,9 +695,53 @@ header{
         <a class="btn btn-azul" href="https://maps.app.goo.gl/P8hjCZTjE975R2tL8" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
       <div class="mapa">
-        <iframe id="mapa-frame" title="Mapa de CENESPHE en San Pablo Huixtepec" src="https://maps.google.com/maps?q=16.8092874,-96.7860398&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <button type="button" class="mapa-centrar" id="mapa-centrar">📍 Centrar en CENESPHE</button>
-        <script>(function(){var f=document.getElementById('mapa-frame'),b=document.getElementById('mapa-centrar'),u=f.src;b.addEventListener('click',function(){if(f.src!==u)f.src=u;else{f.src='';f.src=u}b.textContent='✓ Centrado';setTimeout(function(){b.textContent='📍 Centrar en CENESPHE'},1600)})})();</script>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <div id="mapa" aria-label="Mapa de CENESPHE en San Pablo Huixtepec"></div>
+        <div class="mapa-botones">
+          <button type="button" class="mapa-ruta" id="mapa-ruta">🧭 Cómo llegar desde mi ubicación</button>
+          <button type="button" class="mapa-centrar" id="mapa-centrar">📍 Centrar en CENESPHE</button>
+        </div>
+      </div>
+      <p class="mapa-msg" id="mapa-msg" aria-live="polite"></p>
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      <script>
+      (function(){
+        var CEN=[16.8092874,-96.7860398];
+        var msg=document.getElementById('mapa-msg');
+        function di(t,conLink){msg.innerHTML=t+(conLink?' <a href="https://www.google.com/maps/dir/?api=1&amp;destination=16.8092874,-96.7860398" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a>':'');msg.classList.add('visible')}
+        if(typeof L==='undefined'){di('No pudimos cargar el mapa interactivo.',true);return}
+        var mapa=L.map('mapa',{scrollWheelZoom:false}).setView(CEN,17);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(mapa);
+        L.marker(CEN).addTo(mapa).bindPopup('<b>CENESPHE</b><br>Esquina Valerio Trujano y Av. Juárez');
+        var rutaCapa=null,marcPac=null;
+        document.getElementById('mapa-centrar').addEventListener('click',function(){mapa.setView(CEN,17);var b=this;b.textContent='✓ Centrado';setTimeout(function(){b.textContent='📍 Centrar en CENESPHE'},1600)});
+        document.getElementById('mapa-ruta').addEventListener('click',function(){
+          if(!navigator.geolocation){di('Tu navegador no permite compartir tu ubicación.',true);return}
+          di('Buscando tu ubicación… (solo se usa aquí, no se guarda ni se envía a ningún lado)');
+          navigator.geolocation.getCurrentPosition(function(posr){
+            var lat=posr.coords.latitude,lng=posr.coords.longitude;
+            if(marcPac)mapa.removeLayer(marcPac);
+            marcPac=L.circleMarker([lat,lng],{radius:8,color:'#0b2650',weight:3,fillColor:'#2f9bff',fillOpacity:.9}).addTo(mapa).bindPopup('Tu ubicación');
+            di('Calculando la ruta…');
+            fetch('https://router.project-osrm.org/route/v1/driving/'+lng+','+lat+';'+CEN[1]+','+CEN[0]+'?overview=full&geometries=geojson')
+              .then(function(r){return r.json()})
+              .then(function(d){
+                if(!d.routes||!d.routes.length){di('No encontramos una ruta en auto desde tu ubicación.',true);return}
+                var r=d.routes[0],km=(r.distance/1000),min=Math.round(r.duration/60);
+                var pts=r.geometry.coordinates.map(function(c){return [c[1],c[0]]});
+                if(rutaCapa)mapa.removeLayer(rutaCapa);
+                rutaCapa=L.polyline(pts,{color:'#12a08c',weight:5,opacity:.85}).addTo(mapa);
+                mapa.fitBounds(rutaCapa.getBounds(),{padding:[30,30]});
+                di('Estás a <b>'+(km<1?Math.round(r.distance)+' m':km.toFixed(1)+' km')+'</b> de CENESPHE: unos <b>'+min+' min</b> en auto. Tu ubicación no se guardó ni se envió a ningún lado.',true);
+              })
+              .catch(function(){di('No pudimos calcular la ruta en este momento.',true)});
+          },function(err){
+            if(err&&err.code===1){di('Necesitamos tu permiso de ubicación para trazar la ruta. Actívalo en tu navegador o',true)}
+            else{di('No pudimos obtener tu ubicación (señal o tiempo de espera). Intenta de nuevo o',true)}
+          },{timeout:10000,maximumAge:60000});
+        });
+      })();
+      </script>
       </div>
     </div>
   </div>
