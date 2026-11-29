@@ -31,6 +31,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   +'.cf2-pend{color:#94a3b8;font-size:.83rem;font-style:italic;margin-top:7px}'
   +'.cf2-mas{margin-top:8px;background:none;border:none;color:var(--teal);font-weight:700;cursor:pointer;padding:0;font-size:.86rem;font-family:inherit}'
   +'.cf2-det{margin-top:9px;border-top:1px dashed #d8e2ec;padding-top:9px;font-size:.85rem;color:#40566c;line-height:1.5}'
+  +'.cf2-ag{display:inline-block;margin:9px 6px 0 0;background:#0b5ea8;color:#fff;border:none;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit}'
   +'.cf2-cta{display:inline-block;margin-top:9px;background:#25D366;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;text-decoration:none}'
   +'.cf2-vermas{margin:18px auto 0;display:block;border:2px solid #d4e2ee;background:#fff;border-radius:999px;padding:9px 22px;font-weight:700;color:#40566c;cursor:pointer;font-family:inherit;font-size:.9rem}'
   +'.cf2-cuenta{text-align:center;font-size:.82rem;color:var(--gris);margin-top:14px}';
@@ -45,8 +46,9 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   function detalleHtml(e){
    return '<div class="cf2-det">'+(e.pr&&e.pr.t?'<b>Preparación:</b> '+esc(e.pr.t):'<b>Preparación:</b> te la indica la química al agendar.')
     +(e.en?'<br><b>Entrega:</b> '+esc(e.en):'')
-    +'<br><a class="cf2-cta" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, me interesa el estudio: '+e.n)+(precioDe(e)?'':' · ¿me confirman precio y vigencia?')+'">Preguntar por WhatsApp</a></div>';
+    +'<br><button type="button" class="cf2-ag" data-c="'+esc(String(e.c))+'">📅 Agendar cita</button> <a class="cf2-cta" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, me interesa el estudio: '+e.n)+(precioDe(e)?'':' · ¿me confirman precio y vigencia?')+'">Preguntar por WhatsApp</a></div>';
   }
+  if(!window.__cf2ag){window.__cf2ag=1;document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.cf2-ag');if(!b)return;ev.preventDefault();if(window.CeneAgendar)window.CeneAgendar(b.getAttribute('data-c'))})}
   function enlazaDetalles(grid,arr){
    grid.addEventListener('click',function(ev){
     var b=ev.target.closest('.cf2-mas');if(!b)return;
