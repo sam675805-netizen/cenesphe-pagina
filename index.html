@@ -850,7 +850,7 @@ header{
  track.innerHTML=P.map(function(x){
   var precio=x.p?'<div class="pc-precio">'+esc(x.p)+'</div>':'';
   var media='';
-  if(x.vb64)media='<div class="pc-videobox"><video class="pc-media" controls playsinline muted preload="none" poster="https://lh3.googleusercontent.com/d/16nMIsjSNskxEs3gzGukfbb5ZWZd6Cbo-=w480" data-vb64="'+esc(x.vb64)+'"></video><span class="pc-vcargando">Cargando video\u2026</span></div>';
+  if(x.vb64)media='<div class="pc-videobox"><video class="pc-media" controls playsinline muted loop preload="none" poster="https://lh3.googleusercontent.com/d/16nMIsjSNskxEs3gzGukfbb5ZWZd6Cbo-=w480" data-vb64="'+esc(x.vb64)+'"></video><span class="pc-vcargando">Cargando video\u2026</span></div>';
   else if(x.img)media='<img class="pc-media" src="'+esc(x.img)+'" alt="'+esc(x.t)+'">';
   else if(x.iframe)media='<iframe class="pc-media" src="'+esc(x.iframe)+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(x.t)+'"></iframe>';
   else if(x.video)media='<video class="pc-media" src="'+esc(x.video)+'" controls playsinline preload="metadata"></video>';
@@ -927,7 +927,7 @@ header{
     track.querySelectorAll('video').forEach(function(v){var s=v.closest('.pc-slide');if(s&&Array.prototype.indexOf.call(track.children,s)!==p&&!v.paused)v.pause()});
     clearTimeout(st);st=setTimeout(function(){corrige();if(!gliding){var v=videoDe(track.children[pos()]);if(v&&v.paused&&!v.ended)playVideo(v,null)}},220)
    });
-   track.querySelectorAll('video').forEach(function(v){v.addEventListener('ended',function(){if(auto)reanudarGlide(900)})});
+   track.querySelectorAll('video').forEach(function(v){v.loop=true});
    track.addEventListener('pointerdown',pausar,{passive:true});
    track.addEventListener('pointerup',reanudar,{passive:true});
    track.addEventListener('pointercancel',reanudar,{passive:true});
