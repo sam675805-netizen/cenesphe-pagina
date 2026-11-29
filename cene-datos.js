@@ -392,7 +392,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
    +'.car-hu::-webkit-scrollbar{display:none}'
    +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
-   +'.car-hu .leaflet-container{touch-action:pan-x pan-y}'
+   +'.car-hu .leaflet-container,.car-hu .leaflet-pane{touch-action:pan-x pan-y!important}'
    +'.mapa-volver{position:absolute;left:10px;top:70px;z-index:1100;background:rgba(255,255,255,.95);border:1px solid rgba(11,38,80,.2);border-radius:999px;padding:7px 12px;font:700 .8rem sans-serif;color:var(--azul-osc,#0b2650);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}'
    +'}';
   document.head.appendChild(st3);
@@ -407,7 +407,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   hu.insertBefore(d,c.nextSibling);
   c.addEventListener('scroll',function(){var w=c.children[0].getBoundingClientRect().width+14;var i=Math.min(1,Math.round(c.scrollLeft/w));d.querySelectorAll('i').forEach(function(p,j){p.className=j===i?'on':''})},{passive:true});
   d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;var w=c.children[0].getBoundingClientRect().width+14;c.scrollTo({left:ps*w,behavior:'smooth'})});
-  setTimeout(function(){try{dispatchEvent(new Event('resize'))}catch(e){}},900);
+  setTimeout(function(){try{dispatchEvent(new Event('resize'))}catch(e){}var lc=document.querySelector('.car-hu .leaflet-container');if(lc)lc.style.touchAction='pan-x pan-y'},900);
  }
  var CAL_GV='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP?gv=true';
  function abreCal(){
