@@ -154,7 +154,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
  var WA='529583123986';
  var DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
- var st=null,lastQ=[],rs=null;
+ var st=null,lastQ=[],rs=null,waPend=null;
  function ep(){return window.CENE_AGENDA_URL||''}
  function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
  function guarda(o){try{var v=lee();for(var k in o)v[k]=o[k];localStorage.setItem('cene-pac',JSON.stringify(v))}catch(e){}}
@@ -206,8 +206,13 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  function confirma(){
   st.paso='conf';
   say('Revisa tu cita:<br>📅 <b>'+dia(new Date(st.f+'T00:00:00Z'))+' · '+esc(st.h)+'</b><br>👤 '+esc(st.nom)+'<br>📱 '+esc(st.tel)+(st.est?'<br>🧪 '+esc(st.est):'')+'<br>Toma a domicilio sin costo.',[{t:'✅ Confirmar cita',cmd:'ct:ok'},{t:'✏️ Cambiar mis datos',cmd:'ct:datos'},{t:'🕐 Otro horario',cmd:'ct:otro'},{t:'🗑 Olvidar mis datos',cmd:'ct:olvida'},{t:'🏠 Menú',cmd:'menu'}])}
+ function enriq(h){try{var u=new URL(h),t=u.searchParams.get('text')||'',p=lee();
+  if(p.nom&&t.indexOf('Nombre:')<0)t+='\nNombre: '+p.nom;
+  if(p.tel&&t.indexOf('Tel:')<0&&t.indexOf('teléfono')<0)t+='\nTel: '+p.tel;
+  u.searchParams.set('text',t);return u.toString()}catch(e){return h}}
+ function enriqTodo(d){(d.querySelectorAll?d.querySelectorAll('a.chip-as[href*="wa.me"]'):[]).forEach(function(a){a.dataset.orig=a.dataset.orig||a.href;a.href=enriq(a.dataset.orig)})}
  function waLab(t){return 'https://wa.me/529516516815?text='+encodeURIComponent(t)}
- function rsOk(){var v=lee();say('📄 <b>Solicitud de resultados</b><br>Nombre: '+esc(v.nom||'')+'<br>Teléfono: '+esc(v.tel||'')+'<br>Toca el botón: se abre WhatsApp del laboratorio con tu solicitud lista para enviar. El envío de resultados lo confirma el personal de CENESPHE.',[{t:'📄 Pedir mis resultados por WhatsApp',href:waLab('Hola, soy '+(v.nom||'')+', mi teléfono es '+(v.tel||'')+'. Solicito el envío de mis resultados.')},{t:'🏠 Menú',cmd:'menu'}]);rs=null}
+ function rsOk(){var v=lee();say('📄 <b>Solicitud de resultados</b><br>Nombre: '+esc(v.nom||'')+'<br>Teléfono: '+esc(v.tel||'')+'<br>Toca el botón: se abre WhatsApp del laboratorio con tu solicitud lista para enviar. El envío de resultados lo confirma el personal de CENESPHE.',[{t:'📄 Pedir mis resultados por WhatsApp',href:waLab('Hola, solicito el envío de mis resultados.\nNombre: '+(v.nom||'')+'\nTel: '+(v.tel||''))},{t:'🏠 Menú',cmd:'menu'}]);rs=null}
  function rsInicia(){rs={paso:'inicio'};var p=lee();
   if(p.nom&&p.tel){rs.paso='conf';say('Voy a mandar tu solicitud de <b>resultados</b> al WhatsApp del laboratorio con:<br>👤 '+esc(p.nom)+'<br>📱 '+esc(p.tel),[{t:'✅ Usar estos datos',cmd:'rs:ok'},{t:'✏️ Cambiar',cmd:'rs:cambiar'},{t:'🏠 Menú',cmd:'menu'}])}
   else{rs.paso='nombre';say('📄 <b>Solicitar resultados</b><br>Escribe tu <b>nombre completo</b> abajo.<br><small>Tu nombre y teléfono solo se usan para esta solicitud.</small>')}}
@@ -255,6 +260,13 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var d=t.replace(/\D/g,'');if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);
    if(d.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
    st.tel=d;guarda({nom:st.nom,tel:st.tel});confirma();return}
+  if(waPend){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
+   if(waPend.paso==='wnombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
+    waPend.nom=t;waPend.paso='wtel';say('Ahora tu <b>teléfono a 10 dígitos</b>.');return}
+   var d3=t.replace(/\D/g,'');if(d3.length===12&&d3.indexOf('52')===0)d3=d3.slice(2);
+   if(d3.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
+   guarda({nom:waPend.nom,tel:d3});var h=enriq(waPend.href);waPend=null;
+   say('Listo. Toca el botón: se abre WhatsApp con tu mensaje ya lleno (nombre, teléfono y lo que pediste).',[{t:'💬 Enviar por WhatsApp',href:h},{t:'🏠 Menú',cmd:'menu'}]);return}
   if(rs&&(rs.paso==='nombre'||rs.paso==='tel')){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
    if(rs.paso==='nombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
     rs.nom=t;rs.paso='tel';say('Ahora tu <b>teléfono a 10 dígitos</b>.');return}
@@ -266,6 +278,9 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(p){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);inicia(st&&st.est||'',p.f);return}
  },true);
  document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('#chat-msgs a.chip-as[href*="wa.me"]');
+  if(a){var p=lee();if(!(p.nom&&p.tel)){ev.preventDefault();ev.stopImmediatePropagation();waPend={href:a.dataset.orig||a.href,paso:'wnombre'};say('Para que el laboratorio te atienda sin volverte a preguntar: escribe tu <b>nombre completo</b> abajo.<br><small>Solo se incluye en tu mensaje de WhatsApp.</small>');return}
+   a.href=enriq(a.dataset.orig||a.href);return}
   var b=ev.target.closest&&ev.target.closest('#chat-msgs [data-cmd]');if(!b)return;
   var c=b.getAttribute('data-cmd');
   if(c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
@@ -286,7 +301,8 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(d){
    if(!d.classList||!d.classList.contains('bot')||d.__v)return;d.__v=1;var t=d.textContent||'';
    if(/^No (encontré|entendí)/.test(t)&&!/catálogo publicado/.test(t)){d.innerHTML='No te entendí bien. ¿Qué quieres hacer? Toca una opción o escribe, por ejemplo: <i>"quiero una cita para mañana"</i>.';d.querySelectorAll('.chips-as').forEach(function(x){x.remove()});chips(d,MENU.concat([{t:'💬 WhatsApp',href:wa('Hola, tengo una duda desde la página web de CENESPHE.')}]))}
-   else if(/Presupuesto preliminar/.test(t)){lastQ=[];(t.match(/•\s[^:•]+:/g)||[]).forEach(function(x){var n=x.replace(/^•\s/,'').replace(/:$/,'');if(!/no lo encuentro|hay varios/.test(n))lastQ.push(n)});chips(d,[{t:'📅 Agendar con esta cotización',cmd:'ct:q'}])}
+   enriqTodo(d);
+   if(/Presupuesto preliminar/.test(t)){lastQ=[];(t.match(/•\s[^:•]+:/g)||[]).forEach(function(x){var n=x.replace(/^•\s/,'').replace(/:$/,'');if(!/no lo encuentro|hay varios/.test(n))lastQ.push(n)});chips(d,[{t:'📅 Agendar con esta cotización',cmd:'ct:q'}])}
    else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
   })})}).observe(m,{childList:true})}
  function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
