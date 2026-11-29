@@ -340,6 +340,30 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;
     var w=g.children[0].getBoundingClientRect().width+14;g.scrollTo({left:ps*w,behavior:'smooth'})});
   })}
+ function carruselHU(){
+  if(!matchMedia('(max-width:760px)').matches)return;
+  var hu=document.querySelector('#horario .horario-ubicacion');
+  if(!hu||hu.__car)return;hu.__car=1;
+  var pan=hu.querySelector('.panel'),map=hu.querySelector('.mapa'),msg=hu.querySelector('.mapa-msg');
+  if(!pan||!map)return;
+  var st3=document.createElement('style');st3.textContent='@media(max-width:760px){'
+   +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
+   +'.car-hu::-webkit-scrollbar{display:none}'
+   +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 88%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
+   +'.car-hu>.mapa{min-height:420px}'
+   +'.car-hu .leaflet-container{touch-action:none}'
+   +'}';
+  document.head.appendChild(st3);
+  var c=document.createElement('div');c.className='car-hu';
+  hu.insertBefore(c,msg||null);
+  c.appendChild(pan);c.appendChild(map);
+  var d=document.createElement('div');d.className='car-puntos';
+  d.innerHTML='<i class="on"></i><i></i>';
+  hu.insertBefore(d,c.nextSibling);
+  c.addEventListener('scroll',function(){var w=c.children[0].getBoundingClientRect().width+14;var i=Math.min(1,Math.round(c.scrollLeft/w));d.querySelectorAll('i').forEach(function(p,j){p.className=j===i?'on':''})},{passive:true});
+  d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;var w=c.children[0].getBoundingClientRect().width+14;c.scrollTo({left:ps*w,behavior:'smooth'})});
+  setTimeout(function(){try{dispatchEvent(new Event('resize'))}catch(e){}},900);
+ }
  var CAL_GV='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP?gv=true';
  function abreCal(){
   var ov=document.getElementById('cal-flot');
@@ -372,7 +396,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  },true);
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
-  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles()}
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
