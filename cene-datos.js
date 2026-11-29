@@ -161,14 +161,14 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   }
   busca.addEventListener('input',function(){
    var q=busca.value.trim();
-   var tb=tabsBar.querySelectorAll('.activa');
+   var tb=tabsBar.querySelectorAll('.activo');
    if(q.length<1){
     panelRes.style.display='none';
     Object.keys(paneles).forEach(function(t){paneles[t].style.display=''});
-    if(tabsBar.__ya){tabsBar.__ya.forEach(function(x){x.classList.add('activa')});tabsBar.__ya=null}
+    if(tabsBar.__ya){tabsBar.__ya.forEach(function(x){x.classList.add('activo')});tabsBar.__ya=null}
     return;
    }
-   if(!tabsBar.__ya&&tb.length){tabsBar.__ya=[].slice.call(tb);tabsBar.__ya.forEach(function(x){x.classList.remove('activa')})}
+   if(!tabsBar.__ya&&tb.length){tabsBar.__ya=[].slice.call(tb);tabsBar.__ya.forEach(function(x){x.classList.remove('activo')})}
    Object.keys(paneles).forEach(function(t){paneles[t].style.display='none'});
    panelRes.style.display='block';
    gridRes.pinta(buscaApp(est,q));
