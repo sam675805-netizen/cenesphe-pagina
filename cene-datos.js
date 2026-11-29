@@ -53,7 +53,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   function enlazaDetalles(grid,arr){
    grid.addEventListener('click',function(ev){
     var b=ev.target.closest('.cf2-mas');if(!b)return;
-    var card=b.closest('.cf2-card'),i=+card.getAttribute('data-i'),e=arr[i];if(!e)return;
+    var card=b.closest('.cf2-card'),i=+card.getAttribute('data-i'),e=arr()[i];if(!e)return;
     var viejo=card.querySelector('.cf2-det');
     if(viejo){viejo.remove();b.textContent='Preparación y cita';return}
     b.insertAdjacentHTML('afterend',detalleHtml(e));b.textContent='Ocultar detalle';
@@ -76,7 +76,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    }
    var nota=panel.querySelector('.nota-tab');
    panel.insertBefore(grid,nota);panel.insertBefore(cuenta,nota);panel.insertBefore(btn,nota);
-   enlazaDetalles(grid,arr);mas();
+   enlazaDetalles(grid,function(){return arr});mas();
    return {pinta:function(nuevaArr){arr=nuevaArr;mostrados=0;grid.innerHTML='';mas()}};
   }
   var tabsBar=sec.querySelector('.tabs-bar');
