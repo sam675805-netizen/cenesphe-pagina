@@ -265,6 +265,35 @@
   .pc-media{width:100%;border-radius:10px;margin-bottom:10px;display:block;background:#0b2650}
   img.pc-media{background:none;height:auto}
   iframe.pc-media{aspect-ratio:9/16;border:0}
+  /* ===== Carrito de cotización ===== */
+  .cart-fab{position:fixed;right:22px;bottom:96px;z-index:72;width:62px;height:62px;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(11,38,80,.45);cursor:pointer;border:none;color:#fff}
+  .cart-fab svg{width:30px;height:30px;fill:#fff}
+  .cart-count{position:absolute;top:-4px;right:-4px;background:#e11d48;color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:.78rem;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
+  .cart-count.on{display:flex}
+  .cart-panel{position:fixed;right:16px;bottom:166px;z-index:73;width:min(340px,calc(100vw - 28px));max-height:min(58vh,480px);background:#fff;border-radius:16px;box-shadow:0 22px 60px rgba(11,38,80,.4);display:none;flex-direction:column;overflow:hidden}
+  .cart-panel.abierto{display:flex}
+  .cart-head{background:var(--azul-osc);color:#fff;padding:12px 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .cart-cerrar{margin-left:auto;background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer}
+  .cart-lista{padding:10px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+  .cart-item{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e2ecf4;padding-bottom:8px}
+  .cart-item .ci-n{flex:1;font-size:.86rem;font-weight:600;color:var(--azul-osc)}
+  .cart-item .ci-p{font-size:.82rem;color:var(--teal);font-weight:700;white-space:nowrap}
+  .cart-item .ci-x{background:none;border:none;color:#94a3b8;font-size:1rem;cursor:pointer}
+  .cart-vacio{font-size:.85rem;color:#6b7f93;text-align:center;padding:12px}
+  .cart-total{padding:8px 14px;font-weight:800;color:var(--azul-osc);border-top:1px solid #e2ecf4;font-size:.9rem}
+  .cart-acciones{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #e2ecf4}
+  .cart-acciones .ca-wa{flex:1;background:var(--verde-wa);color:#fff;text-align:center;border-radius:999px;padding:11px 8px;font-weight:700;font-size:.86rem;text-decoration:none}
+  .cart-acciones .ca-vaciar{background:#eef4fb;border:1px solid #cfdeef;color:#123a75;border-radius:999px;padding:11px 12px;font-size:.82rem;font-weight:600;cursor:pointer}
+  @media(max-width:760px){.cart-fab{right:14px;width:52px;height:52px;bottom:80px}.cart-fab svg{width:26px;height:26px}.cart-panel{right:12px;left:12px;width:auto;bottom:144px}}
+  /* ===== Cita flotante ===== */
+  .cita-modal{position:fixed;inset:0;z-index:90;background:rgba(11,38,80,.6);display:none;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
+  .cita-modal.abierto{display:flex}
+  .cita-caja{width:min(560px,96vw);height:min(84vh,780px);background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .cita-head{background:var(--azul-osc);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+  .cita-cerrar{margin-left:auto;background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;padding:2px 6px}
+  .cita-caja iframe{flex:1;border:0;width:100%}
+  .cita-alt{padding:10px 14px;font-size:.8rem;color:#6b7f93;border-top:1px solid #e2ecf4}
+  .cita-alt a{color:var(--teal);font-weight:700}
 
   /* ===== Carrusel de promociones ===== */
   .promo-carrusel{padding:18px 22px 20px}
@@ -697,7 +726,7 @@ function ficha(e){var p=precioTxt(e);
  else t+='<br>📋 <b>Preparación:</b> te la indica la química al agendar.';
  if(e.m)t+='<br>🧪 <b>Muestra:</b> '+esc(e.m);
  t+='<br>⏱ <b>Entrega:</b> '+(e.en?esc(e.en):'el tiempo lo confirma la química; no te prometo fecha.');
- var ch=[{t:'📅 Agendar',href:CAL_URL}];
+ var ch=[{t:'🛒 Agregar a mi cotización',cmd:'cart:add:'+e.c},{t:'📅 Agendar',href:CAL_URL}];
  if(!p)ch.push({t:'💬 Pedir precio por WhatsApp',href:waLink('Hola, ¿me das el precio de '+e.n+'?')});
  ch.push({t:'🏠 Menú',cmd:'menu'});
  say(t,ch)}
@@ -714,6 +743,9 @@ function procesar(raw0){
  var raw=String(raw0||'').trim(),n=norm(raw);if(!n)return;
  if(/^f:[a-z0-9]+$/i.test(raw)){var e0=D.est.filter(function(x){return String(x.c).toLowerCase()===raw.slice(2).toLowerCase()})[0];if(e0)ficha(e0);else catMenu();return}
  if(/^cat:\d+:\d+$/.test(raw)){var pp=raw.split(':');catPag(parseInt(pp[1],10)||0,parseInt(pp[2],10)||0);return}
+ if(/^cart:add:[a-z0-9]+$/i.test(raw)){var ce=D.est.filter(function(x){return String(x.c).toLowerCase()===raw.slice(9).toLowerCase()})[0];if(ce){cartAdd(ce);cartPanel.classList.add('abierto');say('🛒 Agregué <b>'+esc(ce.n)+'</b> a tu cotización.',[{t:'🏠 Menú',cmd:'menu'}])}return}
+ if(/^cart:addset:[a-z0-9.]+$/i.test(raw)){raw.slice(12).split('.').forEach(function(cd){var ce2=D.est.filter(function(x){return String(x.c).toLowerCase()===cd.toLowerCase()})[0];cartAdd(ce2)});cartPanel.classList.add('abierto');say('🛒 Agregué los estudios a tu cotización.',[{t:'🏠 Menú',cmd:'menu'}]);return}
+ if(/^(carrito|ver carrito|mi carrito|mi cotizacion|ver cotizacion)$/.test(n)){cartPanel.classList.add('abierto');return}
  if(/^(hola|buenas|menu|menú|inicio|start|ayuda)$/.test(n)){menu();return}
  if(/^quiero un precio$/.test(n)){say('Escríbeme el nombre del estudio. Ejemplo: <code>precio glucosa</code>',[{t:'🏠 Menú',cmd:'menu'}]);return}
  if(/^presupuesto$/.test(n)){say('Escríbeme los estudios separados por comas. Ejemplo: <code>presupuesto de glucosa, biometría hemática</code>',[{t:'🏠 Menú',cmd:'menu'}]);return}
@@ -728,14 +760,15 @@ function procesar(raw0){
  if(/^(presupuesto|cotizacion|cotización|cotizar|cotiza)\b/.test(n)&&n.split(' ').length>1){
   var it2=raw.replace(/^\/?(presupuesto|cotizaci[oó]n|cotizar|cotiza)\b(\s+(de|para)\b)?:?\s*/i,'').split(/,|\sy\s/i).map(function(z){return z.trim()}).filter(Boolean);
   if(it2.length&&it2.length<=12){var ln=[],tot=0,todo=true;
+   var encontrados=[];
    it2.forEach(function(z){var gz=grupo(z);if(gz){todo=false;ln.push('• '+esc(gz.n)+' ('+esc((gz.g.nombres||[]).join(', '))+'): precio por confirmar');return}
     var rr=busca(z),u1=unico(rr);
     if(!u1){todo=false;ln.push('• '+esc(z.slice(0,40))+': '+(rr.length?'hay varios con ese nombre, la química te confirma cuál':'no lo encuentro en el catálogo, la química te confirma'));return}
-    var e3=u1.x.e,p3=e3.p;
+    var e3=u1.x.e,p3=e3.p;encontrados.push(String(e3.c));
     if(p3&&p3.mxn!=null){tot+=p3.mxn;ln.push('• '+esc(e3.n)+': $'+p3.mxn+' MXN')}else{todo=false;ln.push('• '+esc(e3.n)+': precio por confirmar')}});
    var resumen=it2.join(', ');
    say('📋 <b>Presupuesto preliminar</b><br><br>'+ln.join('<br>')+'<br><br>'+(todo?'💰 <b>Total: $'+tot+' MXN</b> (promoción; la química confirma la vigencia)':'💰 Total: por confirmar.')+'<br>No es un precio final hasta que la química lo confirme.',
-    [{t:'💬 Confirmar por WhatsApp',href:waLink('Hola, quiero confirmar este presupuesto: '+resumen)},{t:'📅 Agendar',href:CAL_URL},{t:'🏠 Menú',cmd:'menu'}]);return}}
+    [{t:'🛒 Agregar todo al carrito',cmd:'cart:addset:'+encontrados.join('.')},{t:'💬 Confirmar por WhatsApp',href:waLink('Hola, quiero confirmar este presupuesto: '+resumen)},{t:'📅 Agendar',href:CAL_URL},{t:'🏠 Menú',cmd:'menu'}]);return}}
  if(!(pre||prep||it)&&T.length>4){say('No entendí bien. Puedes pedirme <b>precio</b> o <b>preparación</b> de un estudio, el <b>horario</b>, la <b>ubicación</b> o <b>agendar</b>.',CH_MENU);return}
  if(!T.length){if(pre||prep){say('Dime el estudio. Ejemplo: <code>precio glucosa</code> o <code>preparación glucosa</code>.',[{t:'🏠 Menú',cmd:'menu'}]);return}menu();return}
  var gp=grupo(raw);
@@ -755,6 +788,30 @@ fab.addEventListener('click',function(){panel.classList.toggle('abierto');if(pan
 cerrar.addEventListener('click',function(){panel.classList.remove('abierto')});
 form.addEventListener('submit',function(e){e.preventDefault();var t=input.value.trim();if(!t)return;sayUser(t);input.value='';try{procesar(t)}catch(x){say('Algo falló de mi lado. Mejor te paso con el laboratorio.',[{t:'💬 WhatsApp',href:waLink('Hola, tengo una duda desde la página web de CENESPHE.')}])}});
 msgs.addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(!b)return;procesar(b.getAttribute('data-cmd'))});
+
+/* ===== Carrito de cotización (sin datos de pacientes, solo en esta visita) ===== */
+var CART=[],cartPanel=document.getElementById('cart-panel'),cartLista=document.getElementById('cart-lista'),cartTotal=document.getElementById('cart-total'),cartCount=document.getElementById('cart-count'),cartWa=document.getElementById('cart-wa');
+function cartRender(){
+ cartCount.textContent=CART.length;cartCount.className='cart-count'+(CART.length?' on':'');
+ if(!CART.length){cartLista.innerHTML='<div class="cart-vacio">Aún no agregas estudios. Pídeme un precio en el asistente y lo agrego aquí.</div>';cartTotal.textContent='';cartWa.href=waLink('Hola, quiero cotizar un estudio.');return}
+ cartLista.innerHTML=CART.map(function(x,i){return '<div class="cart-item"><span class="ci-n">'+esc(x.n)+'</span><span class="ci-p">'+esc(x.pt)+'</span><button class="ci-x" data-i="'+i+'" aria-label="Quitar">✕</button></div>'}).join('');
+ var todo=CART.every(function(x){return x.mx!=null}),tot=CART.reduce(function(a,x){return a+(x.mx||0)},0);
+ cartTotal.textContent=todo?('Total: $'+tot+' MXN (promoción; la química confirma la vigencia)'):'Total: por confirmar con el laboratorio';
+ var txt='Hola, quiero cotizar:\n'+CART.map(function(x){return '• '+x.n+' — '+x.pt}).join('\n')+(todo?('\nTotal: $'+tot+' MXN'):'');
+ cartWa.href=waLink(txt);
+}
+function cartAdd(e){if(!e)return;if(CART.some(function(x){return x.c===e.c}))return;var mx=(e.p&&e.p.mxn!=null)?e.p.mxn:null;CART.push({c:e.c,n:e.n,mx:mx,pt:mx!=null?('$'+mx+' MXN'):'por confirmar'});cartRender()}
+document.getElementById('cart-fab').addEventListener('click',function(){cartPanel.classList.toggle('abierto')});
+document.getElementById('cart-cerrar').addEventListener('click',function(){cartPanel.classList.remove('abierto')});
+document.getElementById('cart-vaciar').addEventListener('click',function(){CART=[];cartRender()});
+cartLista.addEventListener('click',function(e){var b=e.target.closest('.ci-x');if(!b)return;CART.splice(+b.getAttribute('data-i'),1);cartRender()});
+cartRender();
+
+/* ===== Cita flotante: el calendario se abre dentro de la página ===== */
+var citaModal=document.getElementById('cita-modal'),citaFrame=document.getElementById('cita-frame'),citaCargado=false;
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.href.indexOf('calendar.google.com/calendar/u/0/appointments')===0){e.preventDefault();if(!citaCargado){citaFrame.src=a.href;citaCargado=true}citaModal.classList.add('abierto')}});
+document.getElementById('cita-cerrar').addEventListener('click',function(){citaModal.classList.remove('abierto')});
+citaModal.addEventListener('click',function(e){if(e.target===citaModal)citaModal.classList.remove('abierto')});
 
 /* Los botones Cotizar de la página abren el asistente */
 document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();panel.classList.add('abierto');input.focus();
@@ -810,5 +867,22 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
  }else{prev.style.display='none';next.style.display='none'}
 })();
 </script>
+<button class="cart-fab" id="cart-fab" aria-label="Ver carrito de cotización">
+  <svg viewBox="0 0 24 24"><path d="M7 4H4L3 6h2l2.6 9.6A2 2 0 0 0 9.5 17h8a2 2 0 0 0 1.9-1.4L21.3 8H6.2L5.6 5.4A1 1 0 0 0 4.6 4.6H7zm3 14.5a1.5 1.5 0 1 0 .01 3.01A1.5 1.5 0 0 0 10 18.5zm7.5 0a1.5 1.5 0 1 0 .01 3.01 1.5 1.5 0 0 0-.01-3.01z"/></svg>
+  <span class="cart-count" id="cart-count">0</span>
+</button>
+<div class="cart-panel" id="cart-panel" role="dialog" aria-label="Carrito de cotización">
+  <div class="cart-head">🛒 Tu cotización <button class="cart-cerrar" id="cart-cerrar" aria-label="Cerrar carrito">✕</button></div>
+  <div class="cart-lista" id="cart-lista"></div>
+  <div class="cart-total" id="cart-total"></div>
+  <div class="cart-acciones"><button class="ca-vaciar" id="cart-vaciar">Vaciar</button><a class="ca-wa" id="cart-wa" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a></div>
+</div>
+<div class="cita-modal" id="cita-modal">
+  <div class="cita-caja">
+    <div class="cita-head">📅 Agenda tu cita <button class="cita-cerrar" id="cita-cerrar" aria-label="Cerrar calendario">✕</button></div>
+    <iframe id="cita-frame" title="Calendario de citas CENESPHE" loading="lazy"></iframe>
+    <div class="cita-alt">¿No carga el calendario? <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP" target="_blank" rel="noopener">Ábrelo en otra pestaña</a>.</div>
+  </div>
+</div>
 </body>
   </html>
