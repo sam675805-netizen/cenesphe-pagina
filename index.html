@@ -1013,7 +1013,7 @@ var fab=document.getElementById('chat-fab'),panel=document.getElementById('chat-
 
 function irSeccion(id,resaltar){
  var sec=document.getElementById(id);if(!sec)return;
- if(window.innerWidth<=760){panel.classList.remove('abierto');if(cartPanel)cartPanel.classList.remove('abierto')}
+ if(window.innerWidth<=760){if(cartPanel)cartPanel.classList.remove('abierto')}
  sec.scrollIntoView({behavior:'smooth',block:'start'});
  var alvo=resaltar?sec.querySelector(resaltar)||sec:sec;
  alvo.classList.remove('flash-seccion');void alvo.offsetWidth;alvo.classList.add('flash-seccion');
@@ -1021,7 +1021,11 @@ function irSeccion(id,resaltar){
 
 
 function chipsHtml(chips){var h='<div class="chips-as">';chips.forEach(function(c){if(c.href)h+='<a class="chip-as" href="'+c.href+'" target="_blank" rel="noopener">'+esc(c.t)+'</a>';else h+='<button type="button" class="chip-as" data-cmd="'+esc(c.cmd)+'">'+esc(c.t)+'</button>'});return h+'</div>'}
-function say(html,chips){var d=document.createElement('div');d.className='msg bot';d.innerHTML=html+(chips?chipsHtml(chips):'');msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function say(html,chips){var d=document.createElement('div');d.className='msg bot';d.innerHTML=html+(chips?chipsHtml(chips):'');msgs.appendChild(d);
+ function alInicio(){var top=d.getBoundingClientRect().top-msgs.getBoundingClientRect().top+msgs.scrollTop;msgs.scrollTop=Math.max(0,top-8)}
+ alInicio();
+ d.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',alInicio)});
+ setTimeout(alInicio,350);setTimeout(alInicio,1100)}
 function sayUser(txt){var d=document.createElement('div');d.className='msg yo';d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 
 var CH_MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'},{t:'💬 WhatsApp',href:waLink('Hola, tengo una duda desde la página web de CENESPHE.')}];
@@ -1138,4 +1142,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-        </html>
+                                                                                                                                                                                                      </html>
