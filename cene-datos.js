@@ -296,7 +296,8 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var c=b.getAttribute('data-cmd');
   if(FLUJO&&c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
-  if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();abreCal();return}
+  if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();
+   say('📅 <b>Agenda tu cita</b><br>Elige día y hora en el calendario del laboratorio. La toma a domicilio no tiene costo.',[{t:'Abrir calendario de citas',href:CAL},{t:'💬 Agendar por WhatsApp',href:waLab('Hola, quiero agendar una cita.')},{t:'🏠 Menú',cmd:'menu'}]);return}
   if(FLUJO&&c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
   if(c==='rs:ok'){rsOk();return}
   if(c==='rs:cambiar'){pd={cb:'rs',paso:'nombre'};say('Escribe tu <b>nombre completo</b> abajo.');return}
@@ -357,6 +358,13 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   }
   var fr=ov.querySelector('iframe');if(!fr.src)fr.src=CAL_GV;
   ov.classList.add('on');
+  var cj=ov.querySelector('.cal-caja'),pn=document.getElementById('chat-panel');
+  if(cj){cj.style.height='';
+   if(pn&&innerWidth<=760&&getComputedStyle(pn).display!=='none'){
+    var rt=pn.getBoundingClientRect();
+    if(rt.top>120)cj.style.height=(rt.top-16)+'px';
+   }
+  }
  }
  document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('a[href*="appointments/schedules"]');
