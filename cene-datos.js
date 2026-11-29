@@ -297,16 +297,22 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===String(c).toLowerCase()})[0];inicia(e?e.n:'')};
  var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'},{t:'📄 Mis resultados',cmd:'rs:go'}];
  function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)})}
+ function alFinal(){var m=$('chat-msgs');if(!m)return;var d=m.lastElementChild;if(!d)return;
+  var mb=d.offsetTop+d.offsetHeight,vh=m.clientHeight;
+  if(d.offsetHeight<vh-12)m.scrollTop=Math.max(0,mb-vh+10);else m.scrollTop=Math.max(0,d.offsetTop-8)}
+ function vigilaPanel(){var p=$('chat-panel');if(!p||p.__vp)return;p.__vp=1;
+  new MutationObserver(function(){if(p.classList.contains('abierto')){setTimeout(alFinal,80);setTimeout(alFinal,450)}}).observe(p,{attributes:true,attributeFilter:['class']})}
  function vigila(){var m=$('chat-msgs');if(!m||m.__vig)return;m.__vig=1;
   new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(d){
    if(!d.classList||!d.classList.contains('bot')||d.__v)return;d.__v=1;var t=d.textContent||'';
    if(/^No (encontré|entendí)/.test(t)&&!/catálogo publicado/.test(t)){d.innerHTML='No te entendí bien. ¿Qué quieres hacer? Toca una opción o escribe, por ejemplo: <i>"quiero una cita para mañana"</i>.';d.querySelectorAll('.chips-as').forEach(function(x){x.remove()});chips(d,MENU.concat([{t:'💬 WhatsApp',href:wa('Hola, tengo una duda desde la página web de CENESPHE.')}]))}
+   setTimeout(alFinal,60);setTimeout(alFinal,450);
    enriqTodo(d);
    if(/Presupuesto preliminar/.test(t)){lastQ=[];(t.match(/•\s[^:•]+:/g)||[]).forEach(function(x){var n=x.replace(/^•\s/,'').replace(/:$/,'');if(!/no lo encuentro|hay varios/.test(n))lastQ.push(n)});chips(d,[{t:'📅 Agendar con esta cotización',cmd:'ct:q'}])}
    else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
   })})}).observe(m,{childList:true})}
  function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
- function arranca(){vigila();botonCarrito()}
+ function arranca(){vigila();botonCarrito();vigilaPanel()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
