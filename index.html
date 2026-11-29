@@ -216,7 +216,9 @@
   #mapa{position:absolute;inset:0;min-height:340px;z-index:1}
   .mapa-fila{position:absolute;left:10px;right:10px;z-index:1100;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
   .mapa-fila button,.mapa-fila a{pointer-events:auto}
-  .fila-top{top:10px}
+  .fila-top{top:10px;left:52px}
+  .fila-top .mapa-ruta{font-size:.72rem;padding:7px 10px}
+  .fila-top .mapa-centrar{font-size:.72rem;padding:7px 10px}
   .fila-bottom{bottom:10px;justify-content:flex-end}
   .mapa-sat-thumb{position:absolute;left:10px;bottom:10px;z-index:1100;width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(11,38,80,.4);cursor:pointer;padding:0;background-image:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/59326/30297');background-size:cover;background-position:center}
   .mapa-sat-thumb.modo-mapa{background-image:url('https://tile.openstreetmap.org/17/59326/30297.png')}
@@ -1134,4 +1136,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-  </html>
+            </html>
