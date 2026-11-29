@@ -313,7 +313,9 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
   })})}).observe(m,{childList:true})}
  function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
- function arranca(){vigila();botonCarrito();vigilaPanel()}
+ function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
+ function arranca(){vigila();botonCarrito();vigilaPanel();
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
