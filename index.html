@@ -260,11 +260,6 @@
       <span class="etiqueta">San Pablo Huixtepec, Zimatlán, Oaxaca</span>
       <h1>Toma de muestras para <span>análisis clínicos</span>, cerca de ti</h1>
       <p class="sub">En CENESPHE cuidamos tu salud con atención cálida y profesional. Toma de muestras a domicilio sin costo y resultados como tú prefieras: en el laboratorio, a domicilio o por WhatsApp.</p>
-      <div class="acciones">
-        <a class="btn btn-wa" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP" target="_blank" rel="noopener">Agendar cita</a>
-        <a class="btn btn-linea" href="https://wa.me/529516516815?text=Hola%2C+quiero+cotizar+un+estudio+de+laboratorio." target="_blank" rel="noopener">Cotizar mi estudio</a>
-        <a class="btn btn-linea" href="https://maps.app.goo.gl/P8hjCZTjE975R2tL8" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
       <div class="stats">
         <div class="stat"><div class="num"><span class="contador" data-hasta="7">0</span>/7</div><div class="lbl">días abierto</div></div>
         <div class="stat"><div class="num"><span class="contador" data-hasta="12">0</span> h</div><div class="lbl">al día: 7:00–19:00</div></div>
@@ -391,13 +386,6 @@
         <p>Recíbelos en tu teléfono, rápido y seguro.</p>
       </div>
     </div>
-    <div style="margin-top:46px" class="banda reveal">
-      <div>
-        <h3>¿No sabes qué estudio necesitas?</h3>
-        <p>Escríbenos por WhatsApp y te cotizamos tu estudio con gusto. También trabajamos con médicos de la región.</p>
-      </div>
-      <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-    </div>
   </div>
 </section>
 
@@ -450,16 +438,6 @@
         <div class="faq-r"><div><p>Sí. Trabajamos con médicos de la región y procesamos las solicitudes que ellos nos envían. Trae tu solicitud o pídele a tu médico que nos la haga llegar.</p></div></div>
       </div>
     </div>
-    <div style="margin-top:46px" class="banda reveal" id="cita">
-      <div>
-        <h3>Agenda tu cita</h3>
-        <p>Toma de muestras en el laboratorio o a domicilio sin costo, todos los días de 7:00 a 19:00. Elige la fecha y hora que te convenga en el calendario en línea y te llega la confirmación a tu correo. Si prefieres, también puedes agendar por WhatsApp.</p>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-wa" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP" target="_blank" rel="noopener">Elegir fecha y hora</a>
-        <a class="btn btn-linea" href="https://wa.me/529516516815?text=Hola%2C+quiero+agendar+una+cita+para+toma+de+muestras.+Me+interesa+la+toma+a+domicilio+sin+costo." target="_blank" rel="noopener">Agendar por WhatsApp</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -501,8 +479,6 @@
       <div class="contacto-card">
         <h4>WhatsApp</h4>
         <p>951 651 6815<br>Cotizaciones y citas a domicilio</p>
-        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+agendar+una+cita+para+toma+de+muestras.+Me+interesa+la+toma+a+domicilio+sin+costo." target="_blank" rel="noopener">Agendar por WhatsApp</a>
-        <a class="btn btn-azul" href="https://wa.me/529516516815?text=Hola%2C+quiero+cotizar+un+estudio+de+laboratorio." target="_blank" rel="noopener">Cotizar mi estudio</a>
       </div>
       <div class="contacto-card">
         <h4>Canal de WhatsApp</h4>
@@ -538,13 +514,13 @@
 <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Asistente CENESPHE">
   <div class="chat-head">
     <span class="dot"></span>
-    <strong>Asistente CENESPHE<small>Te respondemos personalmente por WhatsApp</small></strong>
+    <strong>Asistente CENESPHE</strong>
     <button class="chat-cerrar" id="chat-cerrar" aria-label="Cerrar chat">✕</button>
   </div>
   <div class="chat-msgs" id="chat-msgs">
-    <div class="msg bot">¡Hola! 👋 Soy el asistente de CENESPHE. Escribe tu duda (horarios, estudios, preparación, ubicación) y te la mandamos al laboratorio por WhatsApp para responderte personalmente.</div>
+    <div class="msg bot">Hola, ¿en qué te ayudamos?</div>
   </div>
-  <div class="chat-aviso">Por favor no escribas síntomas ni datos personales aquí.</div>
+  <div class="chat-aviso">No escribas síntomas ni datos personales.</div>
   <form class="chat-form" id="chat-form">
     <input id="chat-input" type="text" placeholder="Escribe tu duda…" autocomplete="off" maxlength="300" aria-label="Escribe tu duda">
     <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M2.7 21.3 23 12 2.7 2.7 2.69 10l14.6 2-14.6 2 .01 7.3Z"/></svg></button>
@@ -594,7 +570,7 @@
     const yo=document.createElement('div'); yo.className='msg yo'; yo.textContent=txt; chatMsgs.appendChild(yo);
     chatInput.value='';
     const bot=document.createElement('div'); bot.className='msg bot';
-    bot.textContent='Gracias. Te abro WhatsApp con tu mensaje listo para enviar; el laboratorio te responde personalmente. 🩵';
+    bot.textContent='¡Gracias!';
     chatMsgs.appendChild(bot); chatMsgs.scrollTop=chatMsgs.scrollHeight;
     const url='https://wa.me/529516516815?text='+encodeURIComponent('Hola, tengo una duda desde la página web: '+txt);
     setTimeout(()=>window.open(url,'_blank','noopener'),600);
@@ -602,4 +578,4 @@
 </script>
 
 </body>
-    </html>
+        </html>
