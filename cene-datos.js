@@ -151,11 +151,15 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
 
 /* ===== Agenda en el chat: horarios para tocar, nombre y teléfono. Sin datos en el repositorio. ===== */
 (function(){
- var EP=window.CENE_AGENDA_URL||'';
  var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
  var WA='529583123986';
  var DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
- var st=null;
+ var st=null,lastQ=[];
+ function ep(){return window.CENE_AGENDA_URL||''}
+ function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
+ function guarda(o){try{var v=lee();for(var k in o)v[k]=o[k];localStorage.setItem('cene-pac',JSON.stringify(v))}catch(e){}}
+ function olvida(){try{localStorage.removeItem('cene-pac')}catch(e){}}
+ function carrito(){return [].map.call(document.querySelectorAll('#cart-lista .ci-n'),function(x){return x.textContent}).join(', ')}
  function $(i){return document.getElementById(i)}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function nz(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
@@ -175,28 +179,34 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var h=hoyMx(),ch=[];for(var i=0;i<7;i++){var d=sumaDias(h,i);ch.push({t:(i==0?'Hoy · ':i==1?'Mañana · ':'')+dia(d),cmd:'ct:d:'+iso(d)})}
   ch.push({t:'🏠 Menú',cmd:'menu'});say(prefijo,ch)}
  function inicia(estudio,fechaPre){
-  abre();st={est:estudio||'',f:'',h:'',nom:'',tel:'',paso:'dia'};
+  abre();estudio=estudio||lastQ.join(', ')||carrito();st={est:estudio||'',f:'',h:'',nom:'',tel:'',paso:'dia'};
   var pre='📅 <b>Agendar cita</b>'+(estudio?'<br>Estudio: <b>'+esc(estudio)+'</b>':'')+'<br>Elige el día:';
-  if(!EP){respaldo('📅 <b>Agendar cita</b>'+(estudio?'<br>Estudio: <b>'+esc(estudio)+'</b>':''));return}
+  if(!ep()){respaldo('📅 <b>Agendar cita</b>'+(estudio?'<br>Estudio: <b>'+esc(estudio)+'</b>':''));return}
   if(fechaPre){elDia(fechaPre);return}
   dias(pre)}
  function elDia(f){
   st.f=f;st.paso='hora';var d=new Date(f+'T00:00:00Z');
   say('Buscando horarios del <b>'+dia(d)+'</b>…');
   var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},12000);
-  fetch(EP+(EP.indexOf('?')<0?'?':'&')+'action=slots&date='+f,{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);
+  fetch(ep()+(ep().indexOf('?')<0?'?':'&')+'action=slots&date='+f,{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);
    if(!j||!j.ok){respaldo('No pude consultar los horarios.');return}
    if(!j.slots||!j.slots.length){dias('Ese día ya no hay horarios libres. Elige otro día:');return}
-   var ch=j.slots.map(function(s){return{t:s,cmd:'ct:h:'+s}});ch.push({t:'↩ Otro día',cmd:'ct:otro'});
-   say('Horarios libres del <b>'+dia(d)+'</b> (hora de Oaxaca). Toca el que prefieras:',ch)}).catch(function(){clearTimeout(to);respaldo('No pude consultar los horarios en este momento.')})}
+   st.sl=j.slots;muestraHoras(d)}).catch(function(){clearTimeout(to);respaldo('No pude consultar los horarios en este momento.')})}
+ function muestraHoras(d){
+  var sl=st.sl,ch;d=d||new Date(st.f+'T00:00:00Z');
+  if(sl.length<=12)ch=sl.map(function(s){return{t:s,cmd:'ct:h:'+s}});
+  else{var g={};sl.forEach(function(s){g[s.slice(0,2)]=(g[s.slice(0,2)]||0)+1});ch=Object.keys(g).map(function(h){return{t:h+':00 h',cmd:'ct:g:'+h}})}
+  ch.push({t:'↩ Otro día',cmd:'ct:otro'});
+  say('Horarios libres del <b>'+dia(d)+'</b> (hora de Oaxaca). '+(sl.length<=12?'Toca el que prefieras:':'Elige la hora:'),ch)}
+ function siguiente(){var p=lee();if(p.nom&&p.tel){st.nom=p.nom;st.tel=p.tel;confirma()}else pideNombre()}
  function pideNombre(){st.paso='nombre';say('Perfecto: <b>'+dia(new Date(st.f+'T00:00:00Z'))+' a las '+esc(st.h)+'</b>.<br>Escribe tu <b>nombre completo</b> abajo.<br><small>Tu nombre y teléfono solo se usan para tu cita.</small>')}
  function confirma(){
   st.paso='conf';
-  say('Revisa tu cita:<br>📅 <b>'+dia(new Date(st.f+'T00:00:00Z'))+' · '+esc(st.h)+'</b><br>👤 '+esc(st.nom)+'<br>📱 '+esc(st.tel)+(st.est?'<br>🧪 '+esc(st.est):'')+'<br>Toma a domicilio sin costo.',[{t:'✅ Confirmar cita',cmd:'ct:ok'},{t:'✏️ Cambiar',cmd:'ct:otro'},{t:'🏠 Menú',cmd:'menu'}])}
+  say('Revisa tu cita:<br>📅 <b>'+dia(new Date(st.f+'T00:00:00Z'))+' · '+esc(st.h)+'</b><br>👤 '+esc(st.nom)+'<br>📱 '+esc(st.tel)+(st.est?'<br>🧪 '+esc(st.est):'')+'<br>Toma a domicilio sin costo.',[{t:'✅ Confirmar cita',cmd:'ct:ok'},{t:'✏️ Cambiar mis datos',cmd:'ct:datos'},{t:'🕐 Otro horario',cmd:'ct:otro'},{t:'🗑 Olvidar mis datos',cmd:'ct:olvida'},{t:'🏠 Menú',cmd:'menu'}])}
  function envia(){
   if(st.envio)return;st.envio=1;st.paso='envio';say('Agendando tu cita…');
   var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},20000);
-  fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({date:st.f,time:st.h,name:st.nom,phone:st.tel,study:st.est,hp:''}),signal:ctl.signal})
+  fetch(ep(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({date:st.f,time:st.h,name:st.nom,phone:st.tel,study:st.est,hp:''}),signal:ctl.signal})
   .then(function(r){return r.json()}).then(function(j){clearTimeout(to);st.envio=0;
    if(j&&j.ok){var d=dia(new Date(st.f+'T00:00:00Z'));say('✅ <b>¡Cita agendada!</b><br>'+d+' a las '+esc(st.h)+'<br>CENESPHE · Valerio Trujano y Av. Juárez, San Pablo Huixtepec. Si necesitas cambiarla escríbenos al 951 651 6815.',[{t:'🏠 Menú',cmd:'menu'}]);st=null}
    else if(j&&j.error==='ocupado'){say('Ese horario se acaba de ocupar.');elDia(st.f)}
@@ -206,14 +216,23 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(!st&&c!=='agendar')return;
   var m;
   if(m=c.match(/^ct:d:(\d{4}-\d{2}-\d{2})$/)){yo(dia(new Date(m[1]+'T00:00:00Z')));elDia(m[1]);return}
-  if(m=c.match(/^ct:h:(\d{2}:\d{2})$/)){st.h=m[1];yo(m[1]);pideNombre();return}
+  if(m=c.match(/^ct:g:(\d{2})$/)){yo(m[1]+':00 h');var ch=st.sl.filter(function(s){return s.slice(0,2)===m[1]}).map(function(s){return{t:s,cmd:'ct:h:'+s}});ch.push({t:'↩ Otra hora',cmd:'ct:hs'});say('Minutos disponibles a las '+m[1]+' h:',ch);return}
+  if(c==='ct:hs'){muestraHoras();return}
+  if(c==='ct:datos'){st.paso='nombre';say('Escribe tu <b>nombre completo</b> abajo.');return}
+  if(c==='ct:olvida'){olvida();st.nom='';st.tel='';say('Listo, borré tus datos de este navegador.');pideNombre();return}
+  if(c==='ct:q'){yo('Agendar con mi cotización');inicia('');return}
+  if(m=c.match(/^ct:h:(\d{2}:\d{2})$/)){st.h=m[1];yo(m[1]);siguiente();return}
   if(c==='ct:ok'){if(st.paso==='conf')envia();return}
  }
+ function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
  function parse(t){
-  var n=nz(t);if(!/\b(cita|citas|agendar|agenda|reservar|apartar)\b/.test(n))return null;
+  var n=nz(t).replace(/[^a-z0-9 ]/g,' '),c=n.replace(/\s+/g,'');
+  var tk=n.split(/\s+/).filter(Boolean),ok=/cita|agend|reserv|apart|turno/.test(c)&&c.length<80;
+  if(!ok)ok=tk.some(function(w){return w.length>=4&&(lev(w,'cita')<=1||lev(w,'citas')<=1||lev(w,'agendar')<=2||lev(w,'agenda')<=1||lev(w,'agendarme')<=2)})&&tk.length<=8;
+  if(!ok)return null;
   var h=hoyMx(),f='';
-  if(/pasado manana/.test(n))f=iso(sumaDias(h,2));else if(/manana/.test(n))f=iso(sumaDias(h,1));else if(/\bhoy\b/.test(n))f=iso(h);
-  else{var w=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];for(var i=0;i<7;i++)if(n.indexOf(w[i])>=0){var d=(i-h.getUTCDay()+7)%7;f=iso(sumaDias(h,d||7))}}
+  if(/pasadomanana|pasadomana/.test(c))f=iso(sumaDias(h,2));else if(/manana|mañana|mnana|maana/.test(c))f=iso(sumaDias(h,1));else if(/hoy/.test(c))f=iso(h);
+  else{var w=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];for(var i=0;i<7;i++)if(c.indexOf(w[i])>=0){var d=(i-h.getUTCDay()+7)%7;f=iso(sumaDias(h,d||7))}}
   return {f:f}}
  function est(){var sel=window.CENE_DATOS&&window.CENE_DATOS.est;return sel}
  document.addEventListener('submit',function(ev){
@@ -226,7 +245,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(st&&st.paso==='tel'){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
    var d=t.replace(/\D/g,'');if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);
    if(d.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
-   st.tel=d;confirma();return}
+   st.tel=d;guarda({nom:st.nom,tel:st.tel});confirma();return}
   var p=parse(t);
   if(p){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);inicia(st&&st.est||'',p.f);return}
  },true);
@@ -236,11 +255,23 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
   if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
-  var m=EP&&c.match(/^ag:([A-Za-z0-9]+)$/);
+  var m=ep()&&c.match(/^ag:([A-Za-z0-9]+)$/);
   if(m){ev.stopImmediatePropagation();ev.preventDefault();var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===m[1].toLowerCase()})[0];inicia(e?e.n:'')}
  },true);
  var prev=window.CeneAgendar;
- window.CeneAgendar=function(c){if(!EP&&prev){prev(c);return}
+ window.CeneAgendar=function(c){if(!ep()&&prev){prev(c);return}
   var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===String(c).toLowerCase()})[0];inicia(e?e.n:'')};
+ var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'}];
+ function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)})}
+ function vigila(){var m=$('chat-msgs');if(!m||m.__vig)return;m.__vig=1;
+  new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(d){
+   if(!d.classList||!d.classList.contains('bot')||d.__v)return;d.__v=1;var t=d.textContent||'';
+   if(/^No (encontré|entendí)/.test(t)&&!/catálogo publicado/.test(t)){d.innerHTML='No te entendí bien. ¿Qué quieres hacer? Toca una opción o escribe, por ejemplo: <i>"quiero una cita para mañana"</i>.';d.querySelectorAll('.chips-as').forEach(function(x){x.remove()});chips(d,MENU.concat([{t:'💬 WhatsApp',href:wa('Hola, tengo una duda desde la página web de CENESPHE.')}]))}
+   else if(/Presupuesto preliminar/.test(t)){lastQ=[];(t.match(/•\s[^:•]+:/g)||[]).forEach(function(x){var n=x.replace(/^•\s/,'').replace(/:$/,'');if(!/no lo encuentro|hay varios/.test(n))lastQ.push(n)});chips(d,[{t:'📅 Agendar con esta cotización',cmd:'ct:q'}])}
+   else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
+  })})}).observe(m,{childList:true})}
+ function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
+ function arranca(){vigila();botonCarrito()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
