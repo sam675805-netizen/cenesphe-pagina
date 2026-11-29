@@ -171,6 +171,8 @@
   .msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:.88rem;line-height:1.45}
   .msg.bot{background:#fff;color:#33465a;border:1px solid #e2ecf4;border-bottom-left-radius:4px;align-self:flex-start}
   .msg.yo{background:var(--azul);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .msg.aviso{align-self:center;background:none;border:none;color:#6b7f93;font-size:.72rem;text-align:center;max-width:95%;padding:2px 6px}
+  .msg.aviso a{color:var(--azul);font-weight:600;text-decoration:underline}
   .chat-aviso{padding:8px 14px;font-size:.72rem;color:#6b7f93;background:#eef4f9;border-top:1px solid #e2ecf4}
   .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2ecf4;background:#fff}
   .chat-form input{flex:1;border:1.5px solid #d7e3ef;border-radius:999px;padding:10px 14px;font-size:.9rem;outline:none;font-family:inherit;min-width:0}
@@ -611,13 +613,14 @@
     const txt=chatInput.value.trim(); if(!txt) return;
     const yo=document.createElement('div'); yo.className='msg yo'; yo.textContent=txt; chatMsgs.appendChild(yo);
     chatInput.value='';
-    const bot=document.createElement('div'); bot.className='msg bot';
-    bot.textContent='¡Gracias!';
-    chatMsgs.appendChild(bot); chatMsgs.scrollTop=chatMsgs.scrollHeight;
     const url='https://wa.me/529516516815?text='+encodeURIComponent('Hola, tengo una duda desde la página web: '+txt);
-    setTimeout(()=>window.open(url,'_blank','noopener'),600);
+    const win=window.open(url,'_blank','noopener');
+    const aviso=document.createElement('div'); aviso.className='msg aviso';
+    if(win){ aviso.textContent='Tu mensaje se abrió en WhatsApp; envíalo ahí y te respondemos.'; }
+    else { aviso.innerHTML='Tu navegador bloqueó la ventana. <a href="'+url+'" target="_blank" rel="noopener">Toca aquí para abrir WhatsApp con tu mensaje</a>.'; }
+    chatMsgs.appendChild(aviso); chatMsgs.scrollTop=chatMsgs.scrollHeight;
   });
 </script>
 
 </body>
-    </html>
+  </html>
