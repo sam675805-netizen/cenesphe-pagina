@@ -214,7 +214,9 @@
   .direccion{font-size:1.05rem;color:#33465a;margin-bottom:16px}
   .mapa{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);min-height:340px;background:#dde8f2;position:relative}
   #mapa{position:absolute;inset:0;min-height:340px}
-  .mapa-botones{position:absolute;top:10px;right:10px;z-index:1100;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .mapa-botones{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+  .mapa-sat-thumb{position:absolute;left:10px;bottom:10px;z-index:1100;width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(11,38,80,.4);cursor:pointer;padding:0;background-image:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/59326/30297');background-size:cover;background-position:center}
+  .mapa-sat-thumb.modo-mapa{background-image:url('https://tile.openstreetmap.org/17/59326/30297.png')}
   .mapa-ruta{background:linear-gradient(135deg,var(--teal),#0e8a7a);color:#fff;border:none;border-radius:999px;padding:10px 16px;font:700 .82rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(18,122,110,.4);transition:transform .3s cubic-bezier(.32,.72,0,1)}
   .mapa-ruta:active{transform:scale(.94)}
   .mapa-msg{margin:8px 2px 0;font-size:.84rem;color:#33465a;display:none}
@@ -703,13 +705,13 @@ header{
       <div class="mapa">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <div id="mapa" aria-label="Mapa de CENESPHE en San Pablo Huixtepec"></div>
-        <div class="mapa-botones">
-          <button type="button" class="mapa-ruta" id="mapa-ruta">🧭 Cómo llegar desde mi ubicación</button>
-          <button type="button" class="mapa-centrar" id="mapa-centrar">📍 Centrar en CENESPHE</button>
-          <button type="button" class="mapa-mini" id="mapa-satelite">🛰️ Satélite</button>
-          <button type="button" class="mapa-mini" id="mapa-full">⛶ Pantalla completa</button>
-          <a class="mapa-mini" id="mapa-abrir" href="https://www.google.com/maps?q=16.8092874,-96.7860398" target="_blank" rel="noopener">🗺️ Abrir en Google Maps</a>
-        </div>
+        <button type="button" class="mapa-sat-thumb" id="mapa-satelite" aria-label="Cambiar a vista satélite" title="Satélite"></button>
+      </div>
+      <div class="mapa-botones">
+        <button type="button" class="mapa-ruta" id="mapa-ruta">🧭 Cómo llegar desde mi ubicación</button>
+        <button type="button" class="mapa-centrar" id="mapa-centrar">📍 Centrar en CENESPHE</button>
+        <button type="button" class="mapa-mini" id="mapa-full">⛶ Pantalla completa</button>
+        <a class="mapa-mini" id="mapa-abrir" href="https://www.google.com/maps?q=16.8092874,-96.7860398" target="_blank" rel="noopener">🗺️ Abrir en Google Maps</a>
       </div>
       <p class="mapa-msg" id="mapa-msg" aria-live="polite"></p>
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -724,7 +726,7 @@ header{
         var satelite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
         calles.addTo(mapa);
         var esSat=false;
-        document.getElementById('mapa-satelite').addEventListener('click',function(){if(esSat){mapa.removeLayer(satelite);calles.addTo(mapa);this.textContent='🛰️ Satélite'}else{mapa.removeLayer(calles);satelite.addTo(mapa);this.textContent='🗺️ Mapa'}esSat=!esSat});
+        document.getElementById('mapa-satelite').addEventListener('click',function(){if(esSat){mapa.removeLayer(satelite);calles.addTo(mapa);this.classList.remove('modo-mapa');this.setAttribute('aria-label','Cambiar a vista satélite')}else{mapa.removeLayer(calles);satelite.addTo(mapa);this.classList.add('modo-mapa');this.setAttribute('aria-label','Cambiar a vista de mapa')}esSat=!esSat});
         document.getElementById('mapa-full').addEventListener('click',function(){var c=document.querySelector('.mapa');if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen()}else if(c.requestFullscreen)c.requestFullscreen()});
         document.addEventListener('fullscreenchange',function(){setTimeout(function(){mapa.invalidateSize()},300)});
         L.marker(CEN).addTo(mapa).bindPopup('<b>CENESPHE</b><br>Esquina Valerio Trujano y Av. Juárez');
@@ -1126,4 +1128,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-                                                                </html>
+                </html>
