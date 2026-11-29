@@ -290,6 +290,7 @@
   .chip-as{background:#eef4fb;border:1px solid #cfdeef;color:#123a75;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit}
   a.chip-as{text-decoration:none;display:inline-block}
   .chip-as:hover{background:#dcebfb}
+  .ci{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.3em;flex:none}
   .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2ecf4;background:#fff}
   .chat-form input{flex:1;border:1.5px solid #d7e3ef;border-radius:999px;padding:10px 14px;font-size:.9rem;outline:none;font-family:inherit;min-width:0}
   .chat-form input:focus{border-color:var(--teal)}
@@ -894,7 +895,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129z51"></script>
+<script src="cene-datos.js?v=20261129z52"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1076,8 +1077,11 @@ function irSeccion(id,resaltar){
 }
 
 
-function chipsHtml(chips){var h='<div class="chips-as">';chips.forEach(function(c){if(c.href)h+='<a class="chip-as" href="'+c.href+'" target="_blank" rel="noopener">'+esc(c.t)+'</a>';else h+='<button type="button" class="chip-as" data-cmd="'+esc(c.cmd)+'">'+esc(c.t)+'</button>'});return h+'</div>'}
-function say(html,chips){var d=document.createElement('div');d.className='msg bot';d.innerHTML=html+(chips?chipsHtml(chips):'');msgs.appendChild(d);
+var ICO={"💰": "<circle cx='12' cy='12' r='9'/><path d='M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5'/>", "📋": "<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4h6v3H9zM8.5 12h7M8.5 16h5'/>", "🎉": "<rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13M5 12v9h14v-9M12 8c-2-4-6-3-5 0 .5 1.5 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1-5 0z'/>", "📖": "<path d='M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z'/>", "🕐": "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>", "📍": "<path d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/><circle cx='12' cy='9.5' r='2.5'/>", "📅": "<rect x='3' y='4.5' width='18' height='16' rx='2'/><path d='M3 10h18M8 2.5v4M16 2.5v4'/>", "💬": "<path d='M21 12a8 8 0 0 1-11.8 7L3 20.5l1.6-5A8 8 0 1 1 21 12z'/>", "🏠": "<path d='M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6'/>", "🛒": "<circle cx='9' cy='20' r='1.5'/><circle cx='18' cy='20' r='1.5'/><path d='M2 3h3l2.5 12h11l2-8H6'/>", "🔬": "<path d='M10 2v6L4 20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L14 8V2M8.5 2h7M7 15h10'/>", "🗺": "<path d='M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14'/>", "🧪": "<path d='M9 2h6M10 2v8L5.5 19a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 10V2M8 15h8'/>", "🔎": "<circle cx='11' cy='11' r='7'/><path d='M21 21l-5-5'/>", "⏱": "<circle cx='12' cy='13' r='8'/><path d='M12 9v4l2 2M9 2h6'/>", "📱": "<rect x='6' y='2' width='12' height='20' rx='2'/><path d='M11 18h2'/>", "📂": "<path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>"};
+var ICO_RX=new RegExp(Object.keys(ICO).join('|'),'g');
+function ico(h){return String(h).replace(ICO_RX,function(m){return '<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[m]+'</svg>'})}
+function chipsHtml(chips){var h='<div class="chips-as">';chips.forEach(function(c){if(c.href)h+='<a class="chip-as" href="'+c.href+'" target="_blank" rel="noopener">'+esc(c.t)+'</a>';else h+='<button type="button" class="chip-as" data-cmd="'+esc(c.cmd)+'">'+esc(c.t)+'</button>'});return ico(h+'</div>')}
+function say(html,chips){var d=document.createElement('div');d.className='msg bot';d.innerHTML=ico(html)+(chips?chipsHtml(chips):'');msgs.appendChild(d);
  function alInicio(){var top=d.getBoundingClientRect().top-msgs.getBoundingClientRect().top+msgs.scrollTop;msgs.scrollTop=Math.max(0,top-8)}
  alInicio();
  d.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',alInicio)});
