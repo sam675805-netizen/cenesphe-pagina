@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CENESPHE — Toma de muestras para análisis clínicos | San Pablo Huixtepec, Oaxaca</title>
+<meta name="description" content="CENESPHE: toma de muestras para análisis clínicos en San Pablo Huixtepec, Zimatlán, Oaxaca. Toma a domicilio sin costo, abierto todos los días de 7:00 a 19:00. Resultados en el laboratorio, a domicilio o por WhatsApp.">
+<style>
+  :root{
+    --azul:#0b4f8a; --azul-osc:#083a66; --teal:#0e9aa7; --teal-claro:#e3f4f6;
+    --acento:#f2a03d; --gris:#5b6b7a; --fondo:#f6f9fc;
+    --sombra:0 10px 30px rgba(8,58,102,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#22303e;background:var(--fondo);line-height:1.6}
+  a{color:var(--azul);text-decoration:none}
+  .contenedor{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);box-shadow:0 2px 12px rgba(8,58,102,.08)}
+  .barra{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1080px;margin:0 auto;gap:10px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--azul);letter-spacing:.5px}
+  .marca svg{width:34px;height:34px}
+  nav.menu{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  nav.menu a{color:#33465a;font-weight:600;font-size:.95rem}
+  nav.menu a:hover{color:var(--teal)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:#22c55e;color:#fff;box-shadow:0 6px 16px rgba(34,197,94,.35)}
+  .btn-azul{background:var(--azul);color:#fff;box-shadow:0 6px 16px rgba(11,79,138,.3)}
+  .btn-linea{background:transparent;color:var(--azul);border:2px solid var(--azul)}
+  .btn-chico{padding:8px 16px;font-size:.9rem}
+
+  .hero{background:linear-gradient(135deg,var(--azul-osc) 0%,var(--azul) 55%,var(--teal) 100%);color:#fff;padding:88px 0 76px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;background:rgba(255,255,255,.07);border-radius:50%}
+  .hero::before{content:"";position:absolute;right:60px;bottom:-180px;width:300px;height:300px;background:rgba(255,255,255,.05);border-radius:50%}
+  .hero .contenedor{position:relative;z-index:2}
+  .etiqueta{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:6px 16px;border-radius:999px;font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;max-width:760px}
+  .hero h1 span{color:#aef3e9}
+  .hero p.sub{font-size:1.15rem;max-width:640px;color:#dcecf5;margin-bottom:30px}
+  .hero .acciones{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .btn-linea{color:#fff;border-color:rgba(255,255,255,.75)}
+  .sellos{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+  .sello{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 18px;font-size:.92rem;font-weight:600;display:flex;align-items:center;gap:8px}
+
+  section{padding:72px 0}
+  .titulo-seccion{text-align:center;margin-bottom:14px}
+  .titulo-seccion h2{font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--azul-osc)}
+  .titulo-seccion p{color:var(--gris);max-width:620px;margin:0 auto 40px}
+
+  .grid{display:grid;gap:22px}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:#fff;border-radius:18px;padding:28px 24px;box-shadow:var(--sombra);border-top:4px solid var(--teal)}
+  .card h3{color:var(--azul-osc);margin-bottom:8px;font-size:1.1rem}
+  .card p{color:var(--gris);font-size:.95rem}
+  .icono{width:46px;height:46px;border-radius:12px;background:var(--teal-claro);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .icono svg{width:26px;height:26px;stroke:var(--teal)}
+
+  .lista-estudios{columns:2;column-gap:32px;background:#fff;border-radius:18px;box-shadow:var(--sombra);padding:32px 36px;margin-top:8px}
+  .lista-estudios li{list-style:none;padding:8px 0;border-bottom:1px dashed #dbe6ef;color:#33465a;break-inside:avoid}
+  .lista-estudios li::before{content:"✔";color:var(--teal);margin-right:10px;font-weight:700}
+  @media(max-width:600px){.lista-estudios{columns:1}}
+
+  .banda{background:linear-gradient(135deg,var(--teal) 0%,var(--azul) 100%);color:#fff;border-radius:22px;padding:40px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--sombra)}
+  .banda h3{font-size:1.5rem;margin-bottom:6px}
+  .banda p{color:#dff3f5;max-width:520px}
+
+  .horario-ubicacion{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.horario-ubicacion{grid-template-columns:1fr}}
+  .panel{background:#fff;border-radius:18px;box-shadow:var(--sombra);padding:30px}
+  .panel h3{color:var(--azul-osc);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .panel h3 svg{width:24px;height:24px;stroke:var(--teal)}
+  .horas{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #dbe6ef;color:#33465a}
+  .horas strong{color:var(--azul-osc)}
+  .nota{font-size:.88rem;color:var(--gris);margin-top:12px}
+  .direccion{font-size:1.05rem;color:#33465a;margin-bottom:18px}
+
+  .contacto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .contacto-card{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--sombra);text-align:center}
+  .contacto-card h4{color:var(--azul-osc);margin-bottom:6px}
+  .contacto-card p{color:var(--gris);font-size:.9rem;margin-bottom:14px}
+  .contacto-card .btn{width:100%}
+
+  footer{background:var(--azul-osc);color:#cfe2f0;padding:36px 0;text-align:center}
+  footer .lema{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:6px}
+  footer p{font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barra">
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" fill="#0e9aa7"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      CENESPHE
+    </a>
+    <nav class="menu">
+      <a href="#servicios">Servicios</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#horario">Horario y ubicación</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-wa btn-chico" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="contenedor">
+    <span class="etiqueta">San Pablo Huixtepec, Zimatlán, Oaxaca</span>
+    <h1>Toma de muestras para <span>análisis clínicos</span>, cerca de ti</h1>
+    <p class="sub">En CENESPHE cuidamos tu salud con atención cálida y profesional. Toma de muestras a domicilio sin costo y resultados como tú prefieras: en el laboratorio, a domicilio o por WhatsApp.</p>
+    <div class="acciones">
+      <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Pedir información por WhatsApp</a>
+      <a class="btn btn-linea" href="https://maps.app.goo.gl/P8hjCZTjE975R2tL8" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="sellos">
+      <div class="sello">🏠 Toma a domicilio sin costo</div>
+      <div class="sello">🕖 Abierto todos los días 7:00–19:00</div>
+      <div class="sello">📲 Resultados por WhatsApp</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h2>Nuestros servicios</h2>
+      <p>Estudios de laboratorio para tu salud, tu familia, tu escuela o tu trabajo.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6L4 20a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V2"/><path d="M8 2h8"/><path d="M7 16h10"/></svg></div>
+        <h3>Análisis clínicos</h3>
+        <p>Amplio catálogo de estudios de sangre, orina y cultivos, procesados con laboratorios de referencia certificados.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Toma de muestras a domicilio</h3>
+        <p>Sin costo adicional. Agenda por WhatsApp y vamos a tu casa en San Pablo Huixtepec y alrededores.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <h3>Certificados y estudios de ingreso</h3>
+        <p>Tipo de sangre, certificados médicos, estudios prenupciales, antidoping y paquetes de ingreso escolar o laboral.</p>
+      </div>
+    </div>
+    <ul class="lista-estudios">
+      <li>Biometría hemática</li>
+      <li>Química sanguínea</li>
+      <li>Examen general de orina</li>
+      <li>Pruebas de embarazo</li>
+      <li>Cultivos y antibiogramas</li>
+      <li>Grupo sanguíneo y Rh</li>
+      <li>Estudios prenupciales</li>
+      <li>Antidoping</li>
+      <li>Chequeos anuales</li>
+      <li>Estudios de ingreso escolar y laboral</li>
+    </ul>
+  </div>
+</section>
+
+<section id="resultados" style="background:#eef5fa">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h2>Tus resultados, como tú prefieras</h2>
+      <p>Elige la forma de entrega que te quede mejor.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div>
+        <h3>En el laboratorio</h3>
+        <p>Recógelos directamente en nuestras instalaciones hasta las 7:00 pm.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="12" rx="1"/><path d="M15 10h4l4 4v4h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h3>Entrega a domicilio</h3>
+        <p>Pide que te los llevemos a tu casa.</p>
+      </div>
+      <div class="card">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+        <h3>Por WhatsApp</h3>
+        <p>Recíbelos en tu teléfono, rápido y seguro.</p>
+      </div>
+    </div>
+    <div style="margin-top:44px" class="banda">
+      <div>
+        <h3>¿No sabes qué estudio necesitas?</h3>
+        <p>Escríbenos por WhatsApp y te cotizamos tu estudio con gusto. También trabajamos con médicos de la región.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="horario">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h2>Horario y ubicación</h2>
+      <p>Estamos para servirte todos los días del año.</p>
+    </div>
+    <div class="horario-ubicacion">
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Horario</h3>
+        <div class="horas"><span>Lunes a domingo</span><strong>7:00 – 19:00</strong></div>
+        <div class="horas"><span>Toma de muestras a domicilio</span><strong>Sin costo</strong></div>
+        <div class="horas"><span>Entrega de resultados en laboratorio</span><strong>Hasta 19:00</strong></div>
+        <p class="nota">Abierto lunes a domingo, todos los días del año.</p>
+      </div>
+      <div class="panel">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Ubicación</h3>
+        <p class="direccion">Esquina Valerio Trujano y Av. Juárez,<br>Barrio San Antonio,<br>San Pablo Huixtepec, Zimatlán, Oaxaca</p>
+        <a class="btn btn-azul" href="https://maps.app.goo.gl/P8hjCZTjE975R2tL8" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="background:#eef5fa">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h2>Contacto</h2>
+      <p>Síguenos y escríbenos en tu canal favorito.</p>
+    </div>
+    <div class="contacto-grid">
+      <div class="contacto-card">
+        <h4>WhatsApp</h4>
+        <p>951 651 6815<br>Cotizaciones y citas a domicilio</p>
+        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Escribir</a>
+      </div>
+      <div class="contacto-card">
+        <h4>Canal de WhatsApp</h4>
+        <p>Promociones y consejos de salud</p>
+        <a class="btn btn-azul" href="https://whatsapp.com/channel/0029VacxYf0FMqrQAluf0515" target="_blank" rel="noopener">Seguir canal</a>
+      </div>
+      <div class="contacto-card">
+        <h4>Facebook</h4>
+        <p>Noticias, promociones y saludos</p>
+        <a class="btn btn-azul" href="https://www.facebook.com/CENESPHE/" target="_blank" rel="noopener">Visitar página</a>
+      </div>
+      <div class="contacto-card">
+        <h4>Telegram</h4>
+        <p>Canal CENESPHE Laboratorios</p>
+        <a class="btn btn-azul" href="https://t.me/CENESPHE_Laboratorios" target="_blank" rel="noopener">Unirse</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p class="lema">Servir con calidez</p>
+    <p>CENESPHE · Toma de muestras para análisis clínicos · San Pablo Huixtepec, Zimatlán, Oaxaca · WhatsApp 951 651 6815</p>
+  </div>
+</footer>
+
+</body>
+</html>
