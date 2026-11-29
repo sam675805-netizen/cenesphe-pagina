@@ -69,6 +69,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     var hasta=Math.min(arr.length,mostrados+PASO);
     for(var i=mostrados;i<hasta;i++){var d=document.createElement('div');d.innerHTML=tarjeta(arr[i]);d.firstChild.setAttribute('data-i',i);grid.appendChild(d.firstChild)}
     mostrados=hasta;
+    if(!arr.length){cuenta.innerHTML='No hay un estudio con ese nombre en el catálogo publicado. <a href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, ¿tienen este estudio?')+'" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>.';btn.style.display='none';return}
     cuenta.textContent='Mostrando '+mostrados+' de '+arr.length+' estudios'+(arr.length<total?' (catálogo completo: '+total+', usa el buscador)':'');
     btn.style.display=mostrados<arr.length?'block':'none';
     btn.textContent='Ver más ('+(arr.length-mostrados)+' restantes)';
