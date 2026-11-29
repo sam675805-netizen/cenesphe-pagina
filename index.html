@@ -714,9 +714,9 @@
   var st=null;
   function corrige(){var p=pos();if(p===0)irApos(P.length,false);else if(p===P.length+1)irApos(1,false)}
   track.addEventListener('scroll',function(){var r=realIdx(pos());var ds=dots.children;for(var k=0;k<ds.length;k++)ds[k].className=k===r?'on':'';clearTimeout(st);st=setTimeout(corrige,140)});
-  prev.addEventListener('click',function(){var p=pos();irApos(p<=1?0:p-1)});
-  next.addEventListener('click',function(){var p=pos();irApos(p>=P.length?P.length+1:p+1)});
-  dots.addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null)irApos(+i+1)});
+  prev.addEventListener('click',function(){reanudar();var p=pos();irApos(p<=1?0:p-1)});
+  next.addEventListener('click',function(){reanudar();var p=pos();irApos(p>=P.length?P.length+1:p+1)});
+  dots.addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null){reanudar();irApos(+i+1)}});
   /* Avance automático: avanza solo en la misma dirección (bucle), espera si lo tocan o pasan el cursor, respeta videos */
   var timer=null;
   function programar(ms){clearTimeout(timer);timer=setTimeout(siguiente,ms)}
@@ -909,4 +909,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-            </html>
+        </html>
