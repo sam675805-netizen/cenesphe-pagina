@@ -159,6 +159,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var ex=r.filter(function(x){return x.c===q}),rest=r.filter(function(x){return x.c!==q});
    return ex.concat(rest).map(function(x){return x.e});
   }
+  window.CeneBuscaApp=buscaApp;
   busca.addEventListener('input',function(){
    var q=busca.value.trim();
    var tb=tabsBar.querySelectorAll('.activo');

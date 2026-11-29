@@ -894,7 +894,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129z50"></script>
+<script src="cene-datos.js?v=20261129z51"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1051,13 +1051,10 @@ var D=window.CENE_DATOS;if(!D||!D.est)return;
 function esc(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()}
 var STOP=' ver mostrar dame dime info informacion datos cotizacion cotizar cotiza de la el los las para un una y o en por con del al a que me mi su cuanto cuesta cuestan sale cobran vale precio precios costo costos preparacion preparar prepararme prepara ayuno ayunar indicaciones indicacion requisitos requisito como tienen tiene hacen realizan manejan estudio estudios analisis examen prueba pruebas determinacion favor quiero quisiera saber necesito se si hay es son cual cuales '.replace(/^ | $/g,'').split(' ');
-var IDX=D.est.map(function(e){var ns=[norm(e.n)].concat((e.a||[]).map(norm)).filter(Boolean);return{e:e,ns:ns,code:norm(e.c),toks:ns.map(function(n){return n.split(' ')})}});
 function toks(q){return norm(q).split(' ').filter(function(w){return w&&STOP.indexOf(w)<0})}
-function sc(n,qq,T,tk){if(n===qq)return 100;if(n.indexOf(qq+' ')===0)return 80;if((' '+n+' ').indexOf(' '+qq+' ')>=0)return 70;var all=T.every(function(t){return tk.some(function(w){return w===t||(t.length>=4&&w.indexOf(t)===0)})});return all?55+T.length:0}
-function busca(q){var T=toks(q);if(!T.length)return[];var qq=T.join(' '),out=[];
- IDX.forEach(function(x){var nm=sc(x.ns[0],qq,T,x.toks[0]),al=0,cd=x.code&&qq===x.code?95:0;for(var k=1;k<x.ns.length;k++){var v=sc(x.ns[k],qq,T,x.toks[k]);if(v>al)al=v}
-  if(al>90)al=90;var s=Math.max(nm,al,cd);if(s>=55)out.push({x:x,s:s,nm:nm,len:x.ns[0].length})});
- out.sort(function(a,b){var an=a.nm>=70,bn=b.nm>=70;if(an!==bn)return bn-an;if(an&&bn)return b.nm-a.nm||a.len-b.len||b.s-a.s;return b.s-a.s||a.len-b.len});return out}
+/* Misma búsqueda que la barra del catálogo (cene-datos.js: buscaApp): código, nombre, alias y categoría, sin acentos, palabras sueltas y tolerancia a errores. */
+function busca(q){var T=toks(q);if(!T.length||!window.CeneBuscaApp)return[];var qq=T.join(' ');
+ return window.CeneBuscaApp(D.est,qq).map(function(e){var n=norm(e.n),c=norm(e.c)===qq,nm=n===qq?100:n.indexOf(qq+' ')===0?80:(' '+n+' ').indexOf(' '+qq+' ')>=0?70:0;return{x:{e:e},s:c?95:Math.max(nm,60),nm:nm,len:n.length}})}
 function unico(r){if(!r.length)return null;var t=r[0];if(t.nm===100||t.s===95)return(!r[1]||r[1].s<t.s||r[1].nm<100&&r[1].s<95)?t:null;
  if(t.s===90&&t.nm<70&&!r.some(function(z,i){return i>0&&z.nm>=70}))return t;if(r.length===1&&t.s>=70)return t;return null}
 function grupo(q){var g=D.grupos||{},qq=toks(q).join(' ');if(!qq)return null;var out=null;Object.keys(g).forEach(function(k){if(norm(k.replace(/\(propuesta\)/i,'')).replace(/\b(de|la|el)\b/g,'').replace(/\s+/g,' ').trim()===qq)out={n:k.replace(/\s*\(propuesta\)/i,''),g:g[k]}});return out}
