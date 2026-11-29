@@ -380,6 +380,54 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    if(v&&v.src&&v.paused){v.muted=true;v.loop=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
   },1500);
  }
+ function miniMin(mini,min){
+  mini.classList.toggle('min',min);
+  var b=mini.querySelector('[data-a=min]');
+  if(b){b.textContent=min?'\u25A2':'\u2013';b.title=min?'Restaurar video':'Minimizar';b.setAttribute('aria-label',min?'Restaurar video':'Minimizar video')}
+  var v=mini.querySelector('video');
+  if(v){if(min){if(!v.paused){v.pause();v.__rean=true}}else if(v.__rean){v.__rean=false;var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+ }
+ function miniDrag(mini){
+  if(mini.__drag)return;mini.__drag=1;
+  var vid=mini.querySelector('video');if(!vid)return;
+  vid.style.touchAction='none';vid.style.cursor='grab';vid.setAttribute('title','Arrastra para mover');
+  try{var ps=JSON.parse(localStorage.getItem('cene-mini-pos')||'null');if(ps&&typeof ps.x==='number'){mini.style.left=Math.max(0,Math.min(innerWidth-80,ps.x))+'px';mini.style.top=Math.max(0,Math.min(innerHeight-80,ps.y))+'px';mini.style.bottom='auto'}}catch(e){}
+  var ox=0,oy=0,on=false,mov=false;
+  vid.addEventListener('pointerdown',function(e){on=true;mov=false;var r=mini.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{vid.setPointerCapture(e.pointerId)}catch(e2){}e.preventDefault()});
+  vid.addEventListener('pointermove',function(e){if(!on)return;mov=true;var x=Math.max(0,Math.min(innerWidth-60,e.clientX-ox));var y=Math.max(0,Math.min(innerHeight-60,e.clientY-oy));mini.style.left=x+'px';mini.style.top=y+'px';mini.style.bottom='auto'});
+  function fin(){if(!on)return;on=false;if(mov)try{localStorage.setItem('cene-mini-pos',JSON.stringify({x:parseFloat(mini.style.left)||12,y:parseFloat(mini.style.top)||80}))}catch(e2){}}
+  vid.addEventListener('pointerup',fin);vid.addEventListener('pointercancel',fin);
+ }
+ function miniMejora(){
+  if(!document.getElementById('mini-css')){var sm=document.createElement('style');sm.id='mini-css';sm.textContent='.mini-repro.min{width:132px}.mini-repro.min video{display:none}.mini-repro.min .mr-barra [data-a=snd],.mini-repro.min .mr-barra [data-a=pp],.mini-repro.min .mr-barra [data-a=exp]{display:none}';document.head.appendChild(sm)}
+  if(!document.getElementById('mini-top')){
+   var cart=document.getElementById('cart-top');
+   if(cart&&cart.parentElement){
+    var tb=document.createElement('button');tb.type='button';tb.className='cartop';tb.id='mini-top';
+    tb.setAttribute('aria-label','Video de promociones');tb.title='Video de promociones';
+    tb.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>';
+    cart.parentElement.insertBefore(tb,cart);
+    tb.addEventListener('click',function(){
+     var mini=document.querySelector('.mini-repro');if(!mini)return;
+     var v=mini.querySelector('video');
+     if(mini.classList.contains('visible')){miniMin(mini,!mini.classList.contains('min'));return}
+     try{localStorage.setItem('cene-mini-cerrado','0')}catch(e){}
+     if(v&&!v.src){var sv=document.querySelector('#pc-track .pc-slide:not(.pc-clone) video');if(sv&&sv.src)v.src=sv.src}
+     if(v&&v.src){mini.classList.add('visible');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});var sb=mini.querySelector('[data-a=snd]');if(sb)sb.textContent='\uD83D\uDD07'}
+    });
+   }
+  }
+  var mini=document.querySelector('.mini-repro');
+  if(mini&&!mini.__mej){mini.__mej=1;
+   var barra=mini.querySelector('.mr-barra');
+   if(barra){var x=barra.querySelector('[data-a=x]');
+    var mb=document.createElement('button');mb.type='button';mb.setAttribute('data-a','min');mb.title='Minimizar';mb.setAttribute('aria-label','Minimizar video');mb.textContent='\u2013';
+    barra.insertBefore(mb,x||null);
+    mb.addEventListener('click',function(ev){ev.stopPropagation();miniMin(mini,!mini.classList.contains('min'))});
+   }
+   miniDrag(mini);
+  }
+ }
  var COMUNES=[['Biometría Hemática','biometría hemática'],['Glucosa','glucosa'],['Química Sanguínea','química sanguínea'],['Examen General de Orina','examen general de orina'],['Perfil de Lípidos','perfil de lípidos'],['Perfil Tiroideo','perfil tiroideo'],['Prueba de embarazo','prueba de embarazo'],['Urocultivo','urocultivo'],['Grupo sanguíneo y Rh','grupo sanguíneo'],['Tiempos de Coagulación','tiempos de coagulación'],['Antidoping','antidoping'],['Perfil Hepático','perfil hepático']];
  function leeUso(){try{return JSON.parse(localStorage.getItem('cene-uso')||'{}')}catch(e){return{}}}
  function subeUso(k){var u=leeUso();u[k]=(u[k]||0)+1;try{localStorage.setItem('cene-uso',JSON.stringify(u))}catch(e){}}
@@ -471,7 +519,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  },true);
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
-  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300);setTimeout(promoFix,400)}
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300);setTimeout(promoFix,400);miniMejora();setInterval(miniMejora,2000)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
