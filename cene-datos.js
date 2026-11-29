@@ -356,7 +356,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var d=document.createElement('div');d.className='ej-chips';
    lista.forEach(function(e){
     var b=document.createElement('button');b.type='button';b.className='chip-as';b.textContent=e[0];
-    b.addEventListener('click',function(){subeUso(e[0]);pregunta('precio de '+e[1])});
+    b.addEventListener('click',function(){pregunta('precio de '+e[1])});
     d.appendChild(b);
    });
    m.appendChild(d);
@@ -395,22 +395,21 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     +'.cal-caja{position:absolute;top:8px;left:8px;right:8px;height:52vh;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden;pointer-events:auto;border:2px solid #0b2650}'
     +'.cal-caja iframe{width:100%;height:100%;border:0}'
     +'.cal-x{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:#0b2650;color:#fff;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'
-    +'@media(min-width:761px){.cal-caja{left:50%;right:auto;transform:translateX(-50%);width:560px;top:24px;height:70vh}}';
+    +'@media(min-width:761px){.cal-caja{left:50%;right:auto;transform:translateX(-50%);width:560px;top:24px;height:70vh}}'
+    +'@media(max-width:760px){.cal-caja.mitad{top:6px;left:6px;right:6px;height:calc(50vh - 8px)}'
+    +'.chat-panel.mitad{top:50vh}}';
    document.head.appendChild(st2);
    ov=document.createElement('div');ov.id='cal-flot';
    ov.innerHTML='<div class="cal-caja"><button type="button" class="cal-x" aria-label="Cerrar calendario">✕</button><iframe title="Calendario de citas CENESPHE"></iframe></div>';
    document.body.appendChild(ov);
-   ov.addEventListener('click',function(ev){if(ev.target.classList.contains('cal-x'))ov.classList.remove('on')});
+   ov.addEventListener('click',function(ev){if(ev.target.classList.contains('cal-x')){ov.classList.remove('on');var p2=document.getElementById('chat-panel');if(p2)p2.classList.remove('mitad')}});
   }
   var fr=ov.querySelector('iframe');if(!fr.src)fr.src=CAL_GV;
   ov.classList.add('on');
   var cj=ov.querySelector('.cal-caja'),pn=document.getElementById('chat-panel');
-  if(cj){cj.style.height='';
-   if(pn&&innerWidth<=760&&getComputedStyle(pn).display!=='none'){
-    var rt=pn.getBoundingClientRect();
-    if(rt.top>120)cj.style.height=(rt.top-16)+'px';
-   }
-  }
+  if(cj){cj.style.height='';cj.classList.remove('mitad')}
+  if(pn)pn.classList.remove('mitad');
+  if(pn&&cj&&innerWidth<=760&&pn.classList.contains('abierto')){cj.classList.add('mitad');pn.classList.add('mitad')}
  }
  document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('a[href*="appointments/schedules"]');
