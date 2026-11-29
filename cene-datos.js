@@ -155,7 +155,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  var WA='529583123986';
  var DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
  var FLUJO=false; /* flujo de horarios DESACTIVADO: Agendar abre el calendario de Google de siempre. Activar solo si Sam lo pide y da la URL del Apps Script. */
- var st=null,lastQ=[],rs=null,waPend=null;
+ var st=null,lastQ=[],rs=null,pd=null;
  function ep(){return window.CENE_AGENDA_URL||''}
  function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
  function guarda(o){try{var v=lee();for(var k in o)v[k]=o[k];localStorage.setItem('cene-pac',JSON.stringify(v))}catch(e){}}
@@ -209,14 +209,23 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   say('Revisa tu cita:<br>📅 <b>'+dia(new Date(st.f+'T00:00:00Z'))+' · '+esc(st.h)+'</b><br>👤 '+esc(st.nom)+'<br>📱 '+esc(st.tel)+(st.est?'<br>🧪 '+esc(st.est):'')+'<br>Toma a domicilio sin costo.',[{t:'✅ Confirmar cita',cmd:'ct:ok'},{t:'✏️ Cambiar mis datos',cmd:'ct:datos'},{t:'🕐 Otro horario',cmd:'ct:otro'},{t:'🗑 Olvidar mis datos',cmd:'ct:olvida'},{t:'🏠 Menú',cmd:'menu'}])}
  function enriq(h){try{var u=new URL(h),t=u.searchParams.get('text')||'',p=lee();
   if(p.nom&&t.indexOf('Nombre:')<0)t+='\nNombre: '+p.nom;
-  if(p.tel&&t.indexOf('Tel:')<0&&t.indexOf('teléfono')<0)t+='\nTel: '+p.tel;
+  if(p.edad&&t.indexOf('Edad:')<0)t+='\nEdad: '+p.edad+' años';
+  var es=p.est||estudiosConocidos();
+  if(es&&t.indexOf('Estudios:')<0)t+='\nEstudios: '+es;
+  if(t.indexOf('foto de mi hoja')<0)t+='\nTe mando la foto de mi hoja de estudios.';
   u.searchParams.set('text',t);return u.toString()}catch(e){return h}}
+ function estudiosConocidos(){return (st&&st.est)||lastQ.join(', ')||carrito()||''}
  function enriqTodo(d){(d.querySelectorAll?d.querySelectorAll('a.chip-as[href*="wa.me"]'):[]).forEach(function(a){a.dataset.orig=a.dataset.orig||a.href;a.href=enriq(a.dataset.orig)})}
  function waLab(t){return 'https://wa.me/529516516815?text='+encodeURIComponent(t)}
- function rsOk(){var v=lee();say('📄 <b>Solicitud de resultados</b><br>Nombre: '+esc(v.nom||'')+'<br>Teléfono: '+esc(v.tel||'')+'<br>Toca el botón: se abre WhatsApp del laboratorio con tu solicitud lista para enviar. El envío de resultados lo confirma el personal de CENESPHE.',[{t:'📄 Pedir mis resultados por WhatsApp',href:waLab('Hola, solicito el envío de mis resultados.\nNombre: '+(v.nom||'')+'\nTel: '+(v.tel||''))},{t:'🏠 Menú',cmd:'menu'}]);rs=null}
+ function rsOk(){var v=lee();var h=enriq(waLab('Hola, solicito el envío de mis resultados.'));
+  say('📄 <b>Solicitud de resultados</b><br>Nombre: '+esc(v.nom||'')+'<br>Edad: '+esc(v.edad||'')+' años<br>Estudios: '+esc(v.est||estudiosConocidos()||'los que te pidieron')+'<br>Toca el botón: se abre WhatsApp del laboratorio (951 651 6815) con tu solicitud lista. <b>Dentro de WhatsApp adjunta la foto de tu hoja de estudios</b>; el enlace solo lleva texto. El envío de resultados lo confirma el personal de CENESPHE.',[{t:'📄 Pedir mis resultados por WhatsApp',href:h},{t:'🏠 Menú',cmd:'menu'}]);rs=null}
  function rsInicia(){rs={paso:'inicio'};var p=lee();
-  if(p.nom&&p.tel){rs.paso='conf';say('Voy a mandar tu solicitud de <b>resultados</b> al WhatsApp del laboratorio con:<br>👤 '+esc(p.nom)+'<br>📱 '+esc(p.tel),[{t:'✅ Usar estos datos',cmd:'rs:ok'},{t:'✏️ Cambiar',cmd:'rs:cambiar'},{t:'🏠 Menú',cmd:'menu'}])}
-  else{rs.paso='nombre';say('📄 <b>Solicitar resultados</b><br>Escribe tu <b>nombre completo</b> abajo.<br><small>Tu nombre y teléfono solo se usan para esta solicitud.</small>')}}
+  if(p.nom&&p.edad){rsOk();return}
+  pd={cb:'rs',paso:'nombre'};say('📄 <b>Solicitar resultados</b><br>Escribe tu <b>nombre completo</b> abajo.<br><small>Tus datos solo van en tu mensaje de WhatsApp.</small>')}
+ function pdListo(){guarda({nom:pd.nom,edad:pd.edad,est:pd.est||''});
+  if(pd.cb==='rs'){pd=null;rsOk();return}
+  var h=enriq(pd.href);pd=null;
+  say('Listo. Toca el botón: se abre WhatsApp con tu mensaje ya lleno (nombre, edad, estudios y lo que pediste). <b>Dentro de WhatsApp adjunta la foto de tu hoja de estudios</b>; el enlace solo lleva texto.',[{t:'💬 Enviar por WhatsApp',href:h},{t:'🏠 Menú',cmd:'menu'}])}
  function envia(){
   if(st.envio)return;st.envio=1;st.paso='envio';say('Agendando tu cita…');
   var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},20000);
@@ -261,26 +270,23 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var d=t.replace(/\D/g,'');if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);
    if(d.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
    st.tel=d;guarda({nom:st.nom,tel:st.tel});confirma();return}
-  if(waPend){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
-   if(waPend.paso==='wnombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
-    waPend.nom=t;waPend.paso='wtel';say('Ahora tu <b>teléfono a 10 dígitos</b>.');return}
-   var d3=t.replace(/\D/g,'');if(d3.length===12&&d3.indexOf('52')===0)d3=d3.slice(2);
-   if(d3.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
-   guarda({nom:waPend.nom,tel:d3});var h=enriq(waPend.href);waPend=null;
-   say('Listo. Toca el botón: se abre WhatsApp con tu mensaje ya lleno (nombre, teléfono y lo que pediste).',[{t:'💬 Enviar por WhatsApp',href:h},{t:'🏠 Menú',cmd:'menu'}]);return}
-  if(rs&&(rs.paso==='nombre'||rs.paso==='tel')){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
-   if(rs.paso==='nombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
-    rs.nom=t;rs.paso='tel';say('Ahora tu <b>teléfono a 10 dígitos</b>.');return}
-   var d2=t.replace(/\D/g,'');if(d2.length===12&&d2.indexOf('52')===0)d2=d2.slice(2);
-   if(d2.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
-   guarda({nom:rs.nom,tel:d2});rsOk();return}
+  if(pd){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
+   if(pd.paso==='nombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
+    pd.nom=t;pd.paso='edad';say('Gracias, '+esc(t.split(' ')[0])+'. Ahora tu <b>edad</b> (en años).');return}
+   if(pd.paso==='edad'){var ed=parseInt(t.replace(/\D/g,''),10);
+    if(!ed||ed<1||ed>120){say('Escribe tu edad en años, por favor (ejemplo: 35).');return}
+    pd.edad=String(ed);
+    var con=estudiosConocidos();
+    if(con){pd.est=con;pdListo()}else{pd.paso='estudios';say('¿Qué <b>estudios</b> te pidieron? Escríbelos aquí (o agrega estudios a tu cotización con el botón 🛒).')}return}
+   if(pd.paso==='estudios'){if(t.trim().length<3){say('Escribe los estudios que te pidieron, por favor.');return}
+    pd.est=t.trim().slice(0,200);pdListo()}return}
   if(/\bresultados?\b/.test(nz(t))){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);rsInicia();return}
   var p=FLUJO?parse(t):null;
   if(p){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);inicia(st&&st.est||'',p.f);return}
  },true);
  document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('#chat-msgs a.chip-as[href*="wa.me"]');
-  if(a){var p=lee();if(!(p.nom&&p.tel)){ev.preventDefault();ev.stopImmediatePropagation();waPend={href:a.dataset.orig||a.href,paso:'wnombre'};say('Para que el laboratorio te atienda sin volverte a preguntar: escribe tu <b>nombre completo</b> abajo.<br><small>Solo se incluye en tu mensaje de WhatsApp.</small>');return}
+  if(a){var p=lee();if(!(p.nom&&p.edad)){ev.preventDefault();ev.stopImmediatePropagation();pd={href:a.dataset.orig||a.href,paso:'nombre'};say('Para que el laboratorio te atienda sin volverte a preguntar: escribe tu <b>nombre completo</b> abajo.<br><small>Solo se incluye en tu mensaje de WhatsApp.</small>');return}
    a.href=enriq(a.dataset.orig||a.href);return}
   var b=ev.target.closest&&ev.target.closest('#chat-msgs [data-cmd]');if(!b)return;
   var c=b.getAttribute('data-cmd');
@@ -288,7 +294,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
   if(FLUJO&&c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
   if(c==='rs:ok'){rsOk();return}
-  if(c==='rs:cambiar'){rs.paso='nombre';say('Escribe tu <b>nombre completo</b> abajo.');return}
+  if(c==='rs:cambiar'){pd={cb:'rs',paso:'nombre'};say('Escribe tu <b>nombre completo</b> abajo.');return}
   if(c==='rs:go'){yo('Mis resultados');rsInicia();return}
   var m=FLUJO&&ep()&&c.match(/^ag:([A-Za-z0-9]+)$/);
   if(m){ev.stopImmediatePropagation();ev.preventDefault();var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===m[1].toLowerCase()})[0];inicia(e?e.n:'')}
