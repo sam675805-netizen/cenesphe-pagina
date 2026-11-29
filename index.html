@@ -882,7 +882,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129e"></script>
+<script src="cene-datos.js?v=20261129f"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1112,6 +1112,7 @@ var PRE=/\b(precio|precios|cuanto (cuesta|cuestan|sale|cobran|vale)|costo|costos
 function procesar(raw0){
  var raw=String(raw0||'').trim(),n=norm(raw);if(!n)return;
  if(/^f:[a-z0-9]+$/i.test(raw)){var e0=D.est.filter(function(x){return String(x.c).toLowerCase()===raw.slice(2).toLowerCase()})[0];if(e0)ficha(e0);else catMenu();return}
+ if(/^ag:[a-z0-9]+$/i.test(raw)){var ae=D.est.filter(function(x){return String(x.c).toLowerCase()===raw.slice(3).toLowerCase()})[0];if(!ae){agendar();return}sayUser('Agendar cita: '+ae.n);var ap=precioTxt(ae);say('📅 <b>Agendar cita</b><br>Estudio elegido: <b>'+esc(ae.n)+'</b><br>Precio: '+(ap?esc(ap):'por confirmar con el laboratorio')+'<br>Elige día y hora en el calendario. La química confirma preparación y precio.',[{t:'📅 Abrir calendario de citas',href:CAL_URL},{t:'💬 Mandar este estudio por WhatsApp',href:waLink('Hola, quiero agendar cita para: '+ae.n)},{t:'🏠 Menú',cmd:'menu'}]);return}
  if(/^cat:\d+:\d+$/.test(raw)){var pp=raw.split(':');catPag(parseInt(pp[1],10)||0,parseInt(pp[2],10)||0);return}
  if(/^cart:add:[a-z0-9]+$/i.test(raw)){var ce=D.est.filter(function(x){return String(x.c).toLowerCase()===raw.slice(9).toLowerCase()})[0];if(ce){cartAdd(ce);panel.classList.remove('abierto');cartPanel.classList.add('abierto');say('🛒 Agregué <b>'+esc(ce.n)+'</b> a tu cotización.',[{t:'🏠 Menú',cmd:'menu'}])}return}
  if(/^cart:addset:[a-z0-9.]+$/i.test(raw)){raw.slice(12).split('.').forEach(function(cd){var ce2=D.est.filter(function(x){return String(x.c).toLowerCase()===cd.toLowerCase()})[0];cartAdd(ce2)});panel.classList.remove('abierto');cartPanel.classList.add('abierto');say('🛒 Agregué los estudios a tu cotización.',[{t:'🏠 Menú',cmd:'menu'}]);return}
@@ -1155,6 +1156,7 @@ function procesar(raw0){
  say('Encontré varios. ¿Cuál es?',ch)}
 
 function alFinalChat(){msgs.scrollTop=msgs.scrollHeight}
+window.CeneAgendar=function(c){panel.classList.add('abierto');if(!msgs.children.length)menu();procesar('ag:'+c);alFinalChat()};
 fab.addEventListener('click',function(){panel.classList.toggle('abierto');if(panel.classList.contains('abierto')){if(!msgs.children.length)menu();alFinalChat();setTimeout(alFinalChat,250);setTimeout(alFinalChat,900);input.focus()}});
 cerrar.addEventListener('click',function(){panel.classList.remove('abierto')});
 form.addEventListener('submit',function(e){e.preventDefault();var t=input.value.trim();if(!t)return;sayUser(t);input.value='';try{procesar(t)}catch(x){say('Algo falló de mi lado. Mejor te paso con el laboratorio.',[{t:'💬 WhatsApp',href:waLink('Hola, tengo una duda desde la página web de CENESPHE.')}])}});
@@ -1190,4 +1192,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-                 </html>
+                               </html>
