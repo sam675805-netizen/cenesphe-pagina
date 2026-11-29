@@ -154,6 +154,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
  var WA='529583123986';
  var DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ var FLUJO=false; /* flujo de horarios DESACTIVADO: Agendar abre el calendario de Google de siempre. Activar solo si Sam lo pide y da la URL del Apps Script. */
  var st=null,lastQ=[],rs=null,waPend=null;
  function ep(){return window.CENE_AGENDA_URL||''}
  function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
@@ -274,7 +275,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    if(d2.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
    guarda({nom:rs.nom,tel:d2});rsOk();return}
   if(/\bresultados?\b/.test(nz(t))){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);rsInicia();return}
-  var p=parse(t);
+  var p=FLUJO?parse(t):null;
   if(p){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);inicia(st&&st.est||'',p.f);return}
  },true);
  document.addEventListener('click',function(ev){
@@ -283,17 +284,17 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    a.href=enriq(a.dataset.orig||a.href);return}
   var b=ev.target.closest&&ev.target.closest('#chat-msgs [data-cmd]');if(!b)return;
   var c=b.getAttribute('data-cmd');
-  if(c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
+  if(FLUJO&&c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
-  if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
+  if(FLUJO&&c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
   if(c==='rs:ok'){rsOk();return}
   if(c==='rs:cambiar'){rs.paso='nombre';say('Escribe tu <b>nombre completo</b> abajo.');return}
   if(c==='rs:go'){yo('Mis resultados');rsInicia();return}
-  var m=ep()&&c.match(/^ag:([A-Za-z0-9]+)$/);
+  var m=FLUJO&&ep()&&c.match(/^ag:([A-Za-z0-9]+)$/);
   if(m){ev.stopImmediatePropagation();ev.preventDefault();var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===m[1].toLowerCase()})[0];inicia(e?e.n:'')}
  },true);
  var prev=window.CeneAgendar;
- window.CeneAgendar=function(c){if(!ep()&&prev){prev(c);return}
+ window.CeneAgendar=function(c){if((!FLUJO||!ep())&&prev){prev(c);return}
   var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===String(c).toLowerCase()})[0];inicia(e?e.n:'')};
  var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'},{t:'📄 Mis resultados',cmd:'rs:go'}];
  function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)})}
