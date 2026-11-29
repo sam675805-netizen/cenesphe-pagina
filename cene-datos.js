@@ -197,14 +197,14 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  function iso(d){return d.toISOString().slice(0,10)}
  function dia(d){return DN[d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()]}
  function sumaDias(d,n){return new Date(d.getTime()+n*864e5)}
- function say(html,chips){var m=$('chat-msgs');if(!m)return;var d=document.createElement('div');d.className='msg bot';d.innerHTML=html;
-  if(chips&&chips.length){var w=document.createElement('div');w.className='chips-as';chips.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)});d.appendChild(w)}
+ function say(html,chips){var m=$('chat-msgs');if(!m)return;var d=document.createElement('div');d.className='msg bot';d.innerHTML=window.CeneIco?window.CeneIco(html):html;
+  if(chips&&chips.length){var w=document.createElement('div');w.className='chips-as';chips.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;if(window.CeneIco)e.innerHTML=window.CeneIco(e.innerHTML);w.appendChild(e)});d.appendChild(w)}
   m.appendChild(d);var top=d.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop;m.scrollTop=Math.max(0,top-8)}
  function yo(t){var m=$('chat-msgs');var d=document.createElement('div');d.className='msg yo';d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight}
  function abre(){var p=$('chat-panel');if(p)p.classList.add('abierto')}
  function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
  function respaldo(extra){
-  say((extra?extra+'<br>':'')+'Puedes elegir tu horario en el calendario del laboratorio o escribirnos por WhatsApp y te agendamos.',[{t:'📅 Abrir calendario de citas',href:CAL},{t:'💬 Agendar por WhatsApp',href:wa('Hola, quiero agendar una cita'+(st&&st.est?' para: '+st.est:'')+'.')},{t:'🏠 Menú',cmd:'menu'}])}
+  say((extra?extra+'<br>':'')+'Puedes elegir tu horario en el calendario del laboratorio o escribirnos por WhatsApp y te agendamos.',[{t:'📅 Abrir calendario de citas',href:CAL},{t:'💬 ¿No tienes correo? Solicítala por WhatsApp',href:wa('Hola, quiero solicitar una cita'+(st&&st.est?' para: '+st.est:'')+' (no tengo correo). Mi nombre es: ')},{t:'🏠 Menú',cmd:'menu'}])}
  function dias(prefijo){
   var h=hoyMx(),ch=[];for(var i=0;i<7;i++){var d=sumaDias(h,i);ch.push({t:(i==0?'Hoy · ':i==1?'Mañana · ':'')+dia(d),cmd:'ct:d:'+iso(d)})}
   ch.push({t:'🏠 Menú',cmd:'menu'});say(prefijo,ch)}
@@ -241,7 +241,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(p.tel&&t.indexOf('Tel:')<0)t+='\nTel: '+p.tel;
   var es=p.est||estudiosConocidos();
   if(es&&t.indexOf('Estudios:')<0)t+='\nEstudios: '+es;
-  if(t.indexOf('foto de mi hoja')<0)t+='\nTe mando la foto de mi hoja de estudios.';
+  if(t.indexOf('foto de mi hoja')<0&&!/solicitar una cita/i.test(t))t+='\nTe mando la foto de mi hoja de estudios.';
   u.searchParams.set('text',t);return u.toString()}catch(e){return h}}
  function estudiosConocidos(){return (st&&st.est)||lastQ.join(', ')||carrito()||''}
  function enriqTodo(d){(d.querySelectorAll?d.querySelectorAll('a.chip-as[href*="wa.me"]'):[]).forEach(function(a){a.dataset.orig=a.dataset.orig||a.href;a.href=enriq(a.dataset.orig)})}
@@ -326,7 +326,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(FLUJO&&c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
   if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();
-   say('📅 <b>Agenda tu cita</b><br>Elige día y hora en el calendario del laboratorio. La toma a domicilio no tiene costo.',[{t:'Abrir calendario de citas',href:CAL},{t:'💬 Agendar por WhatsApp',href:waLab('Hola, quiero agendar una cita.')},{t:'🏠 Menú',cmd:'menu'}]);return}
+   say('📅 <b>Agenda tu cita</b><br>Elige día y hora en el calendario del laboratorio (necesitas un correo). La toma a domicilio no tiene costo.<br><b>¿No tienes correo?</b> Solicítala por WhatsApp directo con la química.',[{t:'Abrir calendario de citas',href:CAL},{t:'💬 ¿No tienes correo? Solicítala por WhatsApp',href:waLab('Hola, quiero solicitar una cita en CENESPHE (no tengo correo). Mi nombre es: ')},{t:'🏠 Menú',cmd:'menu'}]);return}
   if(FLUJO&&c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
   if(c==='rs:ok'){rsOk();return}
   if(c==='rs:cambiar'){pd={cb:'rs',paso:'nombre'};say('Escribe tu <b>nombre completo</b> abajo.');return}
@@ -339,7 +339,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if((!FLUJO||!ep())&&prev){prev(c);return}
   var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===String(c).toLowerCase()})[0];inicia(e?e.n:'')};
  var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'},{t:'📄 Mis resultados',cmd:'rs:go'}];
- function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)})}
+ function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;if(window.CeneIco)e.innerHTML=window.CeneIco(e.innerHTML);w.appendChild(e)})}
  function alFinal(){var m=$('chat-msgs');if(!m)return;var d=m.lastElementChild;if(!d)return;
   var mb=d.offsetTop+d.offsetHeight,vh=m.clientHeight;
   if(d.offsetHeight<vh-12)m.scrollTop=Math.max(0,mb-vh+10);else m.scrollTop=Math.max(0,d.offsetTop-8)}
