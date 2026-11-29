@@ -60,6 +60,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var grid=document.createElement('div');grid.className='cf2-grid';
    var cuenta=document.createElement('div');cuenta.className='cf2-cuenta';
    var btn=document.createElement('button');btn.type='button';btn.className='cf2-vermas';
+   btn.addEventListener('click',function(){mas()});
    var mostrados=0;
    function mas(){
     var hasta=Math.min(arr.length,mostrados+PASO);
