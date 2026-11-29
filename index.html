@@ -181,7 +181,7 @@
 
   /* ===== Responsive fino ===== */
   .faq-titulo{text-align:center;color:var(--azul-osc);font-size:1.45rem;margin:56px 0 20px;font-family:'Poppins',sans-serif}
-  @media(max-width:760px){
+  @media(max-width:1080px){
     .barra{flex-direction:column;align-items:stretch;gap:2px;padding:8px 14px 0;min-width:0}
     .barra-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;min-width:0}
     .acciones-top{display:flex}
@@ -195,12 +195,14 @@
     nav.menu::-webkit-scrollbar{display:none}
     nav.menu a{font-size:.85rem;white-space:nowrap;padding:4px 2px}
     nav.menu a::after{display:none}
-    .menu-btns{gap:10px;padding:0 0 10px}
     .menu-btns{display:none}
     .tabs-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;contain:inline-size;padding-bottom:4px}
     .tabs-bar::-webkit-scrollbar{display:none}
     .tab-btn{white-space:nowrap;flex:none}
     section[id]{scroll-margin-top:122px}
+  }
+  @media(max-width:760px){
+    .menu-btns{gap:10px;padding:0 0 10px}
     .menu-btns .btn{flex:1;text-align:center;margin:0;padding:10px 0;font-size:.85rem;white-space:nowrap}
     .hero{padding:42px 0 48px}
     .hero-logo-wrap{width:190px;height:190px}
@@ -507,6 +509,7 @@
       <div class="contacto-card">
         <h4>WhatsApp</h4>
         <p>951 651 6815<br>Cotizaciones y citas a domicilio</p>
+        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <div class="contacto-card">
         <h4>Canal de WhatsApp</h4>
@@ -605,4 +608,4 @@
 </script>
 
 </body>
-</html>
+         </html>
