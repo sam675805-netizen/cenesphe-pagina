@@ -450,7 +450,7 @@ function chatTocable(){
   if(e.m)t+='<br>🧪 <b>Muestra:</b> '+esc2(e.m);
   t+='<br>⏱ <b>Entrega:</b> '+(e.en?esc2(e.en):'el tiempo lo confirma la química; no te prometo fecha.');
   var d=document.createElement('div');d.className='msg bot';
-  d.innerHTML=t+'<div class="chips-toc"><button type="button" class="chip-toc" data-cmd="cart:add:'+esc2(c)+'">🛒 Agregar al carrito</button><button type="button" class="chip-toc" data-toc-pres="'+esc2(String(e.n).replace(/,/g,''))+'">📋 Generar presupuesto</button><button type="button" class="chip-toc" data-cmd="menu">🏠 Menú</button></div>';
+  d.innerHTML=t+'<div class="chips-toc"><button type="button" class="chip-toc" data-cmd="cart:add:'+esc2(c)+'">🛒 Agregar al carrito</button><button type="button" class="chip-toc" data-toc-pres="'+esc2(c)+'">📋 Generar presupuesto</button><button type="button" class="chip-toc" data-cmd="menu">🏠 Menú</button></div>';
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
  msgs.addEventListener('click',function(ev){
   var sel=ev.target.closest('[data-toc-sel]');
@@ -460,9 +460,20 @@ function chatTocable(){
   var pr=ev.target.closest('[data-toc-promo]');
   if(pr){promoFicha(pr.getAttribute('data-toc-promo'));return}
   var ps=ev.target.closest('[data-toc-pres]');
-  if(ps){enviar('presupuesto de '+ps.getAttribute('data-toc-pres'));return}
+  if(ps){presupuestoPromo(ps.getAttribute('data-toc-pres'));return}
  });
  function botonesComunes(cmd){var h='<div class="toc-label">O toca un estudio común:</div><div class="chips-toc">';COM.forEach(function(x){h+='<button type="button" class="chip-toc" data-cmd="'+cmd+x[1]+'">'+esc2(x[0])+'</button>'});return h+'</div>'}
+ function presupuestoPromo(c){
+  var e=estDe(c);if(!e)return;
+  var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
+  var precio=e.p&&e.p.mxn!=null?'$'+e.p.mxn+' MXN':null;
+  var linea='• '+esc2(e.n)+': '+(precio?esc2(precio):'precio por confirmar');
+  var total=precio?'💰 <b>Total: '+esc2(precio)+'</b>'+(e.p.t==='promocion'?' (promoción; la química confirma la vigencia)':''):'💰 Total: por confirmar.';
+  var wa='https://wa.me/529516516815?text='+encodeURIComponent('Hola, quiero confirmar este presupuesto: '+e.n);
+  var d=document.createElement('div');d.className='msg bot';
+  d.innerHTML='📋 <b>Presupuesto preliminar</b><br><br>'+linea+'<br><br>'+total+'<br>No es un precio final hasta que la química lo confirme.'+
+   '<div class="chips-toc"><button type="button" class="chip-toc" data-cmd="cart:add:'+esc2(c)+'">🛒 Agregar al carrito</button><a class="chip-toc" href="'+wa+'" target="_blank" rel="noopener">💬 Confirmar por WhatsApp</a><a class="chip-toc" href="'+CAL+'" target="_blank" rel="noopener">📅 Agendar</a><button type="button" class="chip-toc" data-cmd="menu">🏠 Menú</button></div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
  function mejoraMsg(d){
   if(d.__toc||d.className.indexOf('bot')<0)return;
   var h=d.innerHTML;
