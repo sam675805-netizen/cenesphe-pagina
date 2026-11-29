@@ -154,11 +154,12 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
  var WA='529583123986';
  var DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
- var st=null,lastQ=[];
+ var st=null,lastQ=[],rs=null;
  function ep(){return window.CENE_AGENDA_URL||''}
  function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
  function guarda(o){try{var v=lee();for(var k in o)v[k]=o[k];localStorage.setItem('cene-pac',JSON.stringify(v))}catch(e){}}
  function olvida(){try{localStorage.removeItem('cene-pac')}catch(e){}}
+ function ayuno(){var es=est()||[];var partes=String(st.est||'').split(',').map(function(x){return nz(x.trim())}).filter(Boolean);return partes.some(function(p){return es.some(function(e){var n=nz(e.n);return (p===n||p.length>4&&(n.indexOf(p)>=0||p.indexOf(n)>=0))&&e.pr&&/ayun/i.test(e.pr.t)})})}
  function carrito(){return [].map.call(document.querySelectorAll('#cart-lista .ci-n'),function(x){return x.textContent}).join(', ')}
  function $(i){return document.getElementById(i)}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -191,7 +192,9 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   fetch(ep()+(ep().indexOf('?')<0?'?':'&')+'action=slots&date='+f,{signal:ctl.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);
    if(!j||!j.ok){respaldo('No pude consultar los horarios.');return}
    if(!j.slots||!j.slots.length){dias('Ese día ya no hay horarios libres. Elige otro día:');return}
-   st.sl=j.slots;muestraHoras(d)}).catch(function(){clearTimeout(to);respaldo('No pude consultar los horarios en este momento.')})}
+   st.sl=j.slots;
+   if(st.f===iso(hoyMx())&&ayuno()){say('Ese estudio pide <b>ayuno</b>. Te conviene agendar mañana por la mañana.',[{t:'☀️ Mañana en la mañana',cmd:'ct:man'},{t:'Ver horarios de hoy',cmd:'ct:hs'},{t:'↩ Otro día',cmd:'ct:otro'}]);return}
+   muestraHoras(d)}).catch(function(){clearTimeout(to);respaldo('No pude consultar los horarios en este momento.')})}
  function muestraHoras(d){
   var sl=st.sl,ch;d=d||new Date(st.f+'T00:00:00Z');
   if(sl.length<=12)ch=sl.map(function(s){return{t:s,cmd:'ct:h:'+s}});
@@ -203,6 +206,11 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  function confirma(){
   st.paso='conf';
   say('Revisa tu cita:<br>📅 <b>'+dia(new Date(st.f+'T00:00:00Z'))+' · '+esc(st.h)+'</b><br>👤 '+esc(st.nom)+'<br>📱 '+esc(st.tel)+(st.est?'<br>🧪 '+esc(st.est):'')+'<br>Toma a domicilio sin costo.',[{t:'✅ Confirmar cita',cmd:'ct:ok'},{t:'✏️ Cambiar mis datos',cmd:'ct:datos'},{t:'🕐 Otro horario',cmd:'ct:otro'},{t:'🗑 Olvidar mis datos',cmd:'ct:olvida'},{t:'🏠 Menú',cmd:'menu'}])}
+ function waLab(t){return 'https://wa.me/529516516815?text='+encodeURIComponent(t)}
+ function rsOk(){var v=lee();say('📄 <b>Solicitud de resultados</b><br>Nombre: '+esc(v.nom||'')+'<br>Teléfono: '+esc(v.tel||'')+'<br>Toca el botón: se abre WhatsApp del laboratorio con tu solicitud lista para enviar. El envío de resultados lo confirma el personal de CENESPHE.',[{t:'📄 Pedir mis resultados por WhatsApp',href:waLab('Hola, soy '+(v.nom||'')+', mi teléfono es '+(v.tel||'')+'. Solicito el envío de mis resultados.')},{t:'🏠 Menú',cmd:'menu'}]);rs=null}
+ function rsInicia(){rs={paso:'inicio'};var p=lee();
+  if(p.nom&&p.tel){rs.paso='conf';say('Voy a mandar tu solicitud de <b>resultados</b> al WhatsApp del laboratorio con:<br>👤 '+esc(p.nom)+'<br>📱 '+esc(p.tel),[{t:'✅ Usar estos datos',cmd:'rs:ok'},{t:'✏️ Cambiar',cmd:'rs:cambiar'},{t:'🏠 Menú',cmd:'menu'}])}
+  else{rs.paso='nombre';say('📄 <b>Solicitar resultados</b><br>Escribe tu <b>nombre completo</b> abajo.<br><small>Tu nombre y teléfono solo se usan para esta solicitud.</small>')}}
  function envia(){
   if(st.envio)return;st.envio=1;st.paso='envio';say('Agendando tu cita…');
   var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},20000);
@@ -218,6 +226,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(m=c.match(/^ct:d:(\d{4}-\d{2}-\d{2})$/)){yo(dia(new Date(m[1]+'T00:00:00Z')));elDia(m[1]);return}
   if(m=c.match(/^ct:g:(\d{2})$/)){yo(m[1]+':00 h');var ch=st.sl.filter(function(s){return s.slice(0,2)===m[1]}).map(function(s){return{t:s,cmd:'ct:h:'+s}});ch.push({t:'↩ Otra hora',cmd:'ct:hs'});say('Minutos disponibles a las '+m[1]+' h:',ch);return}
   if(c==='ct:hs'){muestraHoras();return}
+  if(c==='ct:man'){yo('Mañana en la mañana');elDia(iso(sumaDias(hoyMx(),1)));return}
   if(c==='ct:datos'){st.paso='nombre';say('Escribe tu <b>nombre completo</b> abajo.');return}
   if(c==='ct:olvida'){olvida();st.nom='';st.tel='';say('Listo, borré tus datos de este navegador.');pideNombre();return}
   if(c==='ct:q'){yo('Agendar con mi cotización');inicia('');return}
@@ -246,6 +255,13 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var d=t.replace(/\D/g,'');if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);
    if(d.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
    st.tel=d;guarda({nom:st.nom,tel:st.tel});confirma();return}
+  if(rs&&(rs.paso==='nombre'||rs.paso==='tel')){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
+   if(rs.paso==='nombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
+    rs.nom=t;rs.paso='tel';say('Ahora tu <b>teléfono a 10 dígitos</b>.');return}
+   var d2=t.replace(/\D/g,'');if(d2.length===12&&d2.indexOf('52')===0)d2=d2.slice(2);
+   if(d2.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
+   guarda({nom:rs.nom,tel:d2});rsOk();return}
+  if(/\bresultados?\b/.test(nz(t))){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);rsInicia();return}
   var p=parse(t);
   if(p){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);inicia(st&&st.est||'',p.f);return}
  },true);
@@ -255,13 +271,16 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(c.indexOf('ct:')===0){ev.stopImmediatePropagation();ev.preventDefault();cmd(c);return}
   if(st&&c!=='agendar'&&!/^ag:/.test(c))st=null;
   if(c==='agendar'){ev.stopImmediatePropagation();ev.preventDefault();yo('Agendar cita');inicia('');return}
+  if(c==='rs:ok'){rsOk();return}
+  if(c==='rs:cambiar'){rs.paso='nombre';say('Escribe tu <b>nombre completo</b> abajo.');return}
+  if(c==='rs:go'){yo('Mis resultados');rsInicia();return}
   var m=ep()&&c.match(/^ag:([A-Za-z0-9]+)$/);
   if(m){ev.stopImmediatePropagation();ev.preventDefault();var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===m[1].toLowerCase()})[0];inicia(e?e.n:'')}
  },true);
  var prev=window.CeneAgendar;
  window.CeneAgendar=function(c){if(!ep()&&prev){prev(c);return}
   var e=(est()||[]).filter(function(x){return String(x.c).toLowerCase()===String(c).toLowerCase()})[0];inicia(e?e.n:'')};
- var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'}];
+ var MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Presupuesto',cmd:'presupuesto'},{t:'🎉 Promociones',cmd:'promociones'},{t:'📖 Catálogo',cmd:'catalogo'},{t:'🕐 Horario',cmd:'horario'},{t:'📍 Ubicación',cmd:'ubicacion'},{t:'📅 Agendar cita',cmd:'agendar'},{t:'📄 Mis resultados',cmd:'rs:go'}];
  function chips(d,cs){var w=d.querySelector('.chips-as');if(!w){w=document.createElement('div');w.className='chips-as';d.appendChild(w)}cs.forEach(function(c){var e;if(c.href){e=document.createElement('a');e.href=c.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.setAttribute('data-cmd',c.cmd)}e.className='chip-as';e.textContent=c.t;w.appendChild(e)})}
  function vigila(){var m=$('chat-msgs');if(!m||m.__vig)return;m.__vig=1;
   new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(d){
