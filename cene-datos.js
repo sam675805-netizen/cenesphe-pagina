@@ -10,6 +10,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var WA='529516516815',PASO=12;
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function precioDe(e){if(e.p&&e.p.mxn!=null)return '$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?' (promoción)':'');if(typeof e.p==='string'&&e.p)return e.p;return null}
+  function nz(t){return String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
   function titulo(c){return c.toLowerCase().replace(/(^|\s|\()([a-záéíóúñ])/g,function(m,p,l){return p+l.toUpperCase()})}
   var MAPA={sangre:['QUÍMICA SANGUÍNEA','HEMATOLOGÍA','INMUNOLOGÍA','ENDOCRINOLOGÍA','MARCADORES TUMORALES','PROTEÍNAS','ELECTROLITOS Y MINERALES','MONITOREO DE FÁRMACOS'],
    orina:['UROANÁLISIS','MICROBIOLOGÍA'],
@@ -21,7 +22,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   +'.cf2-busca:focus{outline:none;border-color:var(--teal)}'
   +'.cf2-subchips{margin-top:14px}'
   +'.cf2-chip{border:none;cursor:pointer;font-family:inherit}'
-  +'.cf2-chip.activa{background:var(--azul);color:#fff}'
+  +'.cf2-chip.activa,.chips .chip.activa{background:var(--azul);color:#fff}'
   +'.cf2-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}'
   +'@media(min-width:700px){.cf2-grid{grid-template-columns:1fr 1fr}}'
   +'.cf2-card{background:#f7fafd;border:1px solid #e0eaf4;border-radius:14px;padding:14px 16px}'
@@ -68,7 +69,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     var hasta=Math.min(arr.length,mostrados+PASO);
     for(var i=mostrados;i<hasta;i++){var d=document.createElement('div');d.innerHTML=tarjeta(arr[i]);d.firstChild.setAttribute('data-i',i);grid.appendChild(d.firstChild)}
     mostrados=hasta;
-    cuenta.textContent='Mostrando '+mostrados+' de '+arr.length+' estudios';
+    cuenta.textContent='Mostrando '+mostrados+' de '+arr.length+' estudios'+(arr.length<total?' (catálogo completo: '+total+', usa el buscador)':'');
     btn.style.display=mostrados<arr.length?'block':'none';
     btn.textContent='Ver más ('+(arr.length-mostrados)+' restantes)';
    }
@@ -95,6 +96,23 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     +Object.keys(subcats).sort().map(function(c){return '<button type="button" class="chip cf2-chip" data-c="'+esc(c)+'">'+esc(titulo(c))+' ('+subcats[c]+')</button>'}).join('');
    chipsViejos.parentElement.insertBefore(sub,chipsViejos.nextSibling);
    grids[tab]=montaGrid(panel,arr);
+   var QV={'biometria hematica':'biometria','quimica sanguinea':'quimica sanguinea','grupo sanguineo y rh':'grupo sanguineo','perfiles de chequeo':'perfil','examen general de orina':'examen general de orina','cultivos':'cultivo','antibiogramas':'antibiograma','pruebas de embarazo':'embarazo','antidoping':'antidoping','tipo de sangre':'grupo sanguineo','estudios prenupciales':'prenupcial','ingreso escolar':'escolar','ingreso laboral':'laboral','chequeo anual':'chequeo','certificado medico':'certificado'};
+   var viejos=chipsViejos.querySelectorAll('.chip');
+   viejos.forEach(function(v){
+    v.setAttribute('role','button');v.setAttribute('tabindex','0');v.style.cursor='pointer';
+    function accion(){
+     var activo=v.classList.contains('activa');
+     viejos.forEach(function(x){x.classList.remove('activa')});
+     sub.querySelectorAll('.cf2-chip').forEach(function(x){x.classList.remove('activa')});
+     if(activo){sub.querySelector('.cf2-chip').classList.add('activa');grids[tab].pinta(arr);return}
+     v.classList.add('activa');
+     var q=QV[nz(v.textContent)]||nz(v.textContent);
+     grids[tab].pinta(est.filter(function(e){return nz((e.n||'')+' '+(e.a||[]).join(' ')+' '+(e.c||'')+' '+(e.cat||'')).indexOf(q)>=0}));
+    }
+    v.addEventListener('click',accion);
+    v.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();accion()}});
+   });
+   sub.addEventListener('click',function(){viejos.forEach(function(x){x.classList.remove('activa')})});
    sub.addEventListener('click',function(ev){
     var b=ev.target.closest('.cf2-chip');if(!b)return;
     sub.querySelectorAll('.cf2-chip').forEach(function(x){x.classList.remove('activa')});b.classList.add('activa');
