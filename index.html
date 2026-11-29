@@ -258,6 +258,13 @@
   .chat-form button{background:var(--verde-wa);border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
   .chat-form button svg{width:20px;height:20px;fill:#fff}
   @media(max-width:760px){.chat-flotante{width:52px;height:52px;left:14px;bottom:14px}.chat-flotante svg{width:26px;height:26px}.chat-panel{left:12px;right:12px;bottom:78px;width:auto}}
+  .chat-panel.mini .chat-msgs,.chat-panel.mini .chat-form{display:none}
+  .chat-panel.mini{cursor:pointer}
+  .flash-seccion{animation:flashSeccion 2.6s ease}
+  @keyframes flashSeccion{0%,55%{outline:4px solid var(--teal);outline-offset:5px}100%{outline:4px solid transparent;outline-offset:5px}}
+  .pc-media{width:100%;border-radius:10px;margin-bottom:10px;display:block;background:#0b2650}
+  img.pc-media{background:none;height:auto}
+  iframe.pc-media{aspect-ratio:9/16;border:0}
 
   /* ===== Carrusel de promociones ===== */
   .promo-carrusel{padding:18px 22px 20px}
@@ -656,6 +663,15 @@ function waLink(texto){return 'https://wa.me/'+WA_SAM+'?text='+encodeURIComponen
 
 var fab=document.getElementById('chat-fab'),panel=document.getElementById('chat-panel'),msgs=document.getElementById('chat-msgs'),input=document.getElementById('chat-input'),form=document.getElementById('chat-form'),cerrar=document.getElementById('chat-cerrar');
 
+function irSeccion(id,resaltar){
+ var sec=document.getElementById(id);if(!sec)return;
+ if(window.innerWidth<=760){panel.classList.add('mini')}
+ sec.scrollIntoView({behavior:'smooth',block:'start'});
+ var alvo=resaltar?sec.querySelector(resaltar)||sec:sec;
+ alvo.classList.remove('flash-seccion');void alvo.offsetWidth;alvo.classList.add('flash-seccion');
+}
+panel.querySelector('.chat-head').addEventListener('click',function(e){if(panel.classList.contains('mini')&&!e.target.closest('.chat-cerrar'))panel.classList.remove('mini')});
+
 function chipsHtml(chips){var h='<div class="chips-as">';chips.forEach(function(c){if(c.href)h+='<a class="chip-as" href="'+c.href+'" target="_blank" rel="noopener">'+esc(c.t)+'</a>';else h+='<button type="button" class="chip-as" data-cmd="'+esc(c.cmd)+'">'+esc(c.t)+'</button>'});return h+'</div>'}
 function say(html,chips){var d=document.createElement('div');d.className='msg bot';d.innerHTML=html+(chips?chipsHtml(chips):'');msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 function sayUser(txt){var d=document.createElement('div');d.className='msg yo';d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
@@ -664,14 +680,14 @@ var CH_MENU=[{t:'💰 Precio de un estudio',cmd:'quiero un precio'},{t:'📋 Pre
 var CH_FIN=[{t:'📅 Agendar',cmd:'agendar'},{t:'🏠 Menú',cmd:'menu'}];
 
 function menu(){say('¡Hola! Soy el asistente de CENESPHE. Te ayudo con <b>precios</b>, <b>preparación</b> de estudios, <b>horarios</b> y <b>citas</b>. ¿Qué necesitas?',CH_MENU)}
-function horario(){say('🕐 <b>Horario</b><br>Lunes a domingo: <b>7:00 – 19:00</b>, todos los días del año.<br>Toma de muestras a domicilio: <b>sin costo</b>, previa cita.',[{t:'📅 Agendar toma a domicilio',href:CAL_URL},{t:'🏠 Menú',cmd:'menu'}])}
-function ubicacion(){say('📍 <b>Laboratorio Clínico CENESPHE</b><br>Esquina Valerio Trujano y Av. Juárez, Barrio San Antonio, San Pablo Huixtepec, Zimatlán, Oaxaca.<br>🗺 <a href="'+MAPS_URL+'" target="_blank" rel="noopener">Abrir en Google Maps</a><br>📱 WhatsApp del laboratorio: 951 651 6815',[{t:'🏠 Menú',cmd:'menu'}])}
-function agendar(){say('📅 <b>Agenda tu cita</b><br>Elige día y hora en el calendario del laboratorio. La toma a domicilio no tiene costo.',[{t:'Abrir calendario de citas',href:CAL_URL},{t:'🏠 Menú',cmd:'menu'}])}
-function promos(){var P=window.CENE_PROMOS||[],con=P.filter(function(x){return x.p}),t;
+function horario(){irSeccion('horario');say('🕐 <b>Horario</b><br>Lunes a domingo: <b>7:00 – 19:00</b>, todos los días del año.<br>Toma de muestras a domicilio: <b>sin costo</b>, previa cita.',[{t:'📅 Agendar toma a domicilio',href:CAL_URL},{t:'🏠 Menú',cmd:'menu'}])}
+function ubicacion(){irSeccion('horario','iframe');say('📍 <b>Laboratorio Clínico CENESPHE</b><br>Esquina Valerio Trujano y Av. Juárez, Barrio San Antonio, San Pablo Huixtepec, Zimatlán, Oaxaca.<br>🗺 <a href="'+MAPS_URL+'" target="_blank" rel="noopener">Abrir en Google Maps</a><br>📱 WhatsApp del laboratorio: 951 651 6815',[{t:'🏠 Menú',cmd:'menu'}])}
+function agendar(){irSeccion('contacto');say('📅 <b>Agenda tu cita</b><br>Elige día y hora en el calendario del laboratorio. La toma a domicilio no tiene costo.',[{t:'Abrir calendario de citas',href:CAL_URL},{t:'🏠 Menú',cmd:'menu'}])}
+function promos(){irSeccion('promo-carrusel');var P=window.CENE_PROMOS||[],con=P.filter(function(x){return x.p}),t;
  if(con.length){t='🎉 <b>Promociones</b>';con.forEach(function(x){t+='<br>• <b>'+esc(x.t)+'</b>: '+esc(x.p)});t+='<br><span class="cat-ficha">La vigencia se confirma al cotizar.</span>'}
  else t='🎉 <b>Promociones</b><br>Por ahora no hay una promoción publicada en la página; pregúntanos y te confirmamos la vigente.';
  say(t,[{t:'💬 Preguntar por WhatsApp',href:waLink('Hola, ¿qué promoción tienen vigente?')},{t:'🏠 Menú',cmd:'menu'}])}
-function resultados(){say('🔬 <b>Tus resultados</b><br>Se entregan como tú prefieras: en el laboratorio, a domicilio o por WhatsApp. Para pedir el tuyo escríbenos y lo confirmamos contigo.',[{t:'💬 Pedir mi resultado por WhatsApp',href:waLink('Hola, quiero pedir mi resultado.')},{t:'🏠 Menú',cmd:'menu'}])}
+function resultados(){irSeccion('resultados');say('🔬 <b>Tus resultados</b><br>Se entregan como tú prefieras: en el laboratorio, a domicilio o por WhatsApp. Para pedir el tuyo escríbenos y lo confirmamos contigo.',[{t:'💬 Pedir mi resultado por WhatsApp',href:waLink('Hola, quiero pedir mi resultado.')},{t:'🏠 Menú',cmd:'menu'}])}
 
 function precioTxt(e){if(e.p&&e.p.mxn!=null)return '$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?' (promoción; la química confirma la vigencia)':'');return null}
 function ficha(e){var p=precioTxt(e);
@@ -686,8 +702,8 @@ function ficha(e){var p=precioTxt(e);
  ch.push({t:'🏠 Menú',cmd:'menu'});
  say(t,ch)}
 var PAG=8;
-function catMenu(){var c=cats(),ch=c.map(function(x,i){return{t:x.slice(0,30),cmd:'cat:'+i+':0'}});ch.push({t:'🏠 Menú',cmd:'menu'});say('📖 <b>Catálogo CENESPHE</b><br>Elige una categoría o escribe el nombre del estudio (por ejemplo: glucosa).',ch)}
-function catPag(i,pg){var c=cats(),n=c[i];if(!n)return catMenu();var l=D.est.filter(function(e){return e.cat===n}),tot=Math.ceil(l.length/PAG);pg=Math.max(0,Math.min(pg,tot-1));
+function catMenu(){irSeccion('catalogo');var c=cats(),ch=c.map(function(x,i){return{t:x.slice(0,30),cmd:'cat:'+i+':0'}});ch.push({t:'🏠 Menú',cmd:'menu'});say('📖 <b>Catálogo CENESPHE</b><br>Elige una categoría o escribe el nombre del estudio (por ejemplo: glucosa).',ch)}
+function catPag(i,pg){irSeccion('catalogo');var c=cats(),n=c[i];if(!n)return catMenu();var l=D.est.filter(function(e){return e.cat===n}),tot=Math.ceil(l.length/PAG);pg=Math.max(0,Math.min(pg,tot-1));
  var ch=l.slice(pg*PAG,pg*PAG+PAG).map(function(e){return{t:String(e.n).slice(0,44),cmd:'f:'+e.c}});
  if(pg>0)ch.push({t:'◀ Anterior',cmd:'cat:'+i+':'+(pg-1)});if(pg<tot-1)ch.push({t:'▶ Siguiente',cmd:'cat:'+i+':'+(pg+1)});ch.push({t:'📖 Categorías',cmd:'catalogo'});
  say('📂 <b>'+esc(n)+'</b> ('+l.length+')<br>Página '+(pg+1)+' de '+tot+'. Toca un estudio para ver su ficha.',ch)}
@@ -756,6 +772,7 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
   var precio=x.p?'<div class="pc-precio">'+esc(x.p)+'</div>':'';
   var media='';
   if(x.img)media='<img class="pc-media" src="'+esc(x.img)+'" alt="'+esc(x.t)+'" loading="lazy">';
+  else if(x.iframe)media='<iframe class="pc-media" src="'+esc(x.iframe)+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(x.t)+'"></iframe>';
   else if(x.video)media='<video class="pc-media" src="'+esc(x.video)+'" controls playsinline preload="metadata"></video>';
   return '<div class="pc-slide">'+media+'<div class="pc-nom">'+esc(x.t)+'</div>'+precio+'<div class="pc-desc">'+esc(x.d||'')+'</div><a class="pc-cta" target="_blank" rel="noopener" href="https://wa.me/'+WA_LAB+'?text='+encodeURIComponent('Hola, me interesa la promoción: '+x.t)+'">Preguntar por WhatsApp</a></div>';
  }).join('');
@@ -768,6 +785,28 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
   next.addEventListener('click',function(){track.scrollBy({left:paso(),behavior:'smooth'})});
   dots.addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null)irA(+i)});
   track.addEventListener('scroll',function(){var i=Math.round(track.scrollLeft/paso());var ds=dots.children;for(var k=0;k<ds.length;k++)ds[k].className=k===i?'on':''});
+  /* Avance automático: avanza solo, espera si lo tocan o pasan el cursor, respeta videos */
+  var idx=0,timer=null;
+  function programar(ms){clearTimeout(timer);timer=setTimeout(siguiente,ms)}
+  function siguiente(){
+   var slide=track.children[idx];
+   if(slide){var v=slide.querySelector('video');if(v&&!v.paused&&!v.ended){programar(6000);return}}
+   idx=(idx+1)%P.length;irA(idx);
+   var ns=track.children[idx];
+   programar(ns&&ns.querySelector('iframe')?45000:5200);
+  }
+  function pausar(){clearTimeout(timer);timer=null}
+  function reanudar(){pausar();programar(7000)}
+  track.addEventListener('scroll',function(){idx=Math.round(track.scrollLeft/paso())});
+  track.addEventListener('pointerdown',pausar,{passive:true});
+  track.addEventListener('pointerup',reanudar,{passive:true});
+  track.addEventListener('pointercancel',reanudar,{passive:true});
+  track.addEventListener('touchstart',pausar,{passive:true});
+  track.addEventListener('touchend',reanudar,{passive:true});
+  var wrapEl=track.closest('.pc-wrap');
+  if(wrapEl){wrapEl.addEventListener('mouseenter',pausar);wrapEl.addEventListener('mouseleave',reanudar)}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pausar();else reanudar()});
+  programar(5200);
  }else{prev.style.display='none';next.style.display='none'}
 })();
 </script>
