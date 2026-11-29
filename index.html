@@ -867,26 +867,26 @@ header{
   next.addEventListener('click',function(){reanudar();var p=pos();irApos(p>=P.length?P.length+1:p+1)});
   dots.addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null){reanudar();irApos(+i+1)}});
    /* Deslizamiento continuo estilo cinta (como la tira de estudios): velocidad constante igual a la del marquee, bucle infinito, sin saltos ni frenones por diapositiva. Se pausa al tocar y retoma solo a los 7 s. Al llegar a la diapositiva de video se detiene suave, lo reproduce una vez (silenciado; el usuario puede activar el sonido) y continúa igual de suave; si el usuario sale de esa diapositiva, el video se pausa. */
-   var auto=true,gliding=false,raf=null,lastTs=0,vel=0,resumeTimer=null,videoArmado=true;
+   var auto=true,gliding=false,raf=null,lastTs=0,vel=0,posF=0,resumeTimer=null,videoArmado=true;
    var cinta=document.querySelector('.marquee .pista');
    var speed=55;
    if(cinta){var cw=cinta.scrollWidth/2,cd=parseFloat(getComputedStyle(cinta).animationDuration)||0;if(cw&&cd)speed=cw/cd}
    function videoDe(s){return s?s.querySelector('video'):null}
    function setSnap(v){track.style.scrollSnapType=v}
-   function glideStart(){if(gliding)return;setSnap('none');gliding=true;vel=0;lastTs=0;raf=requestAnimationFrame(frame)}
+   function glideStart(){if(gliding)return;setSnap('none');gliding=true;vel=0;lastTs=0;posF=track.scrollLeft;raf=requestAnimationFrame(frame)}
    function glideStop(){gliding=false;if(raf)cancelAnimationFrame(raf);raf=null}
    function frame(ts){
     if(!gliding)return;
     if(!lastTs)lastTs=ts;
     var dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
-    var p=paso(),sl=track.scrollLeft,idx=Math.round(sl/p),dist=Math.abs(sl-idx*p);
+    var p=paso(),idx=Math.round(posF/p),dist=Math.abs(posF-idx*p);
     if(dist>p*0.6)videoArmado=true;
     var v=videoDe(track.children[idx]);
     var target=speed;
     if(auto&&v&&videoArmado&&dist<80){
      target=Math.max(24,dist/80*speed*.5);
      if(dist<4){
-      track.scrollLeft=idx*p;
+      posF=idx*p;track.scrollLeft=posF;
       glideStop();setSnap('x mandatory');
       videoArmado=false;
       v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){reanudarGlide(3500)});
@@ -894,10 +894,11 @@ header{
      }
     }
     vel+=(target-vel)*Math.min(1,dt*4);
-    track.scrollLeft=sl+vel*dt;
+    posF+=vel*dt;
     var lw=P.length*p;
-    if(track.scrollLeft>=lw+p)track.scrollLeft-=lw;
-    else if(track.scrollLeft<=0)track.scrollLeft+=lw;
+    if(posF>=lw+p)posF-=lw;
+    else if(posF<=0)posF+=lw;
+    track.scrollLeft=posF;
     raf=requestAnimationFrame(frame);
    }
    function reanudarGlide(ms){clearTimeout(resumeTimer);resumeTimer=setTimeout(function(){if(auto)glideStart()},ms)}
@@ -1094,4 +1095,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-  </html>
+                             </html>
