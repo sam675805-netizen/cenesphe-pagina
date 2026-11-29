@@ -217,10 +217,11 @@
   .mapa-fila{position:absolute;left:10px;right:10px;z-index:1100;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
   .mapa-fila button,.mapa-fila a{pointer-events:auto}
   .fila-top{top:10px;left:52px}
-  .fila-top .mapa-ruta{font-size:.72rem;padding:7px 10px}
-  .fila-top .mapa-centrar{font-size:.72rem;padding:7px 10px}
-  .fila-bottom{bottom:10px;justify-content:flex-end}
-  .mapa-sat-thumb{position:absolute;left:10px;bottom:10px;z-index:1100;width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(11,38,80,.4);cursor:pointer;padding:0;background-image:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/59326/30297');background-size:cover;background-position:center}
+  .fila-top .mapa-ruta{font-size:.68rem;padding:6px 9px}
+  .fila-top .mapa-centrar{font-size:.68rem;padding:6px 9px}
+  .fila-bottom{bottom:10px;left:auto;right:10px;justify-content:flex-end}
+  .fila-bottom .mapa-mini{font-size:.68rem;padding:6px 9px}
+  .mapa-sat-thumb{position:absolute;left:10px;bottom:30px;z-index:1100;width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(11,38,80,.4);cursor:pointer;padding:0;background-image:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/59326/30297');background-size:cover;background-position:center}
   .mapa-sat-thumb.modo-mapa{background-image:url('https://tile.openstreetmap.org/17/59326/30297.png')}
   .mapa-ruta{background:linear-gradient(135deg,var(--teal),#0e8a7a);color:#fff;border:none;border-radius:999px;padding:9px 14px;font:700 .76rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(18,122,110,.4);transition:transform .3s cubic-bezier(.32,.72,0,1);white-space:nowrap}
   .mapa-ruta:active{transform:scale(.94)}
@@ -729,7 +730,8 @@ header{
         var msg=document.getElementById('mapa-msg');
         function di(t,conLink){msg.innerHTML=t+(conLink?' <a href="https://www.google.com/maps/dir/?api=1&amp;destination=16.8092874,-96.7860398" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a>':'');msg.classList.add('visible')}
         if(typeof L==='undefined'){di('No pudimos cargar el mapa interactivo.',true);return}
-        var mapa=L.map('mapa',{scrollWheelZoom:false}).setView(CEN,17);
+        var mapa=L.map('mapa',{scrollWheelZoom:false,attributionControl:false}).setView(CEN,17);
+        L.control.attribution({position:'bottomleft',prefix:'<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>'}).addTo(mapa);
         var calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
         var satelite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
         calles.addTo(mapa);
@@ -1136,4 +1138,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-            </html>
+                       </html>
