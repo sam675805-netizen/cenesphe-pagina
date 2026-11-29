@@ -180,13 +180,13 @@
     .marca .nombre{font-size:1.12rem;white-space:nowrap}
     .marca .lema-chico{display:block;font-size:.7rem;margin-top:2px}
     .hamburguesa{display:none}
-    .menu-zona{gap:10px;padding:6px 0 10px;margin-top:4px;border-top:1px solid #eef3f8}
-    nav.menu{flex:1;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;min-width:0;align-items:center;gap:16px;padding:6px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .menu-zona{flex-direction:column;align-items:stretch;gap:0;padding:0;margin-top:6px;border-top:1px solid #eef3f8}
+    nav.menu{flex:none;width:100%;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;min-width:0;align-items:center;gap:16px;padding:9px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     nav.menu::-webkit-scrollbar{display:none}
-    nav.menu a{font-size:.85rem;white-space:nowrap;padding:6px 2px}
+    nav.menu a{font-size:.85rem;white-space:nowrap;padding:4px 2px}
     nav.menu a::after{display:none}
-    .menu-btns{gap:8px}
-    .menu-btns .btn{margin:0;padding:9px 14px;font-size:.82rem;white-space:nowrap}
+    .menu-btns{gap:10px;padding:0 0 10px}
+    .menu-btns .btn{flex:1;text-align:center;margin:0;padding:10px 0;font-size:.85rem;white-space:nowrap}
     .stat{min-width:calc(50% - 8px);flex:1;padding:12px 10px}
     .stat .num{font-size:1.4rem}
     .stat .num-palabra{font-size:1.1rem}
@@ -199,8 +199,6 @@
   }
   @media(max-width:380px){
     .marca .nombre{font-size:1rem}
-    .menu-btns .btn{padding:8px 10px;font-size:.78rem}
-    .menu-zona{gap:8px}
   }
   .panel{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:30px}
   .panel h3{color:var(--azul-osc);margin-bottom:14px;display:flex;align-items:center;gap:10px}
@@ -586,4 +584,4 @@
 </script>
 
 </body>
-  </html>
+               </html>
