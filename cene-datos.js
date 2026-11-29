@@ -444,7 +444,7 @@ function chatTocable(){
  function estDe(c){var D=window.CENE_DATOS;return(D.est||[]).filter(function(e){return String(e.c)===c})[0]}
  function promoFicha(c){
   var e=estDe(c);if(!e)return;
-  var p=e.p&&e.p.mxn!=null?'$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?(e.p.reg?'‹r:'+e.p.reg+'›':'')+' (promoción; la química confirma la vigencia)':''):'por confirmar con el laboratorio';
+  var p=e.p&&e.p.mxn!=null?'$'+e.p.mxn+' MXN'+(e.p.t==='promocion'?(e.p.reg?'‹r:'+e.p.reg+'›':'')+'':''):'por confirmar con el laboratorio';
   var t='🎉 <b>'+esc2(e.n)+'</b><br>💰 <b>Precio:</b> '+esc2(p);
   if(e.pr&&e.pr.t)t+='<br>📋 <b>Preparación:</b> '+esc2(e.pr.t);else t+='<br>📋 <b>Preparación:</b> te la indica la química al agendar.';
   if(e.m)t+='<br>🧪 <b>Muestra:</b> '+esc2(e.m);
@@ -468,7 +468,7 @@ function chatTocable(){
   var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
   var precio=e.p&&e.p.mxn!=null?'$'+e.p.mxn+' MXN':null;
   var linea='• '+esc2(e.n)+': '+(precio?esc2(precio)+(e.p.t==='promocion'&&e.p.reg?'‹r:'+e.p.reg+'›':''):'precio por confirmar');
-  var total=precio?'💰 <b>Total: '+esc2(precio)+'</b>'+(e.p.t==='promocion'?(e.p.reg?'‹r:'+e.p.reg+'›':'')+' (promoción; la química confirma la vigencia)':''):'💰 Total: por confirmar.';
+  var total=precio?'💰 <b>Total: '+esc2(precio)+'</b>'+(e.p.t==='promocion'?(e.p.reg?'‹r:'+e.p.reg+'›':'')+'':''):'💰 Total: por confirmar.';
   var wa='https://wa.me/529516516815?text='+encodeURIComponent('Hola, quiero confirmar este presupuesto: '+e.n);
   var d=document.createElement('div');d.className='msg bot';
   d.innerHTML='📋 <b>Presupuesto preliminar</b><br><br>'+linea+'<br><br>'+total+'<br>No es un precio final hasta que la química lo confirme.'+
@@ -723,7 +723,7 @@ function chatTocable(){
 /* ===== z34: la nota "promoción; la química confirma la vigencia" del total del carrito solo sale si el carrito lleva un estudio en promoción ===== */
 (function(){
  if(window.__z34)return;window.__z34=1;
- var NOTA=' (promoción; la química confirma la vigencia)';
+ var NOTA=' (promoción)';
  function promoNom(){var o={},D=window.CENE_DATOS;((D&&D.est)||[]).forEach(function(e){if(e.p&&e.p.t==='promocion')o[e.n]=1});return o}
  var P=null;
  function fix(){var t=document.getElementById('cart-total');if(!t||t.textContent.indexOf(NOTA)<0)return;
