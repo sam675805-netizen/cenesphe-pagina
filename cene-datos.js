@@ -329,7 +329,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
  function agregaFlechas(g){
   if(!document.getElementById('fle-css')){var sf=document.createElement('style');sf.id='fle-css';sf.textContent='@media(max-width:760px){'
-   +'.car-wrap{position:relative}'
+   +'.car-wrap{position:relative;min-width:0}'
    +'.car-fle{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:36px;height:36px;border-radius:50%;border:1px solid rgba(11,38,80,.18);background:rgba(255,255,255,.95);color:#0b2650;font:700 20px/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0 0 2px}'
    +'.car-fle.izq{left:2px}.car-fle.der{right:2px}'
    +'.car-fle.off{opacity:.35}'
@@ -420,8 +420,8 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var st3=document.createElement('style');st3.textContent='@media(max-width:760px){'
    +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}'
    +'.car-hu::-webkit-scrollbar{display:none}'
-   +'.car-hu>.panel{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
-   +'.car-hu>.mapa{flex:0 0 calc(100% - 24px);scroll-snap-align:start;scroll-margin-left:12px;margin:0 12px;box-sizing:border-box;min-height:340px}'
+   +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 calc(100% - 24px);scroll-snap-align:start;scroll-margin-left:12px;margin:0 12px;box-sizing:border-box}'
+   +'.car-hu>.mapa{min-height:340px}'
    +'.car-hu .leaflet-container,.car-hu .leaflet-pane{touch-action:pan-x pan-y!important}'
    +'.mapa-volver{position:absolute;left:10px;top:86px;z-index:1100;background:rgba(255,255,255,.95);border:1px solid rgba(11,38,80,.2);border-radius:999px;padding:7px 12px;font:700 .8rem sans-serif;color:var(--azul-osc,#0b2650);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}'
    +'}';
