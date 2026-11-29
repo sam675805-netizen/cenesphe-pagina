@@ -668,6 +668,85 @@
 
 </script>
 
+
+<script>
+/* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
+(function(){
+ var P=window.CENE_PROMOS||[],track=document.getElementById('pc-track');if(!track)return;
+ var WA_LAB='529516516815';
+ function esc(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+ track.innerHTML=P.map(function(x){
+  var precio=x.p?'<div class="pc-precio">'+esc(x.p)+'</div>':'';
+  var media='';
+  if(x.vb64)media='<div class="pc-videobox"><video class="pc-media" controls playsinline preload="none" poster="https://lh3.googleusercontent.com/d/16nMIsjSNskxEs3gzGukfbb5ZWZd6Cbo-=w480" data-vb64="'+esc(x.vb64)+'"></video><span class="pc-vcargando">Cargando video\u2026</span></div>';
+  else if(x.img)media='<img class="pc-media" src="'+esc(x.img)+'" alt="'+esc(x.t)+'">';
+  else if(x.iframe)media='<iframe class="pc-media" src="'+esc(x.iframe)+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(x.t)+'"></iframe>';
+  else if(x.video)media='<video class="pc-media" src="'+esc(x.video)+'" controls playsinline preload="metadata"></video>';
+  return '<div class="pc-slide">'+media+'<div class="pc-nom">'+esc(x.t)+'</div>'+precio+'<div class="pc-desc">'+esc(x.d||'')+'</div><a class="pc-cta" target="_blank" rel="noopener" href="https://wa.me/'+WA_LAB+'?text='+encodeURIComponent('Hola, me interesa la promoción: '+x.t)+'">Preguntar por WhatsApp</a></div>';
+ }).join('');
+ track.querySelectorAll('video[data-vb64]').forEach(function(v){
+  var n=+v.getAttribute('data-vb64'),proms=[];
+  for(var i=1;i<=n;i++)proms.push(fetch('promo-video-b64-'+i+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}));
+  Promise.all(proms).then(function(parts){
+   var b64=parts.join(''),bin=atob(b64),bytes=new Uint8Array(bin.length);
+   for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+   v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+   var s=v.closest('.pc-videobox').querySelector('.pc-vcargando');if(s)s.remove();
+  }).catch(function(){var s=v.closest('.pc-videobox').querySelector('.pc-vcargando');if(s)s.textContent='No se pudo cargar el video; p\u00eddelo por WhatsApp.'});
+ });
+ var prev=document.getElementById('pc-prev'),next=document.getElementById('pc-next'),dots=document.getElementById('pc-dots');
+ if(P.length>1){
+  dots.innerHTML=P.map(function(_,i){return '<i data-i="'+i+'"'+(i===0?' class="on"':'')+'></i>'}).join('');
+  function paso(){var sl=track.querySelector('.pc-slide');return sl?sl.offsetWidth+10:track.clientWidth}
+  function irA(i){track.scrollTo({left:i*paso(),behavior:'smooth'})}
+  prev.addEventListener('click',function(){if(track.scrollLeft<=2)track.scrollTo({left:track.scrollWidth,behavior:'smooth'});else track.scrollBy({left:-paso(),behavior:'smooth'})});
+  next.addEventListener('click',function(){if(track.scrollLeft>=track.scrollWidth-track.clientWidth-2)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:paso(),behavior:'smooth'})});
+  var tx0=null;
+  track.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX},{passive:true});
+  track.addEventListener('touchmove',function(e){if(tx0==null)return;var dx=e.touches[0].clientX-tx0;var max=track.scrollWidth-track.clientWidth;
+   if(track.scrollLeft<=0&&dx>40){track.scrollLeft=max;tx0=e.touches[0].clientX}
+   else if(track.scrollLeft>=max-1&&dx<-40){track.scrollLeft=0;tx0=e.touches[0].clientX}},{passive:true});
+  track.addEventListener('touchend',function(){tx0=null},{passive:true});
+  dots.addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null)irA(+i)});
+  track.addEventListener('scroll',function(){var i=Math.round(track.scrollLeft/paso());var ds=dots.children;for(var k=0;k<ds.length;k++)ds[k].className=k===i?'on':''});
+  /* Avance automático: avanza solo, espera si lo tocan o pasan el cursor, respeta videos */
+  var idx=0,timer=null;
+  function programar(ms){clearTimeout(timer);timer=setTimeout(siguiente,ms)}
+  function siguiente(){
+   var slide=track.children[idx];
+   if(slide){var v=slide.querySelector('video');if(v&&!v.paused&&!v.ended){programar(6000);return}}
+   idx=(idx+1)%P.length;irA(idx);
+   var ns=track.children[idx];
+   programar(ns&&(ns.querySelector('iframe')||ns.querySelector('video'))?20000:5200);
+  }
+  function pausar(){clearTimeout(timer);timer=null}
+  function reanudar(){pausar();programar(7000)}
+  track.addEventListener('scroll',function(){idx=Math.round(track.scrollLeft/paso())});
+  track.addEventListener('pointerdown',pausar,{passive:true});
+  track.addEventListener('pointerup',reanudar,{passive:true});
+  track.addEventListener('pointercancel',reanudar,{passive:true});
+  track.addEventListener('touchstart',pausar,{passive:true});
+  track.addEventListener('touchend',reanudar,{passive:true});
+  var wrapEl=track.closest('.pc-wrap');
+  if(wrapEl){wrapEl.addEventListener('mouseenter',pausar);wrapEl.addEventListener('mouseleave',reanudar)}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pausar();else reanudar()});
+  programar(5200);
+ }else{prev.style.display='none';next.style.display='none'}
+})();
+</script>
+<div class="cart-panel" id="cart-panel" role="dialog" aria-label="Carrito de cotización">
+  <div class="cart-head">🛒 Tu cotización <button class="cart-cerrar" id="cart-cerrar" aria-label="Cerrar carrito">✕</button></div>
+  <div class="cart-lista" id="cart-lista"></div>
+  <div class="cart-total" id="cart-total"></div>
+  <div class="cart-acciones"><button class="ca-vaciar" id="cart-vaciar">Vaciar</button><a class="ca-wa" id="cart-wa" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a></div>
+</div>
+<div class="cita-modal" id="cita-modal">
+  <div class="cita-caja">
+    <div class="cita-head">📅 Agenda tu cita <button class="cita-cerrar" id="cita-cerrar" aria-label="Cerrar calendario">✕</button></div>
+    <iframe id="cita-frame" title="Calendario de citas CENESPHE" loading="lazy"></iframe>
+    <div class="cita-alt">¿No carga el calendario? <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP" target="_blank" rel="noopener">Ábrelo en otra pestaña</a>.</div>
+  </div>
+</div>
 <script src="cene-datos.js?v=20261129a"></script>
 <script>
 /* ===== Asistente CENESPHE (determinista, portado del Sistema CENESPHE: capa MA62 + paquete de conocimiento) ===== */
@@ -822,84 +901,5 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
  if(!msgs.querySelector('.msg-cot')){var d=document.createElement('div');d.className='msg bot msg-cot';d.innerHTML='¿Qué estudio necesitas cotizar? Escríbelo aquí, por ejemplo: <code>precio glucosa</code> o <code>presupuesto de biometría, química sanguínea</code>.';msgs.appendChild(d)}msgs.scrollTop=msgs.scrollHeight})});
 })();
 </script>
-
-<script>
-/* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
-(function(){
- var P=window.CENE_PROMOS||[],track=document.getElementById('pc-track');if(!track)return;
- var WA_LAB='529516516815';
- function esc(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
- track.innerHTML=P.map(function(x){
-  var precio=x.p?'<div class="pc-precio">'+esc(x.p)+'</div>':'';
-  var media='';
-  if(x.vb64)media='<div class="pc-videobox"><video class="pc-media" controls playsinline preload="none" poster="https://lh3.googleusercontent.com/d/16nMIsjSNskxEs3gzGukfbb5ZWZd6Cbo-=w480" data-vb64="'+esc(x.vb64)+'"></video><span class="pc-vcargando">Cargando video\u2026</span></div>';
-  else if(x.img)media='<img class="pc-media" src="'+esc(x.img)+'" alt="'+esc(x.t)+'">';
-  else if(x.iframe)media='<iframe class="pc-media" src="'+esc(x.iframe)+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(x.t)+'"></iframe>';
-  else if(x.video)media='<video class="pc-media" src="'+esc(x.video)+'" controls playsinline preload="metadata"></video>';
-  return '<div class="pc-slide">'+media+'<div class="pc-nom">'+esc(x.t)+'</div>'+precio+'<div class="pc-desc">'+esc(x.d||'')+'</div><a class="pc-cta" target="_blank" rel="noopener" href="https://wa.me/'+WA_LAB+'?text='+encodeURIComponent('Hola, me interesa la promoción: '+x.t)+'">Preguntar por WhatsApp</a></div>';
- }).join('');
- track.querySelectorAll('video[data-vb64]').forEach(function(v){
-  var n=+v.getAttribute('data-vb64'),proms=[];
-  for(var i=1;i<=n;i++)proms.push(fetch('promo-video-b64-'+i+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}));
-  Promise.all(proms).then(function(parts){
-   var b64=parts.join(''),bin=atob(b64),bytes=new Uint8Array(bin.length);
-   for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
-   v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
-   var s=v.closest('.pc-videobox').querySelector('.pc-vcargando');if(s)s.remove();
-  }).catch(function(){var s=v.closest('.pc-videobox').querySelector('.pc-vcargando');if(s)s.textContent='No se pudo cargar el video; p\u00eddelo por WhatsApp.'});
- });
- var prev=document.getElementById('pc-prev'),next=document.getElementById('pc-next'),dots=document.getElementById('pc-dots');
- if(P.length>1){
-  dots.innerHTML=P.map(function(_,i){return '<i data-i="'+i+'"'+(i===0?' class="on"':'')+'></i>'}).join('');
-  function paso(){var sl=track.querySelector('.pc-slide');return sl?sl.offsetWidth+10:track.clientWidth}
-  function irA(i){track.scrollTo({left:i*paso(),behavior:'smooth'})}
-  prev.addEventListener('click',function(){if(track.scrollLeft<=2)track.scrollTo({left:track.scrollWidth,behavior:'smooth'});else track.scrollBy({left:-paso(),behavior:'smooth'})});
-  next.addEventListener('click',function(){if(track.scrollLeft>=track.scrollWidth-track.clientWidth-2)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:paso(),behavior:'smooth'})});
-  var tx0=null;
-  track.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX},{passive:true});
-  track.addEventListener('touchmove',function(e){if(tx0==null)return;var dx=e.touches[0].clientX-tx0;var max=track.scrollWidth-track.clientWidth;
-   if(track.scrollLeft<=0&&dx>40){track.scrollLeft=max;tx0=e.touches[0].clientX}
-   else if(track.scrollLeft>=max-1&&dx<-40){track.scrollLeft=0;tx0=e.touches[0].clientX}},{passive:true});
-  track.addEventListener('touchend',function(){tx0=null},{passive:true});
-  dots.addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i!=null)irA(+i)});
-  track.addEventListener('scroll',function(){var i=Math.round(track.scrollLeft/paso());var ds=dots.children;for(var k=0;k<ds.length;k++)ds[k].className=k===i?'on':''});
-  /* Avance automático: avanza solo, espera si lo tocan o pasan el cursor, respeta videos */
-  var idx=0,timer=null;
-  function programar(ms){clearTimeout(timer);timer=setTimeout(siguiente,ms)}
-  function siguiente(){
-   var slide=track.children[idx];
-   if(slide){var v=slide.querySelector('video');if(v&&!v.paused&&!v.ended){programar(6000);return}}
-   idx=(idx+1)%P.length;irA(idx);
-   var ns=track.children[idx];
-   programar(ns&&(ns.querySelector('iframe')||ns.querySelector('video'))?20000:5200);
-  }
-  function pausar(){clearTimeout(timer);timer=null}
-  function reanudar(){pausar();programar(7000)}
-  track.addEventListener('scroll',function(){idx=Math.round(track.scrollLeft/paso())});
-  track.addEventListener('pointerdown',pausar,{passive:true});
-  track.addEventListener('pointerup',reanudar,{passive:true});
-  track.addEventListener('pointercancel',reanudar,{passive:true});
-  track.addEventListener('touchstart',pausar,{passive:true});
-  track.addEventListener('touchend',reanudar,{passive:true});
-  var wrapEl=track.closest('.pc-wrap');
-  if(wrapEl){wrapEl.addEventListener('mouseenter',pausar);wrapEl.addEventListener('mouseleave',reanudar)}
-  document.addEventListener('visibilitychange',function(){if(document.hidden)pausar();else reanudar()});
-  programar(5200);
- }else{prev.style.display='none';next.style.display='none'}
-})();
-</script>
-<div class="cart-panel" id="cart-panel" role="dialog" aria-label="Carrito de cotización">
-  <div class="cart-head">🛒 Tu cotización <button class="cart-cerrar" id="cart-cerrar" aria-label="Cerrar carrito">✕</button></div>
-  <div class="cart-lista" id="cart-lista"></div>
-  <div class="cart-total" id="cart-total"></div>
-  <div class="cart-acciones"><button class="ca-vaciar" id="cart-vaciar">Vaciar</button><a class="ca-wa" id="cart-wa" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a></div>
-</div>
-<div class="cita-modal" id="cita-modal">
-  <div class="cita-caja">
-    <div class="cita-head">📅 Agenda tu cita <button class="cita-cerrar" id="cita-cerrar" aria-label="Cerrar calendario">✕</button></div>
-    <iframe id="cita-frame" title="Calendario de citas CENESPHE" loading="lazy"></iframe>
-    <div class="cita-alt">¿No carga el calendario? <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP" target="_blank" rel="noopener">Ábrelo en otra pestaña</a>.</div>
-  </div>
-</div>
 </body>
-  </html>
+        </html>
