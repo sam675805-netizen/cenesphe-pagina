@@ -323,9 +323,23 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
   })})}).observe(m,{childList:true})}
  function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
+ function carruseles(){
+  if(!matchMedia('(max-width:760px)').matches)return;
+  document.querySelectorAll('.grid.grid-3,.contacto-grid').forEach(function(g){
+   if(g.__car)return;g.__car=1;
+   var n=g.children.length;if(n<2)return;
+   var d=document.createElement('div');d.className='car-puntos';
+   for(var i=0;i<n;i++){var p=document.createElement('i');if(!i)p.className='on';d.appendChild(p)}
+   g.parentElement.insertBefore(d,g.nextSibling);
+   function pinta(){var w=g.children[0].getBoundingClientRect().width+14;var i=Math.min(n-1,Math.round(g.scrollLeft/w));
+    d.querySelectorAll('i').forEach(function(p,j){p.className=j===i?'on':''})}
+   g.addEventListener('scroll',pinta,{passive:true});
+   d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;
+    var w=g.children[0].getBoundingClientRect().width+14;g.scrollTo({left:ps*w,behavior:'smooth'})});
+  })}
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
-  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200)}
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
