@@ -172,13 +172,13 @@
   /* ===== Responsive fino ===== */
   .faq-titulo{text-align:center;color:var(--azul-osc);font-size:1.45rem;margin:56px 0 20px;font-family:'Poppins',sans-serif}
   @media(max-width:760px){
-    .barra{flex-direction:column;align-items:stretch;gap:2px;padding:8px 14px 0}
+    .barra{flex-direction:column;align-items:stretch;gap:2px;padding:8px 14px 0;min-width:0}
     .marca{align-self:center;gap:12px;min-width:0}
     .marca img{height:40px;flex-shrink:0}
     .marca .nombre{font-size:1.12rem;white-space:nowrap}
     .marca .lema-chico{display:block;font-size:.7rem;margin-top:2px}
     .hamburguesa{display:none}
-    nav.menu{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;gap:16px;padding:8px 4px 10px;margin-top:4px;border-top:1px solid #eef3f8;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+    nav.menu{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;align-items:center;gap:16px;padding:8px 4px 10px;margin-top:4px;border-top:1px solid #eef3f8;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
     nav.menu::-webkit-scrollbar{display:none}
     nav.menu a{font-size:.85rem;white-space:nowrap;padding:6px 2px;scroll-snap-align:start}
     nav.menu a:not(.btn)::after{display:none}
