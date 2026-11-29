@@ -588,3 +588,28 @@ function chatTocable(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
+
+
+/* ===== z24: en móvil, los botones del chat ya no cierran el panel al ir a una sección ===== */
+(function(){
+ var msgs=document.getElementById('chat-msgs');
+ if(!msgs||msgs.__z24a)return;msgs.__z24a=1;
+ msgs.addEventListener('click',function(){
+  setTimeout(function(){
+   var p=document.getElementById('chat-panel'),c=document.getElementById('cart-panel'),m=document.getElementById('cita-modal');
+   if(p&&p.className.indexOf('abierto')<0&&(!c||c.className.indexOf('abierto')<0)&&(!m||m.className.indexOf('abierto')<0)){
+    p.classList.add('abierto');msgs.scrollTop=msgs.scrollHeight;
+   }
+  },90);
+ });
+})();
+
+
+/* ===== z25: los enlaces de agenda abren en la misma pestaña (sin popup bloqueable ni about:blank) ===== */
+(function(){
+ if(document.__z25b)return;document.__z25b=1;
+ document.addEventListener('click',function(e){
+  var t=e.target,a=t&&t.closest?t.closest('a[href]'):null;
+  if(a&&String(a.href).indexOf('https://calendar.google.com/calendar')===0){e.preventDefault();e.stopPropagation();location.assign(a.href)}
+ },true);
+})();
