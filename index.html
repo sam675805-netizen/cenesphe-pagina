@@ -826,7 +826,7 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
  track.innerHTML=P.map(function(x){
   var precio=x.p?'<div class="pc-precio">'+esc(x.p)+'</div>':'';
   var media='';
-  if(x.img)media='<img class="pc-media" src="'+esc(x.img)+'" alt="'+esc(x.t)+'" loading="lazy">';
+  if(x.img)media='<img class="pc-media" src="'+esc(x.img)+'" alt="'+esc(x.t)+'">';
   else if(x.iframe)media='<iframe class="pc-media" src="'+esc(x.iframe)+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(x.t)+'"></iframe>';
   else if(x.video)media='<video class="pc-media" src="'+esc(x.video)+'" controls playsinline preload="metadata"></video>';
   return '<div class="pc-slide">'+media+'<div class="pc-nom">'+esc(x.t)+'</div>'+precio+'<div class="pc-desc">'+esc(x.d||'')+'</div><a class="pc-cta" target="_blank" rel="noopener" href="https://wa.me/'+WA_LAB+'?text='+encodeURIComponent('Hola, me interesa la promoción: '+x.t)+'">Preguntar por WhatsApp</a></div>';
@@ -883,4 +883,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
   </div>
 </div>
 </body>
-  </html>
+        </html>
