@@ -19,6 +19,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:96px}
   body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#22303e;background:var(--fondo);line-height:1.65;overflow-x:hidden}
   h1,h2,h3,h4,.nombre{font-family:'Poppins',sans-serif}
   a{color:var(--azul);text-decoration:none}
@@ -196,7 +197,13 @@
     nav.menu a::after{display:none}
     .menu-btns{gap:10px;padding:0 0 10px}
     .menu-btns{display:none}
+    .tabs-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;contain:inline-size;padding-bottom:4px}
+    .tabs-bar::-webkit-scrollbar{display:none}
+    .tab-btn{white-space:nowrap;flex:none}
+    section[id]{scroll-margin-top:122px}
     .menu-btns .btn{flex:1;text-align:center;margin:0;padding:10px 0;font-size:.85rem;white-space:nowrap}
+    .hero{padding:42px 0 48px}
+    .hero-logo-wrap{width:190px;height:190px}
     .stat{min-width:calc(50% - 8px);flex:1;padding:12px 10px}
     .stat .num{font-size:1.4rem}
     .stat .num-palabra{font-size:1.1rem}
@@ -598,4 +605,4 @@
 </script>
 
 </body>
-  </html>
+</html>
