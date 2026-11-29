@@ -159,6 +159,9 @@
     section{padding:56px 0}
     .contacto-card{padding:20px 16px}
     .faq-titulo{font-size:1.25rem;margin:44px 0 16px}
+    .wa-flotante{width:52px;height:52px;right:14px;bottom:14px}
+    .wa-flotante svg{width:28px;height:28px}
+    body{padding-bottom:86px}
   }
   @media(max-width:380px){
     .marca .nombre{font-size:1rem}
@@ -182,8 +185,6 @@
   .contacto-card h4{color:var(--azul-osc);margin-bottom:6px}
   .contacto-card p{color:var(--gris);font-size:.9rem;margin-bottom:14px}
   .contacto-card .btn{margin:4px 2px}
-  button.btn{cursor:pointer;font-family:inherit;font-size:.98rem}
-  .canal-nota{font-size:.78rem;line-height:1.55;margin-top:10px}
   .contacto-card .btn{width:100%}
 
   /* ===== Footer ===== */
@@ -216,7 +217,7 @@
       <a href="#preparacion">Prepárate</a>
       <a href="#horario">Ubicación</a>
       <a href="#contacto">Contacto</a>
-      <a class="btn btn-wa btn-chico" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-wa btn-chico" href="https://wa.me/529516516815?text=Hola%2C+quiero+agendar+una+cita+para+toma+de+muestras.+Me+interesa+la+toma+a+domicilio+sin+costo." target="_blank" rel="noopener">Agendar cita</a>
     </nav>
   </div>
 </header>
@@ -229,7 +230,7 @@
       <h1>Toma de muestras para <span>análisis clínicos</span>, cerca de ti</h1>
       <p class="sub">En CENESPHE cuidamos tu salud con atención cálida y profesional. Toma de muestras a domicilio sin costo y resultados como tú prefieras: en el laboratorio, a domicilio o por WhatsApp.</p>
       <div class="acciones">
-        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Pedir información por WhatsApp</a>
+        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+agendar+una+cita+para+toma+de+muestras.+Me+interesa+la+toma+a+domicilio+sin+costo." target="_blank" rel="noopener">Agendar cita</a>
         <a class="btn btn-linea" href="https://maps.app.goo.gl/P8hjCZTjE975R2tL8" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
       <div class="stats">
@@ -417,6 +418,13 @@
         <div class="faq-r"><div><p>Sí. Trabajamos con médicos de la región y procesamos las solicitudes que ellos nos envían. Trae tu solicitud o pídele a tu médico que nos la haga llegar.</p></div></div>
       </div>
     </div>
+    <div style="margin-top:46px" class="banda reveal" id="cita">
+      <div>
+        <h3>Agenda tu cita</h3>
+        <p>Toma de muestras en el laboratorio o a domicilio sin costo, todos los días de 7:00 a 19:00. Escríbenos y aparta tu horario.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+agendar+una+cita+para+toma+de+muestras.+Me+interesa+la+toma+a+domicilio+sin+costo." target="_blank" rel="noopener">Agendar cita por WhatsApp</a>
+    </div>
   </div>
 </section>
 
@@ -458,14 +466,12 @@
       <div class="contacto-card">
         <h4>WhatsApp</h4>
         <p>951 651 6815<br>Cotizaciones y citas a domicilio</p>
-        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+sobre+un+estudio+de+laboratorio." target="_blank" rel="noopener">Escribir</a>
+        <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+agendar+una+cita+para+toma+de+muestras.+Me+interesa+la+toma+a+domicilio+sin+costo." target="_blank" rel="noopener">Agendar cita</a>
       </div>
       <div class="contacto-card">
         <h4>Canal de WhatsApp</h4>
         <p>Promociones y consejos de salud</p>
         <a class="btn btn-azul" href="https://whatsapp.com/channel/0029VacxYf0FMqrQAluf0515" target="_blank" rel="noopener">Seguir canal</a>
-        <button class="btn btn-linea btn-copiar" id="btn-copiar-canal" type="button">Copiar enlace del canal</button>
-        <p class="canal-nota">Si tu WhatsApp no abre el canal directo: toca "Copiar enlace del canal", pégalo en cualquier chat de WhatsApp (puede ser contigo mismo) y ábrelo desde ahí. Para citas y cotizaciones usa el botón verde de WhatsApp, que funciona en todos los teléfonos.</p>
       </div>
       <div class="contacto-card">
         <h4>Facebook</h4>
@@ -520,23 +526,7 @@
   document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
     q.parentElement.classList.toggle('abierto');
   }));
-
-  // Copiar enlace del canal
-  const btnCopiar = document.getElementById('btn-copiar-canal');
-  if (btnCopiar) btnCopiar.addEventListener('click', async ()=>{
-    const url = 'https://whatsapp.com/channel/0029VacxYf0FMqrQAluf0515';
-    const listo = ()=>{ const t = btnCopiar.dataset.txt || btnCopiar.textContent; btnCopiar.dataset.txt = t; btnCopiar.textContent = '¡Enlace copiado!'; setTimeout(()=>btnCopiar.textContent = t, 2200); };
-    try { await navigator.clipboard.writeText(url); listo(); }
-    catch(e) {
-      const ta = document.createElement('textarea');
-      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      try { document.execCommand('copy'); listo(); }
-      catch(_) { window.prompt('Copia el enlace del canal:', url); }
-      ta.remove();
-    }
-  });
 </script>
 
 </body>
-  </html>
+    </html>
