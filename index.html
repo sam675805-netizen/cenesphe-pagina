@@ -21,7 +21,7 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   section[id]{scroll-margin-top:96px}
-  html{overflow-x:hidden}
+  html{overflow-x:hidden;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
   body{font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#22303e;background:var(--fondo);line-height:1.65;overflow-x:hidden}
   h1,h2,h3,h4,.nombre{font-family:'Poppins',sans-serif}
   a{color:var(--azul);text-decoration:none}
@@ -72,7 +72,7 @@
   .blob.b3{left:-160px;bottom:-160px;width:300px;height:300px;background:rgba(31,111,184,.35);animation:mover 15s ease-in-out infinite}
   @keyframes mover{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,20px)}}
   .hero .contenedor{position:relative;z-index:2;display:grid;grid-template-columns:1.5fr .85fr;gap:40px;align-items:center}
-  @media(max-width:1080px){.hero .contenedor{grid-template-columns:1fr;text-align:center;gap:34px}.hero .acciones,.sellos,.stats{justify-content:center}.stats{flex-wrap:wrap}.hero .hero-logo-wrap{margin:0 auto;order:-1;width:210px;height:210px}}
+  @media(max-width:1080px){.hero .contenedor{grid-template-columns:1fr;text-align:center;gap:34px}.hero p.sub{margin-left:auto;margin-right:auto}.hero .acciones,.sellos,.stats{justify-content:center}.stats{flex-wrap:wrap}.hero .hero-logo-wrap{margin:0 auto;order:-1;width:210px;height:210px}}
   .etiqueta{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);padding:7px 18px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:20px}
   .hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.12;margin-bottom:18px;font-weight:800}
   .hero h1 span{color:var(--menta);position:relative}
@@ -339,12 +339,13 @@
   .pc-track::-webkit-scrollbar{display:none}
   .pc-slide{flex:0 0 92%;scroll-snap-align:center;background:#fff;border:1px solid #e2ecf4;border-radius:14px;padding:20px 18px;text-align:center;box-sizing:border-box;display:flex;flex-direction:column}
   .pc-cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:150px}
-  .pc-slide .pc-nom{font-weight:700;color:var(--azul-osc);font-size:1.3rem}
-  .pc-slide .pc-precio{font-family:'Poppins',sans-serif;font-weight:800;color:var(--teal);font-size:2.7rem;margin:10px 0 6px}
+  .pc-slide .pc-nom{font-weight:700;color:var(--azul-osc);font-size:2rem;line-height:1.15}
+  .pc-slide .pc-precio{font-family:'Poppins',sans-serif;font-weight:800;color:var(--teal);font-size:4.4rem;margin:12px 0 8px;line-height:1}
   .pc-slide .pc-desc{font-size:.95rem;color:#6b7f93;margin:6px 0 12px}
   .pc-slide .pc-cta{display:inline-block;background:var(--verde-wa);color:#fff;border-radius:999px;padding:10px 20px;font-size:.9rem;font-weight:700;text-decoration:none;margin-top:10px;align-self:center}
   .pc-media{width:100%;border-radius:10px;margin-bottom:8px;display:block;background:transparent;max-height:400px;object-fit:contain}
-  .pc-videobox{background:#0b2650;border-radius:10px}
+  .pc-videobox{background:#0b2650;border-radius:10px;aspect-ratio:480/854;width:100%;max-width:330px;margin-left:auto;margin-right:auto;overflow:hidden}
+  .pc-videobox .pc-media{max-height:none;height:100%;object-fit:cover}
   .pc-sonido{position:absolute;top:8px;left:8px;z-index:3;background:rgba(11,38,80,.78);color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(11,38,80,.35)}
   .pc-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid #cfdeef;background:#fff;color:var(--azul);font-size:1.25rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(11,38,80,.18);z-index:2;padding:0 0 2px}
   .pc-prev{left:-6px}.pc-next{right:-6px}
@@ -1189,4 +1190,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-                               </html>
+  </html>
