@@ -671,7 +671,7 @@ function chatTocable(){
   guarda(n,t);
   var hr=a.href,i=hr.indexOf('?text='),tx='';try{tx=i>=0?decodeURIComponent(hr.slice(i+6)):''}catch(e){tx=''}tx=tx.split('\nNombre:')[0];
   tx=tx.replace(/^Hola, quiero cotizar:/,'Hola, quiero confirmar estos estudios y agendar mi cita por aquí:');
-  tx+='\nNombre: '+n+'\nTeléfono: '+t+'\n¿Qué día y hora tienen disponible?';
+  tx+='\nNombre: '+n+'\nTeléfono: '+t+(tx.indexOf('•')>=0?'\n¿Qué día y hora tienen disponible?':'');
   a.href=hr.split('?')[0]+'?text='+encodeURIComponent(tx);
  },true);
  new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});pon();
@@ -733,4 +733,14 @@ function chatTocable(){
  function ini(){var t=document.getElementById('cart-total');if(!t){setTimeout(ini,500);return}
   new MutationObserver(fix).observe(t,{childList:true,characterData:true,subtree:true});fix()}
  ini();
+})();
+
+
+/* ===== z35: Enter en los campos del carrito equivale a tocar "Enviar por WhatsApp" (valida igual) ===== */
+(function(){
+ if(window.__z35)return;window.__z35=1;
+ document.addEventListener('keydown',function(ev){
+  if(ev.key!=='Enter')return;var el=ev.target;if(!el||(el.id!=='cd-nom'&&el.id!=='cd-tel'))return;
+  ev.preventDefault();var a=document.getElementById('cart-wa');if(a)a.click();
+ },true);
 })();
