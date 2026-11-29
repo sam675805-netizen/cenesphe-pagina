@@ -389,11 +389,12 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var pan=hu.querySelector('.panel'),map=hu.querySelector('.mapa'),msg=hu.querySelector('.mapa-msg');
   if(!pan||!map)return;
   var st3=document.createElement('style');st3.textContent='@media(max-width:760px){'
-   +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
+   +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}'
    +'.car-hu::-webkit-scrollbar{display:none}'
-   +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
+   +'.car-hu>.panel{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
+   +'.car-hu>.mapa{flex:0 0 calc(100% - 24px);scroll-snap-align:start;scroll-margin-left:12px;margin:0 12px;box-sizing:border-box;min-height:340px}'
    +'.car-hu .leaflet-container,.car-hu .leaflet-pane{touch-action:pan-x pan-y!important}'
-   +'.mapa-volver{position:absolute;left:10px;top:70px;z-index:1100;background:rgba(255,255,255,.95);border:1px solid rgba(11,38,80,.2);border-radius:999px;padding:7px 12px;font:700 .8rem sans-serif;color:var(--azul-osc,#0b2650);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}'
+   +'.mapa-volver{position:absolute;left:10px;top:86px;z-index:1100;background:rgba(255,255,255,.95);border:1px solid rgba(11,38,80,.2);border-radius:999px;padding:7px 12px;font:700 .8rem sans-serif;color:var(--azul-osc,#0b2650);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}'
    +'}';
   document.head.appendChild(st3);
   var c=document.createElement('div');c.className='car-hu';
