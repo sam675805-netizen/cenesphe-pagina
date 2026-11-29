@@ -301,12 +301,12 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var mb=d.offsetTop+d.offsetHeight,vh=m.clientHeight;
   if(d.offsetHeight<vh-12)m.scrollTop=Math.max(0,mb-vh+10);else m.scrollTop=Math.max(0,d.offsetTop-8)}
  function vigilaPanel(){var p=$('chat-panel');if(!p||p.__vp)return;p.__vp=1;
-  new MutationObserver(function(){if(p.classList.contains('abierto')){setTimeout(alFinal,80);setTimeout(alFinal,450)}}).observe(p,{attributes:true,attributeFilter:['class']})}
+  new MutationObserver(function(){if(p.classList.contains('abierto')){[80,450,1300,2300].forEach(function(t){setTimeout(alFinal,t)})}}).observe(p,{attributes:true,attributeFilter:['class']})}
  function vigila(){var m=$('chat-msgs');if(!m||m.__vig)return;m.__vig=1;
   new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(d){
    if(!d.classList||!d.classList.contains('bot')||d.__v)return;d.__v=1;var t=d.textContent||'';
    if(/^No (encontré|entendí)/.test(t)&&!/catálogo publicado/.test(t)){d.innerHTML='No te entendí bien. ¿Qué quieres hacer? Toca una opción o escribe, por ejemplo: <i>"quiero una cita para mañana"</i>.';d.querySelectorAll('.chips-as').forEach(function(x){x.remove()});chips(d,MENU.concat([{t:'💬 WhatsApp',href:wa('Hola, tengo una duda desde la página web de CENESPHE.')}]))}
-   setTimeout(alFinal,60);setTimeout(alFinal,450);
+   [60,450,1250,2200].forEach(function(t){setTimeout(alFinal,t)});
    enriqTodo(d);
    if(/Presupuesto preliminar/.test(t)){lastQ=[];(t.match(/•\s[^:•]+:/g)||[]).forEach(function(x){var n=x.replace(/^•\s/,'').replace(/:$/,'');if(!/no lo encuentro|hay varios/.test(n))lastQ.push(n)});chips(d,[{t:'📅 Agendar con esta cotización',cmd:'ct:q'}])}
    else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
