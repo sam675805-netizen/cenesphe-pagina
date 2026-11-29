@@ -208,6 +208,15 @@
     .acciones-top{gap:6px}
     .acciones-top a,.acciones-top .cartop{width:34px;height:34px}
   }
+  @media(max-width:760px){
+    .grid.grid-3,.contacto-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .grid.grid-3::-webkit-scrollbar,.contacto-grid::-webkit-scrollbar{display:none}
+    .grid.grid-3>.card,.contacto-grid>.contacto-card{flex:0 0 82%;scroll-snap-align:start;margin:0}
+    .car-puntos{display:flex;justify-content:center;gap:8px;margin:0 0 14px}
+    .car-puntos i{width:8px;height:8px;border-radius:50%;background:#c7d6e6}
+    .car-puntos i.on{background:var(--azul)}
+  }
+  @media(min-width:761px){.car-puntos{display:none}}
   .panel{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:30px}
   .panel h3{color:var(--azul-osc);margin-bottom:14px;display:flex;align-items:center;gap:10px}
   .panel h3 svg{width:24px;height:24px;stroke:var(--teal)}
@@ -885,7 +894,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129v"></script>
+<script src="cene-datos.js?v=20261129w"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1195,4 +1204,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-                               </html>
+  </html>
