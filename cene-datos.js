@@ -271,6 +271,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    var d=t.replace(/\D/g,'');if(d.length===12&&d.indexOf('52')===0)d=d.slice(2);
    if(d.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
    st.tel=d;guarda({nom:st.nom,tel:st.tel});confirma();return}
+  marcaUso(t);
   if(pd){ev.preventDefault();ev.stopImmediatePropagation();inp.value='';yo(t);
    if(pd.paso==='nombre'){if(t.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g,'').trim().length<3||t.length>80){say('Escribe tu nombre completo, por favor.');return}
     pd.nom=t;pd.paso='edad';say('Gracias, '+esc(t.split(' ')[0])+'. Ahora tu <b>edad</b> (en años).');return}
@@ -340,6 +341,28 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;
     var w=g.children[0].getBoundingClientRect().width+14;g.scrollTo({left:ps*w,behavior:'smooth'})});
   })}
+ var COMUNES=[['Biometría Hemática','biometría hemática'],['Glucosa','glucosa'],['Química Sanguínea','química sanguínea'],['Examen General de Orina','examen general de orina'],['Perfil de Lípidos','perfil de lípidos'],['Perfil Tiroideo','perfil tiroideo'],['Prueba de embarazo','prueba de embarazo'],['Urocultivo','urocultivo'],['Grupo sanguíneo y Rh','grupo sanguíneo'],['Tiempos de Coagulación','tiempos de coagulación'],['Antidoping','antidoping'],['Perfil Hepático','perfil hepático']];
+ function leeUso(){try{return JSON.parse(localStorage.getItem('cene-uso')||'{}')}catch(e){return{}}}
+ function subeUso(k){var u=leeUso();u[k]=(u[k]||0)+1;try{localStorage.setItem('cene-uso',JSON.stringify(u))}catch(e){}}
+ function marcaUso(t){var n=t.toLowerCase();for(var i=0;i<COMUNES.length;i++){if(n.indexOf(COMUNES[i][1])>=0){subeUso(COMUNES[i][0]);return}}}
+ function pregunta(t){var i=$('chat-input'),f=$('chat-form');if(!i||!f)return;i.value=t;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))}
+ function pintaEjemplos(){
+  if(!document.getElementById('ej-css')){var se=document.createElement('style');se.id='ej-css';se.textContent='.ej-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}';document.head.appendChild(se)}
+  document.querySelectorAll('.msg-cot:not(.__ej)').forEach(function(m){
+   m.__ej=1;
+   m.innerHTML='¿Qué estudio necesitas cotizar? Toca uno de los más pedidos o escribe el tuyo:';
+   var u=leeUso();
+   var lista=COMUNES.slice().sort(function(a,b){return (u[b[0]]||0)-(u[a[0]]||0)});
+   var d=document.createElement('div');d.className='ej-chips';
+   lista.forEach(function(e){
+    var b=document.createElement('button');b.type='button';b.className='chip-as';b.textContent=e[0];
+    b.addEventListener('click',function(){subeUso(e[0]);pregunta('precio de '+e[1])});
+    d.appendChild(b);
+   });
+   m.appendChild(d);
+   if(typeof chipsHtml==='function')m.insertAdjacentHTML('beforeend',chipsHtml([{t:'🏠 Menú',cmd:'menu'}]));
+  });
+ }
  function carruselHU(){
   if(!matchMedia('(max-width:760px)').matches)return;
   var hu=document.querySelector('#horario .horario-ubicacion');
@@ -349,8 +372,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   var st3=document.createElement('style');st3.textContent='@media(max-width:760px){'
    +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
    +'.car-hu::-webkit-scrollbar{display:none}'
-   +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 88%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
-   +'.car-hu>.mapa{min-height:420px}'
+   +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 100%;scroll-snap-align:start;margin:0;box-sizing:border-box}'
    +'.car-hu .leaflet-container{touch-action:none}'
    +'}';
   document.head.appendChild(st3);
@@ -396,7 +418,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  },true);
  function miraReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*0.96&&r.bottom>40)e.classList.add('visible')})}
  function arranca(){vigila();botonCarrito();vigilaPanel();
-  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU()}
+  addEventListener('scroll',miraReveals,{passive:true});setInterval(miraReveals,1500);setTimeout(miraReveals,400);setTimeout(miraReveals,1200);carruseles();carruselHU();setInterval(pintaEjemplos,1500);setTimeout(pintaEjemplos,300)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
  window.CeneAgenda={_st:function(){return st}};
 })();
