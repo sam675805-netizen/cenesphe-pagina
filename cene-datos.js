@@ -633,3 +633,45 @@ function chatTocable(){
  },true);
  new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});pon();
 })();
+
+
+/* ===== z30: todo enlace a WhatsApp de la página lleva nombre y teléfono; si no se conocen, se piden antes de abrir WhatsApp ===== */
+(function(){
+ if(window.__z30)return;window.__z30=1;
+ function lee(){try{return JSON.parse(localStorage.getItem('cene-pac')||'{}')}catch(e){return{}}}
+ function guarda(n,t){try{var v=lee();v.nom=n;v.tel=t;localStorage.setItem('cene-pac',JSON.stringify(v))}catch(e){}}
+ function okNom(n){n=String(n||'').trim().replace(/\s+/g,' ');return n.length>=3&&n.indexOf(' ')>0}
+ function okTel(t){return String(t||'').replace(/\D/g,'').length===10}
+ function conDatos(h,n,t){var i=h.indexOf('?text='),tx='';try{tx=i>=0?decodeURIComponent(h.slice(i+6)):''}catch(e){tx=''}
+  if(!/Nombre:/.test(tx))tx+='\nNombre: '+n;
+  if(!/Tel(éfono)?:/.test(tx))tx+='\nTeléfono: '+t;
+  return h.split('?')[0]+'?text='+encodeURIComponent(tx)}
+ function abre(u){var w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.assign(u)}
+ function modal(h){
+  var m=document.getElementById('wa-pide');
+  if(!m){
+   var s=document.createElement('style');s.textContent='#wa-pide{position:fixed;inset:0;z-index:9500;background:rgba(11,38,80,.6);display:none;align-items:center;justify-content:center;padding:16px}#wa-pide.on{display:flex}#wa-pide .wp-c{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:system-ui,sans-serif;color:#0b2650}#wa-pide h3{margin:0 0 6px;font-size:17px}#wa-pide p{margin:0 0 8px;font-size:13px;color:#56677d}#wa-pide label{display:block;font:600 12.5px system-ui,sans-serif;margin:8px 0 3px}#wa-pide input{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #b9cbe0;border-radius:10px;font-size:16px}#wa-pide input.mal{border-color:#d33}#wa-pide .wp-e{color:#c22;font:600 12.5px system-ui,sans-serif;min-height:16px;margin-top:6px}#wa-pide .wp-b{display:flex;gap:8px;margin-top:10px}#wa-pide button{flex:1;border:0;border-radius:999px;padding:11px;font:700 14px system-ui,sans-serif;cursor:pointer}#wa-pide .wp-ok{background:#25d366;color:#fff}#wa-pide .wp-no{background:#e8eef6;color:#0b2650}';document.head.appendChild(s);
+   m=document.createElement('div');m.id='wa-pide';
+   m.innerHTML='<div class="wp-c"><h3>Antes de abrir WhatsApp</h3><p>El laboratorio necesita tus datos para atenderte. Solo van en tu mensaje de WhatsApp; no se guardan en la página.</p><label for="wp-n">Tu nombre completo *</label><input id="wp-n" type="text" autocomplete="name" placeholder="Nombre y apellido"><label for="wp-t">Tu teléfono (10 dígitos) *</label><input id="wp-t" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="9511234567"><div class="wp-e" id="wp-e"></div><div class="wp-b"><button type="button" class="wp-no">Cancelar</button><button type="button" class="wp-ok">Continuar a WhatsApp</button></div></div>';
+   document.body.appendChild(m);
+   m.querySelector('.wp-no').addEventListener('click',function(){m.classList.remove('on')});
+   m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});
+   m.querySelector('.wp-ok').addEventListener('click',function(){
+    var n=m.querySelector('#wp-n').value.trim().replace(/\s+/g,' '),t=m.querySelector('#wp-t').value.replace(/\D/g,''),er=m.querySelector('#wp-e'),a=okNom(n),b=okTel(t);
+    m.querySelector('#wp-n').className=a?'':'mal';m.querySelector('#wp-t').className=b?'':'mal';
+    if(!a||!b){er.textContent='Falta '+[a?'':'tu nombre completo (nombre y apellido)',b?'':'tu teléfono de 10 dígitos'].filter(Boolean).join(' y ')+'.';return}
+    er.textContent='';guarda(n,t);m.classList.remove('on');abre(conDatos(m.__h,n,t))});
+  }
+  m.__h=h;var p=lee();m.querySelector('#wp-n').value=p.nom||'';m.querySelector('#wp-t').value=p.tel||'';m.querySelector('#wp-e').textContent='';
+  m.classList.add('on');
+ }
+ document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');if(!a)return;
+  var h=a.href,i=h.indexOf('?text='),tx='';try{tx=i>=0?decodeURIComponent(h.slice(i+6)):''}catch(e){}
+  if(/Nombre:/.test(tx)&&/Tel(éfono)?:/.test(tx))return;
+  ev.preventDefault();ev.stopImmediatePropagation();
+  var p=lee();
+  if(okNom(p.nom)&&okTel(p.tel)){abre(conDatos(h,p.nom,String(p.tel).replace(/\D/g,'')));return}
+  modal(h);
+ },true);
+})();
