@@ -894,7 +894,7 @@ header{
 </script>
 
 
-<script src="cene-datos.js?v=20261129z9"></script>
+<script src="cene-datos.js?v=20261129z10"></script>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
@@ -1003,7 +1003,7 @@ header{
    function reanudarGlide(ms){clearTimeout(resumeTimer);resumeTimer=setTimeout(function(){if(auto)glideStart()},ms)}
    function intentoReanudar(){
     var v=videoDe(track.children[pos()]);
-    if(v&&!v.paused&&!v.ended&&!v.muted){resumeTimer=setTimeout(intentoReanudar,5000);return}
+    if(v&&!v.paused&&!v.ended){resumeTimer=setTimeout(intentoReanudar,5000);return}
     auto=true;glideStart();
    }
    function pausar(){auto=false;glideStop();setSnap('x mandatory');clearTimeout(resumeTimer)}
@@ -1026,7 +1026,7 @@ header{
    var wrapEl=track.closest('.pc-wrap');
    if(wrapEl){wrapEl.addEventListener('mouseenter',pausar);wrapEl.addEventListener('mouseleave',reanudar)}
    document.addEventListener('visibilitychange',function(){if(document.hidden)pausar();else reanudar()});
-   glideStart();
+   void 0;
  }else{prev.style.display='none';next.style.display='none'}
 })();
 </script>
