@@ -391,10 +391,12 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(mini.__drag)return;mini.__drag=1;
   var vid=mini.querySelector('video');if(!vid)return;
   vid.style.touchAction='none';vid.style.cursor='grab';vid.setAttribute('title','Arrastra para mover');
-  try{var ps=JSON.parse(localStorage.getItem('cene-mini-pos')||'null');if(ps&&typeof ps.x==='number'){mini.style.left=Math.max(0,Math.min(innerWidth-80,ps.x))+'px';mini.style.top=Math.max(0,Math.min(innerHeight-80,ps.y))+'px';mini.style.bottom='auto'}}catch(e){}
+  function aj(x,y){var r=mini.getBoundingClientRect();var mx=Math.max(0,innerWidth-r.width-8);var my=Math.max(0,innerHeight-r.height-8);return[Math.max(0,Math.min(mx,x)),Math.max(0,Math.min(my,y))]}
+  try{var ps=JSON.parse(localStorage.getItem('cene-mini-pos')||'null');if(ps&&typeof ps.x==='number'){var p0=aj(ps.x,ps.y);mini.style.left=p0[0]+'px';mini.style.top=p0[1]+'px';mini.style.bottom='auto'}}catch(e){}
   var ox=0,oy=0,on=false,mov=false;
   vid.addEventListener('pointerdown',function(e){on=true;mov=false;var r=mini.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;try{vid.setPointerCapture(e.pointerId)}catch(e2){}e.preventDefault()});
-  vid.addEventListener('pointermove',function(e){if(!on)return;mov=true;var x=Math.max(0,Math.min(innerWidth-60,e.clientX-ox));var y=Math.max(0,Math.min(innerHeight-60,e.clientY-oy));mini.style.left=x+'px';mini.style.top=y+'px';mini.style.bottom='auto'});
+  vid.addEventListener('pointermove',function(e){if(!on)return;mov=true;var p1=aj(e.clientX-ox,e.clientY-oy);mini.style.left=p1[0]+'px';mini.style.top=p1[1]+'px';mini.style.bottom='auto'});
+  addEventListener('resize',function(){if(!mini.classList.contains('visible'))return;var r=mini.getBoundingClientRect();if(r.right>innerWidth||r.bottom>innerHeight){var p2=aj(r.left,r.top);mini.style.left=p2[0]+'px';mini.style.top=p2[1]+'px';mini.style.bottom='auto'}});
   function fin(){if(!on)return;on=false;if(mov)try{localStorage.setItem('cene-mini-pos',JSON.stringify({x:parseFloat(mini.style.left)||12,y:parseFloat(mini.style.top)||80}))}catch(e2){}}
   vid.addEventListener('pointerup',fin);vid.addEventListener('pointercancel',fin);
  }
