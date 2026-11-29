@@ -756,7 +756,7 @@ function chatTocable(){
   var f=document.createDocumentFragment();
   while(m){f.appendChild(document.createTextNode(v.slice(0,m.index)));
    var b=document.createElement('span');b.className='pm-b';b.textContent='PROMO';f.appendChild(b);
-   var r=document.createElement('s');r.className='pm-r';r.textContent='$'+m[1];f.appendChild(r);var vg=document.createElement('span');vg.className='pm-v';vg.textContent=(m[1]==='580'?'Hasta agotar existencia':'Vigencia: hasta el 31 de enero de 2027');f.appendChild(vg);
+   var r=document.createElement('s');r.className='pm-r';r.textContent='$'+m[1];f.appendChild(r);var vg=document.createElement('span');vg.className='pm-v';vg.textContent='Hasta agotar existencias';f.appendChild(vg);
    v=v.slice(m.index+m[0].length);m=RX.exec(v)}
   f.appendChild(document.createTextNode(v));n.parentNode.replaceChild(f,n)}
  function deco(root){if(!root)return;
