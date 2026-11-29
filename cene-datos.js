@@ -613,3 +613,22 @@ function chatTocable(){
   if(a&&String(a.href).indexOf('https://calendar.google.com/calendar')===0){e.preventDefault();e.stopPropagation();location.assign(a.href)}
  },true);
 })();
+
+
+/* ===== z26: enlace de respaldo visible "Abrir calendario" dentro de la ventana flotante de citas ===== */
+(function(){
+ if(window.__z26)return;window.__z26=1;
+ var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP';
+ function pon(){
+  var caja=document.querySelector('#cal-flot .cal-caja');
+  if(!caja||caja.querySelector('.cal-resp'))return;
+  var st=document.createElement('style');st.textContent='.cal-caja iframe{height:calc(100% - 40px)!important}.cal-resp{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;background:#eef4fb;border-top:1px solid #c9d8ea;font:13px/1.2 system-ui,sans-serif;color:#0b2650}.cal-resp button{background:#0b2650;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}';
+  document.head.appendChild(st);
+  var b=document.createElement('div');b.className='cal-resp';
+  b.innerHTML='<span>¿No carga?</span><button type="button" class="cal-resp-b">Abrir calendario</button>';
+  caja.appendChild(b);
+  b.querySelector('button').addEventListener('click',function(){var w=null;try{w=window.open(CAL,'_blank')}catch(e){}if(!w)location.assign(CAL)});
+ }
+ new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});
+ pon();
+})();
