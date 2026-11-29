@@ -605,6 +605,48 @@ function chatTocable(){
 })();
 
 
+/* ===== z25: los enlaces de agenda abren en la misma pestaña (sin popup bloqueable ni about:blank) ===== */
+(function(){
+ if(document.__z25b)return;document.__z25b=1;
+ document.addEventListener('click',function(e){
+  var t=e.target,a=t&&t.closest?t.closest('a[href]'):null;
+  if(a&&String(a.href).indexOf('https://calendar.google.com/calendar')===0){e.preventDefault();e.stopPropagation();location.assign(a.href)}
+ },true);
+})();
+
+
+/* ===== z26: enlace de respaldo visible "Abrir calendario" dentro de la ventana flotante de citas ===== */
+(function(){
+ if(window.__z26)return;window.__z26=1;
+ var CAL='https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP?hl=es';
+ function pon(){
+  var caja=document.querySelector('#cal-flot .cal-caja');
+  if(!caja||caja.querySelector('.cal-resp'))return;
+  var st=document.createElement('style');st.textContent='.cal-caja iframe{height:calc(100% - 40px)!important}.cal-resp{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;background:#eef4fb;border-top:1px solid #c9d8ea;font:13px/1.2 system-ui,sans-serif;color:#0b2650}.cal-resp button{background:#0b2650;color:#fff;border:0;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}';
+  document.head.appendChild(st);
+  var b=document.createElement('div');b.className='cal-resp';
+  b.innerHTML='<span>¿No carga?</span><button type="button" class="cal-resp-b">Abrir calendario</button>';
+  caja.appendChild(b);
+  b.querySelector('button').addEventListener('click',function(){var w=null;try{w=window.open(CAL,'_blank')}catch(e){}if(!w)location.assign(CAL)});
+ }
+ new MutationObserver(pon).observe(document.documentElement,{childList:true,subtree:true});
+ pon();
+})();
+
+
+/* ===== z27: el calendario de citas siempre en español (parametro hl=es en la ventana flotante) ===== */
+(function(){
+ if(window.__z27)return;window.__z27=1;
+ function es(){
+  var f=document.querySelector('#cal-flot iframe');
+  if(!f||!f.src||f.src.indexOf('hl=es')>=0)return;
+  f.src=f.src+(f.src.indexOf('?')<0?'?':'&')+'hl=es';
+ }
+ new MutationObserver(es).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class']});
+ setInterval(es,700);
+})();
+
+
 /* ===== z28: el carrito pide nombre y teléfono (obligatorios) antes de enviar por WhatsApp ===== */
 (function(){
  if(window.__z28)return;window.__z28=1;
