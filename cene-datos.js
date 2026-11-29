@@ -327,6 +327,25 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    else if(/a tu cotización\./.test(t))chips(d,[{t:'📅 Agendar con mi cotización',cmd:'ct:q'}])
   })})}).observe(m,{childList:true})}
  function botonCarrito(){var a=document.querySelector('#cart-panel .cart-acciones');if(!a||a.querySelector('.ct-ag'))return;var b=document.createElement('button');b.type='button';b.className='ca-vaciar ct-ag';b.textContent='📅 Agendar';b.addEventListener('click',function(){var p=$('cart-panel');if(p)p.classList.remove('abierto');var cp=$('chat-panel');var m=$('chat-msgs');if(cp)cp.classList.add('abierto');if(m&&!m.children.length){var fb=$('chat-fab');}inicia('')});a.insertBefore(b,a.firstChild)}
+ function agregaFlechas(g){
+  if(!document.getElementById('fle-css')){var sf=document.createElement('style');sf.id='fle-css';sf.textContent='@media(max-width:760px){'
+   +'.car-wrap{position:relative}'
+   +'.car-fle{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:36px;height:36px;border-radius:50%;border:1px solid rgba(11,38,80,.18);background:rgba(255,255,255,.95);color:#0b2650;font:700 20px/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0 0 2px}'
+   +'.car-fle.izq{left:2px}.car-fle.der{right:2px}'
+   +'.car-fle.off{opacity:.35}'
+   +'}';document.head.appendChild(sf)}
+  var w=g.parentElement;if(!w)return;
+  var wrap=document.createElement('div');wrap.className='car-wrap';
+  w.insertBefore(wrap,g);wrap.appendChild(g);
+  function paso(){var ch=g.children[0];return ch?ch.getBoundingClientRect().width+14:g.clientWidth}
+  var fi=document.createElement('button');fi.type='button';fi.className='car-fle izq';fi.setAttribute('aria-label','Tarjeta anterior');fi.textContent='\u2039';
+  var fd=document.createElement('button');fd.type='button';fd.className='car-fle der';fd.setAttribute('aria-label','Tarjeta siguiente');fd.textContent='\u203a';
+  fi.addEventListener('click',function(){g.scrollTo({left:Math.max(0,g.scrollLeft-paso()),behavior:'smooth'})});
+  fd.addEventListener('click',function(){g.scrollTo({left:g.scrollLeft+paso(),behavior:'smooth'})});
+  function act(){var max=g.scrollWidth-g.clientWidth-2;fi.classList.toggle('off',g.scrollLeft<=2);fd.classList.toggle('off',g.scrollLeft>=max)}
+  g.addEventListener('scroll',act,{passive:true});
+  wrap.appendChild(fi);wrap.appendChild(fd);act();
+ }
  function carruseles(){
   if(!matchMedia('(max-width:760px)').matches)return;
   document.querySelectorAll('.grid.grid-3,.contacto-grid').forEach(function(g){
@@ -340,6 +359,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
    g.addEventListener('scroll',pinta,{passive:true});
    d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;
     var w=g.children[0].getBoundingClientRect().width+14;g.scrollTo({left:ps*w,behavior:'smooth'})});
+   agregaFlechas(g);
   })}
  function promoFix(){
   var track=document.getElementById('pc-track');if(!track||track.__pf)return;track.__pf=1;
@@ -390,6 +410,13 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   if(!hu||hu.__car)return;hu.__car=1;
   var pan=hu.querySelector('.panel'),map=hu.querySelector('.mapa'),msg=hu.querySelector('.mapa-msg');
   if(!pan||!map)return;
+  var pan2=document.createElement('div');pan2.className='panel panel-u';
+  var mov=false;
+  [].slice.call(pan.children).forEach(function(el){
+   if(!mov&&el.tagName==='H3'&&el.textContent.indexOf('Ubicación')>=0)mov=true;
+   if(mov)pan2.appendChild(el);
+  });
+  var h3u=pan2.querySelector('h3');if(h3u)h3u.style.marginTop='';
   var st3=document.createElement('style');st3.textContent='@media(max-width:760px){'
    +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}'
    +'.car-hu::-webkit-scrollbar{display:none}'
@@ -401,15 +428,16 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
   document.head.appendChild(st3);
   var c=document.createElement('div');c.className='car-hu';
   hu.insertBefore(c,msg||null);
-  c.appendChild(pan);c.appendChild(map);
+  c.appendChild(pan);c.appendChild(pan2);c.appendChild(map);
   var bv=document.createElement('button');bv.type='button';bv.className='mapa-volver';bv.textContent='‹ Horario';
   bv.addEventListener('click',function(){c.scrollTo({left:0,behavior:'smooth'})});
   map.appendChild(bv);
   var d=document.createElement('div');d.className='car-puntos';
-  d.innerHTML='<i class="on"></i><i></i>';
+  d.innerHTML='<i class="on"></i><i></i><i></i>';
   hu.insertBefore(d,c.nextSibling);
-  c.addEventListener('scroll',function(){var w=c.children[0].getBoundingClientRect().width+14;var i=Math.min(1,Math.round(c.scrollLeft/w));d.querySelectorAll('i').forEach(function(p,j){p.className=j===i?'on':''})},{passive:true});
+  c.addEventListener('scroll',function(){var w=c.children[0].getBoundingClientRect().width+14;var i=Math.min(2,Math.round(c.scrollLeft/w));d.querySelectorAll('i').forEach(function(p,j){p.className=j===i?'on':''})},{passive:true});
   d.addEventListener('click',function(ev){var ps=[].indexOf.call(d.children,ev.target);if(ps<0)return;var w=c.children[0].getBoundingClientRect().width+14;c.scrollTo({left:ps*w,behavior:'smooth'})});
+  agregaFlechas(c);
   setTimeout(function(){try{dispatchEvent(new Event('resize'))}catch(e){}var lc=document.querySelector('.car-hu .leaflet-container');if(lc)lc.style.touchAction='pan-x pan-y'},900);
  }
  var CAL_GV='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP?gv=true';
