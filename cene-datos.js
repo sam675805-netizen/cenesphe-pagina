@@ -450,7 +450,7 @@ function chatTocable(){
   if(e.m)t+='<br>🧪 <b>Muestra:</b> '+esc2(e.m);
   t+='<br>⏱ <b>Entrega:</b> '+(e.en?esc2(e.en):'el tiempo lo confirma la química; no te prometo fecha.');
   var d=document.createElement('div');d.className='msg bot';
-  d.innerHTML=t+'<div class="chips-toc"><button type="button" class="chip-toc" data-cmd="cart:add:'+esc2(c)+'">🛒 Agregar al carrito</button><button type="button" class="chip-toc" data-toc-pres="'+esc2(e.n)+'">📋 Generar presupuesto</button><button type="button" class="chip-toc" data-cmd="menu">🏠 Menú</button></div>';
+  d.innerHTML=t+'<div class="chips-toc"><button type="button" class="chip-toc" data-cmd="cart:add:'+esc2(c)+'">🛒 Agregar al carrito</button><button type="button" class="chip-toc" data-toc-pres="'+esc2(String(e.n).replace(/,/g,''))+'">📋 Generar presupuesto</button><button type="button" class="chip-toc" data-cmd="menu">🏠 Menú</button></div>';
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
  msgs.addEventListener('click',function(ev){
   var sel=ev.target.closest('[data-toc-sel]');
