@@ -214,16 +214,19 @@
   .direccion{font-size:1.05rem;color:#33465a;margin-bottom:16px}
   .mapa{border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);min-height:340px;background:#dde8f2;position:relative}
   #mapa{position:absolute;inset:0;min-height:340px;z-index:1}
-  .mapa-botones{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+  .mapa-fila{position:absolute;left:10px;right:10px;z-index:1100;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+  .mapa-fila button,.mapa-fila a{pointer-events:auto}
+  .fila-top{top:10px}
+  .fila-bottom{bottom:10px;justify-content:flex-end}
   .mapa-sat-thumb{position:absolute;left:10px;bottom:10px;z-index:1100;width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(11,38,80,.4);cursor:pointer;padding:0;background-image:url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/59326/30297');background-size:cover;background-position:center}
   .mapa-sat-thumb.modo-mapa{background-image:url('https://tile.openstreetmap.org/17/59326/30297.png')}
-  .mapa-ruta{background:linear-gradient(135deg,var(--teal),#0e8a7a);color:#fff;border:none;border-radius:999px;padding:10px 16px;font:700 .82rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(18,122,110,.4);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+  .mapa-ruta{background:linear-gradient(135deg,var(--teal),#0e8a7a);color:#fff;border:none;border-radius:999px;padding:9px 14px;font:700 .76rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(18,122,110,.4);transition:transform .3s cubic-bezier(.32,.72,0,1);white-space:nowrap}
   .mapa-ruta:active{transform:scale(.94)}
   .mapa-msg{margin:8px 2px 0;font-size:.84rem;color:#33465a;display:none}
   .mapa-msg.visible{display:block}
   .mapa-msg a{color:var(--teal);font-weight:700}
   .leaflet-container{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  .mapa-centrar{position:static;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(11,38,80,.14);border-radius:999px;padding:8px 14px;font:600 .8rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--azul-osc);cursor:pointer;box-shadow:0 4px 14px rgba(11,38,80,.18);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+  .mapa-centrar{position:static;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(11,38,80,.14);border-radius:999px;padding:8px 14px;font:600 .8rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--azul-osc);cursor:pointer;box-shadow:0 4px 14px rgba(11,38,80,.18);transition:transform .3s cubic-bezier(.32,.72,0,1);white-space:nowrap}
   .mapa-centrar:active{transform:scale(.94)}
   .mapa-mini{display:inline-block;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(11,38,80,.14);border-radius:999px;padding:6px 11px;font:600 .72rem -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--azul-osc);cursor:pointer;box-shadow:0 4px 14px rgba(11,38,80,.18);text-decoration:none;transition:transform .3s cubic-bezier(.32,.72,0,1)}
   .mapa-mini:active{transform:scale(.94)}
@@ -452,6 +455,7 @@ header{
 }
    ============================================================ */
 </style>
+  <style>body{overflow-x:clip}</style>
 </head>
 <body>
 
@@ -705,13 +709,15 @@ header{
       <div class="mapa">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <div id="mapa" aria-label="Mapa de CENESPHE en San Pablo Huixtepec"></div>
+        <div class="mapa-fila fila-top">
+          <button type="button" class="mapa-ruta" id="mapa-ruta">🧭 Cómo llegar</button>
+          <button type="button" class="mapa-centrar" id="mapa-centrar">📍 Centrar en CENESPHE</button>
+        </div>
+        <div class="mapa-fila fila-bottom">
+          <button type="button" class="mapa-mini" id="mapa-full">⛶ Pantalla completa</button>
+          <a class="mapa-mini" id="mapa-abrir" href="https://www.google.com/maps?q=16.8092874,-96.7860398" target="_blank" rel="noopener">🗺️ Abrir en Maps</a>
+        </div>
         <button type="button" class="mapa-sat-thumb" id="mapa-satelite" aria-label="Cambiar a vista satélite" title="Satélite"></button>
-      </div>
-      <div class="mapa-botones">
-        <button type="button" class="mapa-ruta" id="mapa-ruta">🧭 Cómo llegar desde mi ubicación</button>
-        <button type="button" class="mapa-centrar" id="mapa-centrar">📍 Centrar en CENESPHE</button>
-        <button type="button" class="mapa-mini" id="mapa-full">⛶ Pantalla completa</button>
-        <a class="mapa-mini" id="mapa-abrir" href="https://www.google.com/maps?q=16.8092874,-96.7860398" target="_blank" rel="noopener">🗺️ Abrir en Google Maps</a>
       </div>
       <p class="mapa-msg" id="mapa-msg" aria-live="polite"></p>
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -1128,4 +1134,4 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 </body>
-        </html>
+  </html>
