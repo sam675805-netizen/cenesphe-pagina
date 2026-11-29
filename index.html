@@ -1013,7 +1013,7 @@ var fab=document.getElementById('chat-fab'),panel=document.getElementById('chat-
 
 function irSeccion(id,resaltar){
  var sec=document.getElementById(id);if(!sec)return;
- if(window.innerWidth<=760){if(cartPanel)cartPanel.classList.remove('abierto')}
+ if(window.innerWidth<=760){panel.classList.remove('abierto');if(cartPanel)cartPanel.classList.remove('abierto')}
  sec.scrollIntoView({behavior:'smooth',block:'start'});
  var alvo=resaltar?sec.querySelector(resaltar)||sec:sec;
  alvo.classList.remove('flash-seccion');void alvo.offsetWidth;alvo.classList.add('flash-seccion');
@@ -1107,7 +1107,8 @@ function procesar(raw0){
  var ch=r.slice(0,6).map(function(z){return{t:String(z.x.e.n).slice(0,44),cmd:'f:'+z.x.e.c}});ch.push({t:'🏠 Menú',cmd:'menu'});
  say('Encontré varios. ¿Cuál es?',ch)}
 
-fab.addEventListener('click',function(){panel.classList.toggle('abierto');if(panel.classList.contains('abierto')){if(!msgs.children.length)menu();input.focus()}});
+function alFinalChat(){msgs.scrollTop=msgs.scrollHeight}
+fab.addEventListener('click',function(){panel.classList.toggle('abierto');if(panel.classList.contains('abierto')){if(!msgs.children.length)menu();alFinalChat();setTimeout(alFinalChat,250);setTimeout(alFinalChat,900);input.focus()}});
 cerrar.addEventListener('click',function(){panel.classList.remove('abierto')});
 form.addEventListener('submit',function(e){e.preventDefault();var t=input.value.trim();if(!t)return;sayUser(t);input.value='';try{procesar(t)}catch(x){say('Algo falló de mi lado. Mejor te paso con el laboratorio.',[{t:'💬 WhatsApp',href:waLink('Hola, tengo una duda desde la página web de CENESPHE.')}])}});
 msgs.addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(!b)return;procesar(b.getAttribute('data-cmd'))});
@@ -1137,7 +1138,7 @@ document.getElementById('cita-cerrar').addEventListener('click',function(){citaM
 citaModal.addEventListener('click',function(e){if(e.target===citaModal)citaModal.classList.remove('abierto')});
 
 /* Los botones Cotizar de la página abren el asistente */
-document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();panel.classList.add('abierto');input.focus();if(!msgs.children.length)menu();
+document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();panel.classList.add('abierto');alFinalChat();setTimeout(alFinalChat,250);input.focus();if(!msgs.children.length)menu();
  if(!msgs.querySelector('.msg-cot')){var d=document.createElement('div');d.className='msg bot msg-cot';d.innerHTML='¿Qué estudio necesitas cotizar? Escríbelo aquí, por ejemplo: <code>precio glucosa</code> o <code>presupuesto de biometría, química sanguínea</code>.'+chipsHtml([{t:'🏠 Menú',cmd:'menu'}]);msgs.appendChild(d)}msgs.scrollTop=msgs.scrollHeight})});
 })();
 </script>
