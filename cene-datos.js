@@ -210,7 +210,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  function enriq(h){try{var u=new URL(h),t=u.searchParams.get('text')||'',p=lee();
   if(p.nom&&t.indexOf('Nombre:')<0)t+='\nNombre: '+p.nom;
   if(p.edad&&t.indexOf('Edad:')<0)t+='\nEdad: '+p.edad+' años';
-  if(t.indexOf('Teléfono:')<0)t+='\nTeléfono: (este número de WhatsApp)';
+  if(p.tel&&t.indexOf('Tel:')<0)t+='\nTel: '+p.tel;
   var es=p.est||estudiosConocidos();
   if(es&&t.indexOf('Estudios:')<0)t+='\nEstudios: '+es;
   if(t.indexOf('foto de mi hoja')<0)t+='\nTe mando la foto de mi hoja de estudios.';
@@ -221,9 +221,9 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  function rsOk(){var v=lee();var h=enriq(waLab('Hola, solicito el envío de mis resultados.'));
   say('📄 <b>Solicitud de resultados</b><br>Nombre: '+esc(v.nom||'')+'<br>Edad: '+esc(v.edad||'')+' años<br>Tel: '+esc(v.tel||'')+'<br>Estudios: '+esc(v.est||estudiosConocidos()||'los que te pidieron')+'<br>Toca el botón: se abre WhatsApp del laboratorio (951 651 6815) con tu solicitud lista. <b>Dentro de WhatsApp adjunta la foto de tu hoja de estudios</b>; el enlace solo lleva texto. El envío de resultados lo confirma el personal de CENESPHE.',[{t:'📄 Pedir mis resultados por WhatsApp',href:h},{t:'🏠 Menú',cmd:'menu'}]);rs=null}
  function rsInicia(){rs={paso:'inicio'};var p=lee();
-  if(p.nom&&p.edad){rsOk();return}
+  if(p.nom&&p.edad&&p.tel){rsOk();return}
   pd={cb:'rs',paso:'nombre'};say('📄 <b>Solicitar resultados</b><br>Escribe tu <b>nombre completo</b> abajo.<br><small>Tus datos solo van en tu mensaje de WhatsApp.</small>')}
- function pdListo(){guarda({nom:pd.nom,edad:pd.edad,est:pd.est||''});
+ function pdListo(){guarda({nom:pd.nom,edad:pd.edad,tel:pd.tel||'',est:pd.est||''});
   if(pd.cb==='rs'){pd=null;rsOk();return}
   var h=enriq(pd.href);pd=null;
   say('Listo. Toca el botón: se abre WhatsApp con tu mensaje ya lleno (nombre, edad, estudios y lo que pediste). <b>Dentro de WhatsApp adjunta la foto de tu hoja de estudios</b>; el enlace solo lleva texto.',[{t:'💬 Enviar por WhatsApp',href:h},{t:'🏠 Menú',cmd:'menu'}])}
@@ -276,7 +276,10 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     pd.nom=t;pd.paso='edad';say('Gracias, '+esc(t.split(' ')[0])+'. Ahora tu <b>edad</b> (en años).');return}
    if(pd.paso==='edad'){var ed=parseInt(t.replace(/\D/g,''),10);
     if(!ed||ed<1||ed>120){say('Escribe tu edad en años, por favor (ejemplo: 35).');return}
-    pd.edad=String(ed);
+    pd.edad=String(ed);pd.paso='tel';say('Ahora tu <b>teléfono a 10 dígitos</b> (así el laboratorio guarda tu registro).');return}
+   if(pd.paso==='tel'){var d4=t.replace(/\D/g,'');if(d4.length===12&&d4.indexOf('52')===0)d4=d4.slice(2);
+    if(d4.length!==10){say('El teléfono debe tener 10 dígitos. Escríbelo otra vez.');return}
+    pd.tel=d4;
     var con=estudiosConocidos();
     if(con){pd.est=con;pdListo()}else{pd.paso='estudios';say('¿Qué <b>estudios</b> te pidieron? Escríbelos aquí (o agrega estudios a tu cotización con el botón 🛒).')}return}
    if(pd.paso==='estudios'){if(t.trim().length<3){say('Escribe los estudios que te pidieron, por favor.');return}
@@ -287,7 +290,7 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
  },true);
  document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('#chat-msgs a.chip-as[href*="wa.me"]');
-  if(a){var p=lee();if(!(p.nom&&p.edad)){ev.preventDefault();ev.stopImmediatePropagation();pd={href:a.dataset.orig||a.href,paso:'nombre'};say('Para que el laboratorio te atienda sin volverte a preguntar: escribe tu <b>nombre completo</b> abajo.<br><small>Solo se incluye en tu mensaje de WhatsApp.</small>');return}
+  if(a){var p=lee();if(!(p.nom&&p.edad&&p.tel)){ev.preventDefault();ev.stopImmediatePropagation();pd={href:a.dataset.orig||a.href,paso:'nombre'};say('Para que el laboratorio te atienda sin volverte a preguntar: escribe tu <b>nombre completo</b> abajo.<br><small>Solo se incluye en tu mensaje de WhatsApp.</small>');return}
    a.href=enriq(a.dataset.orig||a.href);return}
   var b=ev.target.closest&&ev.target.closest('#chat-msgs [data-cmd]');if(!b)return;
   var c=b.getAttribute('data-cmd');
