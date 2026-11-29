@@ -379,7 +379,9 @@ window.CENE_PROMOS=window.CENE_DATOS.promos;
     d.appendChild(b);
    });
    m.appendChild(d);
-   if(typeof chipsHtml==='function')m.insertAdjacentHTML('beforeend',chipsHtml([{t:'🏠 Menú',cmd:'menu'}]));
+   var mc=document.createElement('div');mc.className='chips-as';
+   var mb=document.createElement('button');mb.type='button';mb.className='chip-as';mb.setAttribute('data-cmd','menu');mb.textContent='🏠 Menú';
+   mc.appendChild(mb);m.appendChild(mc);
   });
  }
  function carruselHU(){
