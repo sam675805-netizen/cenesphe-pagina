@@ -745,6 +745,7 @@ window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.i
 window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-01-07-reel.mp4'},
 {t:'Día del Químico',f:'2026-12-01',s:'saludos/dia-quimico-2026-marian-v3-720.mp4',sh:'CENESPHE: Día del Químico. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE por el Día del Químico y quiero información.'},
 {t:'Día del Químico',f:'2026-12-01',s:'saludos/dia-quimico-2026-raquel-angel.mp4',sh:'CENESPHE: Día del Químico. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE por el Día del Químico y quiero información.'},
+{t:'Día Mundial del Sida',f:'2026-12-01',s:'saludos/dia-mundial-sida-2026-vih-720.mp4',sh:'CENESPHE: Día Mundial del Sida. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE por el Día Mundial del Sida y quiero información.'},
 {t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-07.mp4'},
 {t:'Buenas tardes',f:'2026-11-24',s:'saludos/saludo-2026-11-24-15.mp4'},
 {t:'Buenas noches',f:'2026-11-24',s:'saludos/saludo-2026-11-24-20.mp4'},
@@ -1857,7 +1858,7 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
 #sp.min #sp-lstb{display:none}
 #sp.min #sp-minb svg{transform:rotate(180deg)}
 /* con el asistente abierto: la barra se esconde, el icono del header toma los controles; el audio sigue */
-#sp.chat-on{display:none}
+#sp{top:124px;bottom:auto;left:auto;right:8px;width:min(340px,calc(100vw - 16px))}@media(min-width:761px){#sp{top:92px;bottom:auto;left:auto;right:22px;width:420px}}#sp.min{left:auto;right:8px;width:min(236px,calc(100vw - 16px))}#sp-lista{top:100%;bottom:auto;margin:6px 0 0}#sp.chat-on{display:block}
 .sp-st{position:relative}
 .sp-hd{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #1b4f9c;color:#1b4f9c;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 12px rgba(11,38,80,.16);-webkit-tap-highlight-color:transparent}
 .sp-hd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2301,14 +2302,15 @@ function turnoHero(h){
  if(p&&p.catch)p.catch(function(){finVoz(h)});
  h.addEventListener('ended',function f(){h.removeEventListener('ended',f);if(!h.muted)setTimeout(function(){finVoz(h)},60)});
 }
-function gest(e){if(hecho||!e||!e.isTrusted)return;var enLogo=!!(e&&e.target&&e.target.closest&&e.target.closest('.hero-logo-wrap'));
- setTimeout(function(){if(hecho||so())return;
+function chatA(){var p=document.getElementById('chat-panel');return !!(p&&p.classList.contains('abierto'))}
+function gest(e){if(hecho||!e||!e.isTrusted||chatA())return;var enLogo=!!(e&&e.target&&e.target.closest&&e.target.closest('.hero-logo-wrap'));
+ setTimeout(function(){if(hecho||so()||chatA())return;
   var h=hero();
   if(enLogo)return;
   if(h&&!h.paused&&enVista()){hecho=true;turnoHero(h);setTimeout(function(){if(h.muted&&!h.ended){hecho=false}},400)}
  },70)}
 ['pointerdown','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,gest,true)});
-setInterval(function(){var h=hero();if(h&&!h.muted&&(!enVista()||so()||document.hidden)){h.muted=true;h.loop=unico()}},500);
+setInterval(function(){var h=hero();if(!enVista()&&!so())hecho=false;if(h&&!h.muted&&(!enVista()||so()||chatA()||document.hidden)){h.muted=true;h.loop=unico()}},500);
 })();
 </script>
 <script id="pm35-js">(function(){if(window.__pm35)return;window.__pm35=1;
