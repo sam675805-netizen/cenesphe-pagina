@@ -844,7 +844,7 @@ window.carruselCene=function(cfg){
  function playV(v){var so=document.getElementById('saludos-overlay');/*so-abierto-guard*/if(so&&getComputedStyle(so).display!=='none'&&!so.contains(v))return;if(window.ceneUsr&&window.ceneUsr(v))return;v.muted=!(ui&&!v.__mute);var b=v.parentElement.querySelector('.sl-snd');if(b)b.textContent=v.muted?'🔇':'🔊';
   var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;if(b)b.textContent='🔇';v.play().catch(function(){})})}
  function centro(){
-  var p=pos();pintaDots(p);[p-1,p,p+1].forEach(function(i){var c=tr.children[i],w=c&&c.querySelector('video');if(w&&w.preload!=='auto'){try{w.preload='auto'}catch(e){}}});
+  var p=pos();pintaDots(p);(vis?[p-1,p,p+1]:[]).forEach(function(i){var c=tr.children[i],w=c&&c.querySelector('video');if(w&&w.preload!=='auto'){try{w.preload='auto'}catch(e){}}});
   tr.querySelectorAll('.sl-slide').forEach(function(s){s.classList.remove('pausa')});
   [].forEach.call(tr.querySelectorAll('video'),function(v,k){if(k!==p&&!v.paused)v.pause()});
   var s=tr.children[p];if(!s||s.hasAttribute('data-clone'))return;
