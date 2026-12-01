@@ -886,7 +886,7 @@ window.carruselCene=function(cfg){
  /* Un solo video con sonido a la vez en toda la pagina */
  document.addEventListener('play',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO')return;
   if(v.parentElement&&v.parentElement.classList.contains('sl-box')&&v.closest('.sl-slide').hasAttribute('data-clone')){v.pause();return}
-  [].forEach.call(document.querySelectorAll('video'),function(o){if(o!==v&&!o.paused&&!o.classList.contains('hero-circ')&&!v.classList.contains('hero-circ'))o.pause()})},true);
+  [].forEach.call(document.querySelectorAll('video'),function(o){if(o!==v&&!o.paused&&!(o.classList.contains('hero-circ')&&o.muted)&&!(v.classList.contains('hero-circ')&&v.muted))o.pause()})},true);
  new IntersectionObserver(function(es){es.forEach(function(en){vis=en.isIntersecting;
   if(vis){centro()}else if(sec.id!=='saludos-carrusel'){[].forEach.call(tr.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})}})},{threshold:.35}).observe(sec);
  tr.scrollLeft=SOLO?0:paso();if(SOLO){dots.style.display='none';[bn,bp].forEach(function(b){if(b)b.style.display='none'})}centro();
@@ -2068,11 +2068,11 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
 
  /* un solo audio en toda la pagina: si suena otro video, este se pausa; si suena este, se pausan los demas */
  document.addEventListener('play',function(e){
-  var o=e.target;if(!o||o.tagName!=='VIDEO'||o.classList.contains('hero-circ'))return;
-  if(o===v){[].forEach.call(document.querySelectorAll('video'),function(x){if(x!==v&&!x.paused&&!x.classList.contains('hero-circ'))x.pause()})}
+  var o=e.target;if(!o||o.tagName!=='VIDEO'||(o.classList.contains('hero-circ')&&o.muted))return;
+  if(o===v){[].forEach.call(document.querySelectorAll('video'),function(x){if(x!==v&&!x.paused&&!(x.classList.contains('hero-circ')&&x.muted))x.pause()})}
   else if(!v.paused){v.pause()}
  },true);
- function otroSonando(){var so=document.getElementById('saludos-overlay');if(so&&getComputedStyle(so).display!=='none')return true;return [].some.call(document.querySelectorAll('video'),function(x){return x!==v&&!x.paused&&!x.ended&&(x.readyState>2||!x.muted)&&!x.closest('.mini-repro')&&!x.classList.contains('hero-circ')})}
+ function otroSonando(){var so=document.getElementById('saludos-overlay');if(so&&getComputedStyle(so).display!=='none')return true;return [].some.call(document.querySelectorAll('video'),function(x){return x!==v&&!x.paused&&!x.ended&&(x.readyState>2||!x.muted)&&!x.closest('.mini-repro')&&!(x.classList.contains('hero-circ')&&x.muted)})}
  /* primer toque en la pagina: activa el sonido del mini (el navegador no deja sonar antes) */
  function gesto(){
   if(st.gesto)return;
@@ -2285,6 +2285,29 @@ window.ceneExisten(hoy,function(h){if(!h.length)return;
 });
 })();
 
+</script>
+<script id="pm33-js">(function(){if(window.__pm33)return;window.__pm33=1;
+var hecho=false;
+function so(){var o=document.getElementById('saludos-overlay');return o&&getComputedStyle(o).display!=='none'}
+function hero(){return document.querySelector('.hero-circ')}
+function enVista(){var w=document.querySelector('.hero-logo-wrap');if(!w)return false;var r=w.getBoundingClientRect();var h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return h>=.5*r.height}
+function unico(){try{return window.CENE_SALUDOS.filter(window.ceneVisible).length<=1}catch(e){return true}}
+function finVoz(h){h.muted=true;h.loop=unico();if(h.ended||h.paused){try{h.currentTime=0}catch(e){}var p=h.play();if(p&&p.catch)p.catch(function(){})}}
+function turnoHero(h){
+ h.loop=false;try{h.currentTime=0}catch(e){}h.muted=false;
+ var p=h.play();
+ if(p&&p.catch)p.catch(function(){finVoz(h)});
+ h.addEventListener('ended',function f(){h.removeEventListener('ended',f);if(!h.muted)setTimeout(function(){finVoz(h)},60)});
+}
+function gest(e){if(hecho)return;var enLogo=!!(e&&e.target&&e.target.closest&&e.target.closest('.hero-logo-wrap'));
+ setTimeout(function(){if(hecho||so())return;
+  var h=hero();
+  if(enLogo)return;
+  if(h&&!h.paused&&enVista()){hecho=true;turnoHero(h)}
+ },70)}
+['pointerdown','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,gest,true)});
+setInterval(function(){var h=hero();if(h&&!h.muted&&(!enVista()||so()||document.hidden)){h.muted=true;h.loop=unico()}},500);
+})();
 </script>
 </body>
                                </html>
