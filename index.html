@@ -1965,7 +1965,8 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
   if(sg!==sigAnt){sigAnt=sg;st.items=L;
    st.queue=st.queue.filter(function(k){return L.some(function(x){return x.k===k})});
    if(!st.cur&&L.length){cargar(L[0],false)}
-   else if(L.length&&!st.gesto&&st.cur!==L[0].k&&v.currentTime<1.5){cargar(L[0],!v.paused,true)}
+   else if(L.length&&!st.gesto&&st.cur!==L[0].k&&(v.currentTime<1.5||(L[0].g==='Promociones'&&!window.__promoYa&&!st.queue.length&&!st.hist.length))){cargar(L[0],!v.paused,true)}
+   if(st.curItem&&st.curItem.g==='Promociones')window.__promoYa=1;
    pintaLista()}
   else{st.items=L}
   pintaTitulo();
@@ -2348,12 +2349,23 @@ setInterval(function(){
 },1500);
 })();
 </script>
-<style id="pm39-css">@media(max-width:760px){#servicios .grid.grid-3{align-items:flex-start}}@media(min-width:761px){#servicios .grid.grid-3{grid-auto-flow:dense}#servicios .grid.grid-3>.card:nth-child(2){grid-row:span 3}}</style><script id="pm36-js">window.__pm39=1;(function(){
+<style id="pm39-css">@media(max-width:760px){#servicios .grid.grid-3{align-items:flex-start}}@media(min-width:761px){#servicios .grid.grid-3{grid-auto-flow:dense}#servicios .grid.grid-3>.card:nth-child(2){grid-row:span 3}}</style><script id="pm40-js">(function(){if(window.__pm40)return;window.__pm40=1;
+function tr(){return document.getElementById('dest-track')}
+function enVista(){var t=tr();if(!t)return false;var h=document.querySelector('header'),hh=h?h.offsetHeight:0,r=t.getBoundingClientRect();var v=Math.min(r.bottom,innerHeight)-Math.max(r.top,hh);return r.height>0&&v>=.3*r.height}
+function ovAbierto(){var so=document.getElementById('saludos-overlay');return !!(so&&getComputedStyle(so).display!=='none')}
+function pausa(){var t=tr();if(!t)return;[].forEach.call(t.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})}
+function chequea(){if(document.hidden||ovAbierto()||!enVista())pausa()}
+setInterval(chequea,250);
+document.addEventListener('visibilitychange',chequea);
+addEventListener('scroll',chequea,{passive:true});
+addEventListener('hashchange',pausa);
+document.addEventListener('click',function(e){var t=tr();if(t&&e.target&&e.target.closest&&!t.contains(e.target)&&!e.target.closest('#sp'))setTimeout(chequea,350)},true);
+})();</script><script id="pm36-js">window.__pm39=1;(function(){
 if(document.getElementById('destacado'))return;
 var css='#destacado{background:#f4f8fb;padding:26px 0 18px}#destacado .dest-tit{font-family:Poppins,sans-serif;font-weight:800;color:var(--azul-osc);font-size:1.3rem;text-align:center;margin:0 0 4px}#destacado .dest-sub{text-align:center;color:#4a6478;font-size:.86rem;margin:0 0 14px}#dest-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 16px 10px;max-width:900px;margin:0 auto;box-sizing:border-box}#dest-track::-webkit-scrollbar{display:none}.dest-c{flex:0 0 140px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}.dest-c[hidden]{display:none}.dest-m{position:relative;width:140px;height:240px;border-radius:20px;overflow:hidden;background:#0b2a4a;box-shadow:0 6px 16px rgba(10,40,80,.18);cursor:pointer}.dest-m.ic{background:linear-gradient(160deg,var(--azul-osc),var(--teal));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;box-sizing:border-box}.dest-c:nth-child(3n+2) .dest-m.ic{background:linear-gradient(160deg,#0b5d7a,#1fae8a)}.dest-c:nth-child(3n) .dest-m.ic{background:linear-gradient(160deg,#16396b,#2b8fd1)}.dest-vs{position:absolute;inset:0;display:flex;transition:transform .35s}.dest-s{flex:0 0 100%;width:100%;height:100%}.dest-vid{width:100%;height:100%;object-fit:cover;display:block}.dest-ic{width:62px;height:62px;border-radius:50%;border:3px solid var(--menta);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14)}.dest-ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dest-t{font-weight:800;font-size:.95rem;line-height:1.15;text-align:center}.dest-dots{display:flex;gap:7px;height:12px;align-items:center}.dest-dots i{width:8px;height:8px;border-radius:50%;background:#b8c9d8;cursor:pointer;display:block}.dest-dots i.on{background:var(--azul-osc)}.dest-ver{border:0;border-radius:999px;background:var(--azul-osc);color:#fff;font-weight:800;font-size:.8rem;padding:7px 24px;cursor:pointer;font-family:inherit}';
 var st=document.createElement('style');st.id='dest-css';st.textContent=css;document.head.appendChild(st);
 var I={g:"<rect x='3' y='8' width='18' height='4' rx='1'/><path d='M12 8v13M5 12v9h14v-9M12 8c-2-4-6-3-5 0 .5 1.5 3 1 5 0zM12 8c2-4 6-3 5 0-.5 1.5-3 1-5 0z'/>",h:"<path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V21h14V9.5'/><path d='M9 21v-6h6v6'/>",p:"<path d='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/>",d:"<rect x='5' y='3' width='14' height='18' rx='2'/><path d='M9 8h6M9 12h6M9 16h4'/>",c:"<path d='M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z'/>",s:"<path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z'/>",e:"<path d='M10 2v6L4 20a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V2'/><path d='M8 2h8'/>",v:"<circle cx='12' cy='12' r='9'/><path d='M10 8l6 4-6 4z'/>"};
-var C=[['Promociones','g','promo-carrusel',[]],['Toma a domicilio sin costo','h','dom-carrusel',['salud/toma-muestras-domicilio.mp4']],['Cómo llegar','p','horario',['salud/como-llegar-cenesphe.mp4']],['Tus resultados, como prefieras','d','resultados',null],['Catálogo de estudios','c','catalogo',null],['Aprende sobre tu salud','s','salud-seccion',[]],['Prepárate para tu estudio','e','preparacion',null],['Saludos de hoy','v','saludos',[]]];
+var C=[['Promociones','g','promo-carrusel',[]],['Toma a domicilio sin costo','h','dom-carrusel',['salud/toma-muestras-domicilio.mp4']],['Cómo llegar','p','horario',['salud/como-llegar-cenesphe.mp4']],['Tus resultados, como prefieras','d','resultados',['salud/destacado-resultados-v1.mp4']],['Catálogo de estudios','c','catalogo',['salud/destacado-catalogo-v1.mp4']],['Aprende sobre tu salud','s','salud-seccion',[]],['Prepárate para tu estudio','e','preparacion',['salud/destacado-preparate-v2.mp4']],['Saludos de hoy','v','saludos',[]]];
 var sec=document.createElement('section');sec.id='destacado';
 var h='<div class="contenedor"><h2 class="dest-tit">Lo más destacado</h2><p class="dest-sub">Toca un video para verlo. «Ver» te lleva a la sección.</p></div><div id="dest-track" role="list">';
 C.forEach(function(c){h+='<div class="dest-c" role="listitem" data-d="'+c[2]+'"'+(c[2]==='saludos'?' hidden':'')+'><div class="dest-m ic"><span class="dest-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[c[1]]+'</svg></span><span class="dest-t">'+c[0]+'</span></div><div class="dest-dots"></div><button type="button" class="dest-ver">Ver</button></div>'});
