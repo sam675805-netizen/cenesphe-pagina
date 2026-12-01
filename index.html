@@ -2439,7 +2439,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  v.muted=false;v.__mute=false;var sb=b.querySelector('.sl-snd');if(sb)sb.textContent='\uD83D\uDD0A'},true);
 })();
 </script><style id="pm46-css">#horario .car-hu{align-items:stretch} #horario .car-hu>.panel:not(.ubi-video){display:flex;flex-direction:column;justify-content:center} #horario .car-hu>.mapa{min-height:100%} </style><style id="pm45-css">.vid-on{outline:2px solid rgba(31,174,138,.45);outline-offset:-2px}.vid-snd{outline:3px solid #1fae8a;outline-offset:-3px}.vid-note::after{content:"\266A";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:rgba(10,40,80,.65);color:#fff;font-size:13px;line-height:22px;text-align:center;pointer-events:none;z-index:5}</style><script id="pm45-js">(function(){if(window.__pm45)return;window.__pm45=1;
-function ok(v){return !v.closest('#dest-track')&&!v.closest('.mini-repro')&&!v.closest('#sp')&&!v.classList.contains('hero-circ')&&!v.closest('#saludos-overlay')}
+function ok(v){return !v.closest('#dest-track')&&!v.closest('.mini-repro')&&!v.closest('#sp')&&!v.classList.contains('hero-circ')}
 setInterval(function(){[].forEach.call(document.querySelectorAll('video'),function(v){if(!ok(v))return;var p=v.parentElement;if(!p)return;var on=!v.paused&&!v.ended&&v.readyState>0,snd=on&&!v.muted;p.classList.toggle('vid-on',on);p.classList.toggle('vid-snd',snd);p.classList.toggle('vid-note',snd&&getComputedStyle(p).position!=='static')})},400);
 })();</script><script id="pm36-js">window.__pm39=1;(function(){
 if(document.getElementById('destacado'))return;
