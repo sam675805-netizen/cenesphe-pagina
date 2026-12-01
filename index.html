@@ -882,6 +882,12 @@ window.carruselCene=function(cfg){
  tr.addEventListener('touchstart',pausar,{passive:true});
  tr.addEventListener('touchend',reanudar,{passive:true});
  document.addEventListener('visibilitychange',function(){if(document.hidden)pausar();else reanudar()});
+ /* pm24: mientras un video del carrusel se reproduce, el autoavance se detiene; reanuda cuando ya no hay ninguno en play */
+ var rep=0;
+ tr.addEventListener('play',function(ev){if(ev.target&&ev.target.tagName==='VIDEO'){rep++;pausar()}},true);
+ function finRep(ev){if(ev.target&&ev.target.tagName==='VIDEO'){rep=Math.max(0,rep-1);if(rep===0)reanudar()}}
+ tr.addEventListener('pause',finRep,true);
+ tr.addEventListener('ended',finRep,true);
  /* Un solo video con sonido a la vez en toda la pagina */
  document.addEventListener('play',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO')return;
   if(v.parentElement&&v.parentElement.classList.contains('sl-box')&&v.closest('.sl-slide').hasAttribute('data-clone')){v.pause();return}
@@ -1182,7 +1188,6 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
       </script>
       </div>
     </div>
-    <div id="ubi-carrusel" class="cene-car"><h2 class="sl-tit">Cómo llegar</h2><div class="sl-wrap"><button class="sl-btn sl-prev" id="ubi-prev" aria-label="Anterior">&#8249;</button><div class="sl-track" id="ubi-track"></div><button class="sl-btn sl-next" id="ubi-next" aria-label="Siguiente">&#8250;</button><div class="sl-dots" id="ubi-dots"></div></div></div>
   </div>
 </section>
 
@@ -2166,6 +2171,32 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
 #salud-seccion .sl-wrap{max-width:none;margin:0;padding:0 13px}
 @media(min-width:761px){#salud-seccion .sl-slide{flex-basis:calc(50% - 5px)}}
 </style>
+<style id="pm24-css">
+/* pm24: tarjeta del video como-llegar dentro del carrusel Horario/Ubicacion existente */
+.ubi-video video{width:100%;border-radius:12px;background:#0b2650;display:block;margin:6px 0 10px}
+@media(min-width:761px){.ubi-video{grid-column:1/-1;max-width:440px;margin:14px auto 0}}
+</style>
+<script id="pm24-js">
+/* pm24: el video como-llegar va en el carrusel Horario/Ubicacion (ficha + mapa); el carrusel separado se elimino */
+(function(){
+ function arma(){
+  if(document.querySelector(".ubi-video"))return true;
+  var hu=document.querySelector("#horario .horario-ubicacion");if(!hu)return false;
+  var movil=matchMedia("(max-width:760px)").matches;
+  var car=hu.querySelector(".car-hu");
+  if(movil&&!car)return false;
+  var card=document.createElement("div");card.className="panel ubi-video";
+  var wa="https://wa.me/529516516815?text="+encodeURIComponent("Hola, vi el video de cómo llegar a CENESPHE y quiero información.");
+  card.innerHTML="<h3>Cómo llegar al laboratorio</h3>"
+   +'<video src="salud/como-llegar-cenesphe.mp4" controls playsinline preload="metadata"></video>'
+   +'<a class="btn btn-azul" href="'+wa+'" target="_blank" rel="noopener">Preguntar por WhatsApp</a>';
+  if(car){var m1=car.querySelector(".mapa");car.insertBefore(card,m1||null)}
+  else{var m2=hu.querySelector(".mapa");hu.insertBefore(card,m2||null)}
+  return true;
+ }
+ var n=0;var t=setInterval(function(){if(arma()||++n>24)clearInterval(t)},300);
+})();
+</script>
 </body>
                                </html>
 
