@@ -2136,14 +2136,23 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
 @media(max-width:760px){#wa-menu{right:14px;bottom:76px}}
 </style>
 <script id="pm22-js">
+/* pm22b: toggle del menu en captura a nivel window (corre antes que el interceptor global wa.me de cene-datos.js, que llamaba stopImmediatePropagation y el menu nunca abria) */
 (function(){
  var flot=document.querySelector('.wa-flotante');if(!flot)return;
- var waSvg=flot.querySelector('svg')?flot.querySelector('svg').outerHTML:'';
- var telSvg='<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>';
- var menu=document.createElement('div');menu.id='wa-menu';
- menu.innerHTML='<a class="op-wa" href="'+flot.getAttribute('href')+'" target="_blank" rel="noopener"><i>'+waSvg+'</i>WhatsApp</a><a class="op-tel" href="tel:+529516516815"><i>'+telSvg+'</i>Llamar</a>';
- document.body.appendChild(menu);
- flot.addEventListener('click',function(e){e.preventDefault();menu.classList.toggle('abierto')});
+ var menu=document.getElementById('wa-menu');
+ if(!menu){
+  var waSvg=flot.querySelector('svg')?flot.querySelector('svg').outerHTML:'';
+  var telSvg='<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>';
+  menu=document.createElement('div');menu.id='wa-menu';
+  menu.innerHTML='<a class="op-wa" href="'+flot.getAttribute('href')+'" target="_blank" rel="noopener"><i>'+waSvg+'</i>WhatsApp</a><a class="op-tel" href="tel:+529516516815"><i>'+telSvg+'</i>Llamar</a>';
+  document.body.appendChild(menu);
+ }
+ window.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('.wa-flotante'):null;
+  if(!t)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  menu.classList.toggle('abierto');
+ },true);
  document.addEventListener('click',function(e){if(menu.classList.contains('abierto')&&!menu.contains(e.target)&&!flot.contains(e.target))menu.classList.remove('abierto')});
 })();
 </script>
