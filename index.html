@@ -594,8 +594,9 @@ header{
         <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Toma de muestras a domicilio</h3>
         <p>Sin costo adicional. Agenda por WhatsApp y vamos a tu casa en San Pablo Huixtepec y alrededores.</p>
-        <div id="dom-carrusel" class="cene-car"><h2 class="sl-tit" style="font-size:1.05rem;margin:12px 0 8px">Así es la toma de muestras a domicilio</h2><div class="sl-wrap"><button class="sl-btn sl-prev" id="dom-prev" aria-label="Anterior">&#8249;</button><div class="sl-track" id="dom-track"></div><button class="sl-btn sl-next" id="dom-next" aria-label="Siguiente">&#8250;</button><div class="sl-dots" id="dom-dots"></div></div></div>
+        
       </div>
+      <div class="card"><div id="dom-carrusel" class="cene-car"><h2 class="sl-tit" style="font-size:1.05rem;margin:12px 0 8px">Así es la toma de muestras a domicilio</h2><div class="sl-wrap"><button class="sl-btn sl-prev" id="dom-prev" aria-label="Anterior">&#8249;</button><div class="sl-track" id="dom-track"></div><button class="sl-btn sl-next" id="dom-next" aria-label="Siguiente">&#8250;</button><div class="sl-dots" id="dom-dots"></div></div></div></div>
       <div class="card">
         <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div>
         <h3>Certificados y estudios de ingreso</h3>
@@ -741,7 +742,8 @@ window.CENE_VOLS=[
  ]}
 ];
 window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.items}));
-window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-07.mp4'},
+window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-01-07.mp4'},
+{t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-07.mp4'},
 {t:'Buenas tardes',f:'2026-11-24',s:'saludos/saludo-2026-11-24-15.mp4'},
 {t:'Buenas noches',f:'2026-11-24',s:'saludos/saludo-2026-11-24-20.mp4'},
 {t:'Buenas tardes',f:'2026-11-25',s:'saludos/saludo-2026-11-25-15.mp4'},
@@ -907,7 +909,7 @@ function ceneInitCarruseles(){
    var hoy=LS.filter(window.ceneVisible);if(!hoy.length)return;
    window.ceneExisten(hoy,function(hay){if(!hay.length)return;
    e.preventDefault();ov.style.display='flex';document.body.style.overflow='hidden';
-   if(!ini){ini=true;carruselCene({sec:'saludos-carrusel',tr:'bd-track',dots:'bd-dots',prev:'bd-prev',next:'bd-next',list:LS})}
+   if(!ini){ini=true;carruselCene({sec:'saludos-carrusel',tr:'bd-track',dots:'bd-dots',prev:'bd-prev',next:'bd-next',list:hay})}
    });
   });
   var cerrar=function(){ov.style.display='none';document.body.style.overflow='';[].forEach.call(ov.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})};
@@ -2197,6 +2199,24 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
  var n=0;var t=setInterval(function(){if(arma()||++n>24)clearInterval(t)},300);
 })();
 </script>
+<style id="pm27-css">.hero-logo-wrap.tiene-saludo{cursor:pointer;-webkit-tap-highlight-color:transparent}.hero-logo-wrap.tiene-saludo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid #25d366;box-shadow:0 0 0 2px rgba(255,255,255,.9);pointer-events:none;z-index:2}.hero-logo-wrap .saludo-num{position:absolute;top:-2px;right:-2px;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;border-radius:17px;background:#25d366;color:#fff;font:800 1rem/28px Poppins,system-ui,sans-serif;text-align:center;border:3px solid #fff;z-index:3;pointer-events:none}@media (pointer:coarse) and (min-width:761px) and (max-width:1100px){.horario-ubicacion{display:block}.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}.car-hu::-webkit-scrollbar{display:none}.car-hu>.panel,.car-hu>.mapa,.car-hu>.panel.ubi-video{flex:0 0 calc(100% - 24px);scroll-snap-align:start;scroll-margin-left:12px;margin:0 12px;max-width:none;grid-column:auto;box-sizing:border-box}.car-hu>.mapa{min-height:340px}.car-hu .leaflet-container,.car-hu .leaflet-pane{touch-action:pan-x pan-y!important}.horario-ubicacion .car-puntos{display:flex;justify-content:center;gap:8px;margin:0 0 14px}.horario-ubicacion .car-puntos i{width:8px;height:8px;border-radius:50%;background:#c7d6e6}.horario-ubicacion .car-puntos i.on{background:var(--azul)}.mapa-volver{position:absolute;left:10px;top:86px;z-index:1100;background:rgba(255,255,255,.95);border:1px solid rgba(11,38,80,.2);border-radius:999px;padding:7px 12px;font:700 .8rem sans-serif;color:var(--azul-osc,#0b2650);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}}</style>
+<script id="pm27-js">(function(){
+ if(!matchMedia("(pointer:coarse) and (min-width:761px) and (max-width:1100px)").matches)return;
+ var hu=document.querySelector("#horario .horario-ubicacion");
+ if(!hu||hu.__car||hu.querySelector(".car-hu"))return;hu.__car=1;
+ var pan=hu.querySelector(".panel"),map=hu.querySelector(".mapa"),msg=hu.querySelector(".mapa-msg");
+ if(!pan||!map)return;
+ var pan2=document.createElement("div");pan2.className="panel panel-u";var mov=false;
+ [].slice.call(pan.children).forEach(function(el){if(!mov&&el.tagName==="H3"&&el.textContent.indexOf("Ubicación")>=0)mov=true;if(mov)pan2.appendChild(el)});
+ var h3u=pan2.querySelector("h3");if(h3u)h3u.style.marginTop="";
+ var c=document.createElement("div");c.className="car-hu";hu.insertBefore(c,msg||null);
+ c.appendChild(pan);c.appendChild(pan2);c.appendChild(map);
+ var bv=document.createElement("button");bv.type="button";bv.className="mapa-volver";bv.textContent="‹ Horario";
+ bv.addEventListener("click",function(){c.scrollTo({left:0,behavior:"smooth"})});map.appendChild(bv);
+ var d=document.createElement("div");d.className="car-puntos";d.innerHTML='<i class="on"></i><i></i><i></i>';hu.insertBefore(d,c.nextSibling);
+ setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}var lc=document.querySelector(".car-hu .leaflet-container");if(lc)lc.style.touchAction="pan-x pan-y"},900);
+})();
+(function(){var w=document.querySelector(".hero-logo-wrap");if(!w||!window.ceneVisible||!window.ceneExisten)return;var hoy=(window.CENE_SALUDOS||[]).filter(window.ceneVisible);if(!hoy.length)return;window.ceneExisten(hoy,function(h){if(!h.length)return;w.classList.add("tiene-saludo");w.setAttribute("role","button");w.setAttribute("tabindex","0");w.setAttribute("aria-label","Ver saludos de hoy ("+h.length+")");var b=document.createElement("span");b.className="saludo-num";b.textContent=h.length;w.appendChild(b);var go=function(){var m=document.querySelector(".marca");if(m)m.click()};w.addEventListener("click",go);w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})})})();</script>
 </body>
                                </html>
 
