@@ -743,6 +743,8 @@ window.CENE_VOLS=[
 ];
 window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.items}));
 window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-01-07-reel.mp4'},
+{t:'Día del Químico',f:'2026-12-01',s:'saludos/dia-quimico-2026-marian-v3-720.mp4',sh:'CENESPHE: Día del Químico. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE por el Día del Químico y quiero información.'},
+{t:'Día del Químico',f:'2026-12-01',s:'saludos/dia-quimico-2026-raquel-angel.mp4',sh:'CENESPHE: Día del Químico. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE por el Día del Químico y quiero información.'},
 {t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-07.mp4'},
 {t:'Buenas tardes',f:'2026-11-24',s:'saludos/saludo-2026-11-24-15.mp4'},
 {t:'Buenas noches',f:'2026-11-24',s:'saludos/saludo-2026-11-24-20.mp4'},
@@ -2294,7 +2296,7 @@ function enVista(){var w=document.querySelector('.hero-logo-wrap');if(!w)return 
 function unico(){try{return window.CENE_SALUDOS.filter(window.ceneVisible).length<=1}catch(e){return true}}
 function finVoz(h){h.muted=true;h.loop=unico();if(h.ended||h.paused){try{h.currentTime=0}catch(e){}var p=h.play();if(p&&p.catch)p.catch(function(){})}}
 function turnoHero(h){
- h.loop=false;try{h.currentTime=0}catch(e){}h.muted=false;
+ h.loop=false;try{h.currentTime=0}catch(e){}h.muted=false;[].forEach.call(document.querySelectorAll('video'),function(o){if(o!==h&&!o.paused)o.pause()});
  var p=h.play();
  if(p&&p.catch)p.catch(function(){finVoz(h)});
  h.addEventListener('ended',function f(){h.removeEventListener('ended',f);if(!h.muted)setTimeout(function(){finVoz(h)},60)});
@@ -2320,7 +2322,7 @@ function avanza(el){
  var k=el.children;if(k.length<2)return;
  var i=idx(el),base=k[0].offsetLeft,max=el.scrollWidth-el.clientWidth;
  var ni=(i+1)%k.length,x=k[ni].offsetLeft-base;
- if(x>max+4||el.scrollLeft>=max-4){ni=0;x=0}
+ if(x>max+4){if(el.scrollLeft<max-4){x=max}else{ni=0;x=0}}else if(el.scrollLeft>=max-4){ni=0;x=0}
  el.__auto=Date.now();
  el.scrollTo({left:x,behavior:'smooth'});
 }
