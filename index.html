@@ -527,6 +527,7 @@ header{
       <span><span class="nombre">CENESPHE</span><br><span class="lema-chico">Servir con calidez</span></span>
     </a>
     <div class="acciones-top">
+      <a class="tel" href="tel:+529516516815" aria-label="Llamar a CENESPHE"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg></a>
       <button class="cartop" id="cart-top" aria-label="Ver carrito de cotización"><svg viewBox="0 0 24 24"><path d="M7 4H4L3 6h2l2.6 9.6A2 2 0 0 0 9.5 17h8a2 2 0 0 0 1.9-1.4L21.3 8H6.2L5.6 5.4A1 1 0 0 0 4.6 4.6H7zm3 14.5a1.5 1.5 0 1 0 .01 3.01A1.5 1.5 0 0 0 10 18.5zm7.5 0a1.5 1.5 0 1 0 .01 3.01 1.5 1.5 0 0 0-.01-3.01z"/></svg><span class="cart-count" id="cart-count">0</span></button>
       <a class="cot" href="#cotizar" data-abrir-chat="cotizar" aria-label="Cotizar un estudio"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 6.8h7"/><path d="M12 9.3v9.2"/><path d="M14.7 11c-.4-.8-1.4-1.3-2.7-1.3-1.5 0-2.7.7-2.7 1.7 0 2.5 5.5 1.2 5.5 3.7 0 1-1.2 1.7-2.8 1.7-1.3 0-2.4-.5-2.8-1.4"/></svg></a>
       <a class="agd" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1dlJz2b3RdgxMzTUcAOy5ITs7HoZipqygAW9eASWixze6lsk-npLu6-MW4PAfOmjLfHpS3U1iP" target="_blank" rel="noopener" aria-label="Agendar cita"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 13v4M10 15h4"/></svg></a>
@@ -594,6 +595,7 @@ header{
         <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Toma de muestras a domicilio</h3>
         <p>Sin costo adicional. Agenda por WhatsApp y vamos a tu casa en San Pablo Huixtepec y alrededores.</p>
+        <div id="dom-carrusel" class="cene-car"><h2 class="sl-tit" style="font-size:1.05rem;margin:12px 0 8px">Así es la toma de muestras a domicilio</h2><div class="sl-wrap"><button class="sl-btn sl-prev" id="dom-prev" aria-label="Anterior">&#8249;</button><div class="sl-track" id="dom-track"></div><button class="sl-btn sl-next" id="dom-next" aria-label="Siguiente">&#8250;</button><div class="sl-dots" id="dom-dots"></div></div></div>
       </div>
       <div class="card">
         <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div>
@@ -638,7 +640,7 @@ header{
 #salud-seccion .sl-wrap{position:relative;max-width:560px;margin:0 auto}
 #salud-seccion .sl-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
 #salud-seccion .sl-track::-webkit-scrollbar{display:none}
-#salud-seccion .sl-slide{flex:0 0 100%;scroll-snap-align:start;background:#f4f8fb;border:1px solid #e2ecf4;border-radius:14px;padding:16px 12px;text-align:center;box-sizing:border-box}
+#salud-seccion .sl-slide{flex:0 0 92%;scroll-snap-align:center;background:#f4f8fb;border:1px solid #e2ecf4;border-radius:14px;padding:16px 12px;text-align:center;box-sizing:border-box}
 #salud-seccion .sl-nom{font-weight:800;color:var(--azul-osc);font-size:1.3rem;line-height:1.15}
 #salud-seccion .sl-ver{color:#6b7f93;font-size:.85rem;margin:2px 0 10px}
 #salud-seccion .sl-box{position:relative;background:#0b2650;border-radius:10px;aspect-ratio:9/16;width:100%;max-width:300px;margin:0 auto;overflow:hidden}
@@ -646,11 +648,42 @@ header{
 #salud-seccion .sl-snd{position:absolute;top:8px;left:8px;z-index:3;background:rgba(11,38,80,.78);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1.05rem;cursor:pointer}
 #salud-seccion .sl-pp{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:pointer;color:#fff;font-size:3rem;opacity:0;transition:opacity .2s}
 #salud-seccion .sl-slide.pausa .sl-pp{opacity:.9;background:rgba(11,38,80,.25)}
-#salud-seccion .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid #cfdeef;background:#fff;color:var(--azul);font-size:1.25rem;line-height:1;cursor:pointer;z-index:4}
+#salud-seccion .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid #cfdeef;background:#fff;color:var(--azul);font-size:1.25rem;line-height:1;cursor:pointer;z-index:4;display:none}
 #salud-seccion .sl-prev{left:-6px}#salud-seccion .sl-next{right:-6px}
-#salud-seccion .sl-dots{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
-#salud-seccion .sl-dots i{width:8px;height:8px;border-radius:50%;background:#c8d6e5;display:block}
-#salud-seccion .sl-dots i.on{background:var(--azul)}
+@media(min-width:761px){#salud-seccion .sl-btn{display:block}}
+#salud-seccion .sl-dots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+#salud-seccion .sl-dots i{width:7px;height:7px;border-radius:50%;background:#cfdeef;display:block;cursor:pointer}
+#salud-seccion .sl-dots i.on{background:var(--teal)}
+.cene-car{padding:14px 0 6px}
+.cene-car .sl-tit{font-family:'Poppins',sans-serif;font-weight:800;color:var(--azul-osc);font-size:1.4rem;text-align:center;margin:0 0 14px}
+.cene-car .sl-wrap{position:relative;max-width:560px;margin:0 auto}
+.cene-car .sl-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
+.cene-car .sl-track::-webkit-scrollbar{display:none}
+.cene-car .sl-slide{flex:0 0 92%;scroll-snap-align:center;background:#f4f8fb;border:1px solid #e2ecf4;border-radius:14px;padding:16px 12px;text-align:center;box-sizing:border-box}
+.cene-car .sl-nom{font-weight:800;color:var(--azul-osc);font-size:1.3rem;line-height:1.15}
+.cene-car .sl-ver{color:#6b7f93;font-size:.85rem;margin:2px 0 10px}
+.cene-car .sl-box{position:relative;background:#0b2650;border-radius:10px;aspect-ratio:9/16;width:100%;max-width:300px;margin:0 auto;overflow:hidden}
+.cene-car .sl-box video{width:100%;height:100%;object-fit:cover;display:block}
+.cene-car .sl-snd{position:absolute;top:8px;left:8px;z-index:3;background:rgba(11,38,80,.78);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1.05rem;cursor:pointer}
+.cene-car .sl-pp{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:pointer;color:#fff;font-size:3rem;opacity:0;transition:opacity .2s}
+.cene-car .sl-slide.pausa .sl-pp{opacity:.9;background:rgba(11,38,80,.25)}
+.cene-car .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid #cfdeef;background:#fff;color:var(--azul);font-size:1.25rem;line-height:1;cursor:pointer;z-index:4;display:none}
+.cene-car .sl-prev{left:-6px}.cene-car .sl-next{right:-6px}
+@media(min-width:761px){.cene-car .sl-btn{display:block}}
+.cene-car .sl-dots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cene-car .sl-dots i{width:7px;height:7px;border-radius:50%;background:#cfdeef;display:block;cursor:pointer}
+.cene-car .sl-dots i.on{background:var(--teal)}
+.acciones-top .tel{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1c6dd9}
+.acciones-top .tel svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2}
+#saludos-overlay{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center}
+#so-fondo{position:absolute;inset:0;background:rgba(10,20,30,.82)}
+#so-caja{position:relative;width:100%;max-width:430px;z-index:2}
+#so-cerrar{position:absolute;top:-42px;right:8px;background:none;border:0;color:#fff;font-size:32px;line-height:1;padding:6px;cursor:pointer;z-index:3}
+.cene-car .pm-acc{display:flex;justify-content:center;gap:14px;margin:0}
+.cene-car .pm-acc button{width:46px;height:46px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cene-car .pm-acc button:active{background:var(--teal);color:#fff}
+.cene-car .pm-acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cene-car .pc-cta{display:inline-block;background:var(--verde-wa);color:#fff;border-radius:999px;padding:13px 26px;font-size:1.05rem;font-weight:700;text-decoration:none;margin-top:12px}
 </style>
 <section id="salud-seccion"><div class="contenedor">
  <h2 class="sl-tit">Aprende sobre tu salud</h2>
@@ -663,34 +696,121 @@ header{
  </div>
 </div></section>
 <script id="pm13-js">
-/* Para agregar mas videos: anade una linea en CENE_SALUD con el nombre de la enfermedad y las rutas de sus videos (carpeta salud/). */
-/* Para agregar mas videos: anade la enfermedad dentro de su volumen (carpeta salud/). Si el volumen no existe, agrega otro bloque {n:'Volumen NN',items:[...]}. El carrusel y Ver todos se actualizan solos. */
+/* Datos y motor de carruseles CENESPHE (enfermedades, ubicacion, domicilio, saludos).
+   Enfermedades: anade la enfermedad dentro de su volumen (carpeta salud/); el carrusel y Ver todos se actualizan solos.
+   Saludos: sube el mp4 a saludos/ y agrega una linea en CENE_SALUDOS con su fecha f:'AAAA-MM-DD'; aparece solo ese dia y desaparece solo.
+   Visibilidad generica: cualquier video de cualquier carrusel admite f:'AAAA-MM-DD' (solo ese dia) u off:1 (oculto), sin editar codigo. */
 window.CENE_VOLS=[
  {n:'Volumen 01',items:[
-  {t:'Gota',v:['salud/salud-gota-a.mp4','salud/salud-gota-b.mp4']} /* 17 y 18 */
+  {t:"ERC",v:['salud/salud-erc-a.mp4','salud/salud-erc-b.mp4']}, /* 01 y 02 */
+  {t:"Hipertensión",v:['salud/salud-hipertension-a.mp4','salud/salud-hipertension-b.mp4']}, /* 03 y 04 */
+  {t:"Anemia",v:['salud/salud-anemia-a.mp4','salud/salud-anemia-b.mp4']}, /* 05 y 06 */
+  {t:"Hipotiroidismo",v:['salud/salud-hipotiroidismo-a.mp4','salud/salud-hipotiroidismo-b.mp4']}, /* 07 y 08 */
+  {t:"Dislipidemia",v:['salud/salud-dislipidemia-a.mp4','salud/salud-dislipidemia-b.mp4']}, /* 09 y 10 */
+  {t:"Infección urinaria",v:['salud/salud-infeccion-urinaria-a.mp4','salud/salud-infeccion-urinaria-b.mp4']}, /* 11 y 12 */
+  {t:"Diabetes tipo 2",v:['salud/salud-diabetes-tipo2-a.mp4','salud/salud-diabetes-tipo2-b.mp4']}, /* 13 y 14 */
+  {t:"Hígado graso",v:['salud/salud-higado-graso-a.mp4','salud/salud-higado-graso-b.mp4']}, /* 15 y 16 */
+  {t:"Gota",v:['salud/salud-gota-a.mp4','salud/salud-gota-b.mp4'],esc:1}, /* 17 y 18 */
+  {t:"Artritis reumatoide",v:['salud/salud-artritis-reumatoide-a.mp4','salud/salud-artritis-reumatoide-b.mp4']}, /* 19 y 20 */
+  {t:"Lupus",v:['salud/salud-lupus-a.mp4','salud/salud-lupus-b.mp4']}, /* 21 y 22 */
  ]},
  {n:'Volumen 02',items:[
-  {t:'Enfermedad cel\u00edaca',v:['salud/salud-celiaca-a.mp4','salud/salud-celiaca-b.mp4']}, /* 03 y 04 */
-  {t:'Pancreatitis',v:['salud/salud-pancreatitis-a.mp4','salud/salud-pancreatitis-b.mp4']}, /* 09 y 10 */
-  {t:'Dengue',v:['salud/salud-dengue-a.mp4','salud/salud-dengue-b.mp4']} /* 17 y 18 */
+  {t:"Gastritis",v:['salud/salud-gastritis-a.mp4','salud/salud-gastritis-b.mp4']}, /* 01 y 02 */
+  {t:"Enfermedad celíaca",v:['salud/salud-celiaca-a.mp4','salud/salud-celiaca-b.mp4'],esc:1}, /* 03 y 04 */
+  {t:"Hipertiroidismo",v:['salud/salud-hipertiroidismo-a.mp4','salud/salud-hipertiroidismo-b.mp4']}, /* 05 y 06 */
+  {t:"Osteoporosis",v:['salud/salud-osteoporosis-a.mp4','salud/salud-osteoporosis-b.mp4']}, /* 07 y 08 */
+  {t:"Pancreatitis",v:['salud/salud-pancreatitis-a.mp4','salud/salud-pancreatitis-b.mp4'],esc:1}, /* 09 y 10 */
+  {t:"Litiasis",v:['salud/salud-litiasis-a.mp4','salud/salud-litiasis-b.mp4']}, /* 11 y 12 */
+  {t:"Hepatitis B",v:['salud/salud-hepatitis-b-a.mp4','salud/salud-hepatitis-b-b.mp4']}, /* 13 y 14 */
+  {t:"Hepatitis C",v:['salud/salud-hepatitis-c-a.mp4','salud/salud-hepatitis-c-b.mp4']}, /* 15 y 16 */
+  {t:"Dengue",v:['salud/salud-dengue-a.mp4','salud/salud-dengue-b.mp4'],esc:1}, /* 17 y 18 */
+  {t:"Diarrea",v:['salud/salud-diarrea-a.mp4','salud/salud-diarrea-b.mp4']}, /* 19 y 20 */
+  {t:"SOP",v:['salud/salud-sop-a.mp4','salud/salud-sop-b.mp4']}, /* 21 y 22 */
  ]},
  {n:'Volumen 06',items:[
-  {t:'Amebiasis',v:['salud/salud-amebiasis-a.mp4','salud/salud-amebiasis-b.mp4']} /* 07 y 08 */
+  {t:"Von Willebrand",v:['salud/salud-von-willebrand-a.mp4','salud/salud-von-willebrand-b.mp4']}, /* 01 y 02 */
+  {t:"Feocromocitoma",v:['salud/salud-feocromocitoma-a.mp4','salud/salud-feocromocitoma-b.mp4']}, /* 03 y 04 */
+  {t:"Brucelosis",v:['salud/salud-brucelosis-a.mp4','salud/salud-brucelosis-b.mp4']}, /* 05 y 06 */
+  {t:"Amebiasis",v:['salud/salud-amebiasis-a.mp4','salud/salud-amebiasis-b.mp4'],esc:1}, /* 07 y 08 */
+  {t:"Chagas",v:['salud/salud-chagas-a.mp4','salud/salud-chagas-b.mp4']}, /* 09 y 10 */
+  {t:"Leptospirosis",v:['salud/salud-leptospirosis-a.mp4','salud/salud-leptospirosis-b.mp4']}, /* 11 y 12 */
+  {t:"Tuberculosis",v:['salud/salud-tuberculosis-a.mp4','salud/salud-tuberculosis-b.mp4']}, /* 13 y 14 */
+  {t:"C. difficile",v:['salud/salud-c-difficile-a.mp4','salud/salud-c-difficile-b.mp4']}, /* 15 y 16 */
+  {t:"Aldosteronismo",v:['salud/salud-aldosteronismo-a.mp4','salud/salud-aldosteronismo-b.mp4']}, /* 17 y 18 */
+  {t:"Cisticercosis",v:['salud/salud-cisticercosis-a.mp4','salud/salud-cisticercosis-b.mp4']}, /* 19 y 20 */
+  {t:"Filariasis",v:['salud/salud-filariasis-a.mp4','salud/salud-filariasis-b.mp4']}, /* 21 y 22 */
  ]}
 ];
-window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.items}));  
+window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.items}));
+window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-07.mp4'},
+{t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-15.mp4'},
+{t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-20.mp4'},
+{t:'Buenos días',f:'2026-11-25',s:'saludos/saludo-2026-11-25-15.mp4'},
+{t:'Buenos días',f:'2026-11-25',s:'saludos/saludo-2026-11-25-20.mp4'},
+{t:'Buenos días',f:'2026-11-26',s:'saludos/saludo-2026-11-26-07.mp4'},
+{t:'Buenos días',f:'2026-11-26',s:'saludos/saludo-2026-11-26-15.mp4'},
+{t:'Buenos días',f:'2026-11-26',s:'saludos/saludo-2026-11-26-20.mp4'},
+{t:'Buenos días',f:'2026-11-27',s:'saludos/saludo-2026-11-27-15.mp4'},
+{t:'Buenos días',f:'2026-11-27',s:'saludos/saludo-2026-11-27-20.mp4'},
+{t:'Buenos días',f:'2026-11-28',s:'saludos/saludo-2026-11-28-07.mp4'},
+{t:'Buenos días',f:'2026-11-28',s:'saludos/saludo-2026-11-28-15.mp4'},
+{t:'Buenos días',f:'2026-11-28',s:'saludos/saludo-2026-11-28-20.mp4'},
+{t:'Buenos días',f:'2026-11-29',s:'saludos/saludo-2026-11-29-07.mp4'},
+{t:'Buenos días',f:'2026-11-29',s:'saludos/saludo-2026-11-29-15.mp4'},
+{t:'Buenos días',f:'2026-11-29',s:'saludos/saludo-2026-11-29-20.mp4'},
+{t:'Buenos días',f:'2026-11-30',s:'saludos/saludo-2026-11-30-07.mp4'},
+{t:'Buenos días',f:'2026-11-30',s:'saludos/saludo-2026-11-30-15.mp4'},
+{t:'Buenos días',f:'2026-11-30',s:'saludos/saludo-2026-11-30-20.mp4'},
+{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-01-15.mp4'},
+{t:'Buenos días',f:'2026-12-02',s:'saludos/saludo-2026-12-02-07.mp4'},
+{t:'Buenos días',f:'2026-12-02',s:'saludos/saludo-2026-12-02-15.mp4'},
+{t:'Buenos días',f:'2026-12-03',s:'saludos/saludo-2026-12-03-15.mp4'},
+{t:'Buenos días',f:'2026-12-03',s:'saludos/saludo-2026-12-03-20.mp4'},
+{t:'Buenos días',f:'2026-12-04',s:'saludos/saludo-2026-12-04-07.mp4'},
+{t:'Buenos días',f:'2026-12-04',s:'saludos/saludo-2026-12-04-15.mp4'},
+{t:'Buenos días',f:'2026-12-04',s:'saludos/saludo-2026-12-04-20.mp4'},
+{t:'Buenos días',f:'2026-12-05',s:'saludos/saludo-2026-12-05-07.mp4'},
+{t:'Buenos días',f:'2026-12-05',s:'saludos/saludo-2026-12-05-15.mp4'},
+{t:'Buenos días',f:'2026-12-05',s:'saludos/saludo-2026-12-05-20.mp4'},
+{t:'Buenos días',f:'2026-12-06',s:'saludos/saludo-2026-12-06-07.mp4'},
+{t:'Buenos días',f:'2026-12-06',s:'saludos/saludo-2026-12-06-15.mp4'},
+{t:'Buenos días',f:'2026-12-06',s:'saludos/saludo-2026-12-06-20.mp4'},
+{t:'Buenos días',f:'2026-12-07',s:'saludos/saludo-2026-12-07-07.mp4'},
+{t:'Buenos días',f:'2026-12-07',s:'saludos/saludo-2026-12-07-15.mp4'},
+{t:'Buenos días',f:'2026-12-07',s:'saludos/saludo-2026-12-07-20.mp4'},
+{t:'Buenos días',f:'2026-12-08',s:'saludos/saludo-2026-12-08-07.mp4'},
+{t:'Buenos días',f:'2026-12-08',s:'saludos/saludo-2026-12-08-15.mp4'},
+{t:'Buenos días',f:'2026-12-08',s:'saludos/saludo-2026-12-08-20.mp4'},
+{t:'Buenos días',f:'2026-12-09',s:'saludos/saludo-2026-12-09-07.mp4'},
+{t:'Buenos días',f:'2026-12-09',s:'saludos/saludo-2026-12-09-15.mp4'},
+{t:'Buenos días',f:'2026-12-09',s:'saludos/saludo-2026-12-09-20.mp4'}];
+/* Carruseles CENESPHE (enfermedades, ubicación, domicilio, saludos): mismas reglas que el de promos (láminas vecinas visibles, cinta continua, último->primero hacia adelante, swipe/flechas/puntos, tap pausa, un solo audio).
+   Visibilidad genérica por datos: cualquier video de cualquier carrusel puede llevar f:'AAAA-MM-DD' (se muestra solo ese día) u off:1 (oculto); sin edición manual. */
+window.ceneVisible=window.ceneVisible||function(it){if(!it)return false;if(it.off)return false;if(it.f){var d=new Date(),p=function(n){return('0'+n).slice(-2)};if(it.f!==d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()))return false}return true};
+/* Existencia en vivo: un video solo entra a su carrusel/lista si el archivo ya esta en el repo (HEAD). Cache por sesion. */
+window.ceneExiste=window.ceneExiste||function(src){var c=window.__ceneExCache||(window.__ceneExCache={});if(src in c)return c[src];c[src]=fetch(src,{method:'HEAD'}).then(function(r){return r.ok}).catch(function(){return false});return c[src]};
+window.ceneExisten=window.ceneExisten||function(list,cb){Promise.all(list.map(function(it){return window.ceneExiste(it.s)})).then(function(ok){cb(list.filter(function(_,i){return ok[i]}))})};
+/* Ver todos (pm19-js) lee CENE_VOLS: se filtran en vivo los videos que aun no existen; mientras tanto el boton queda oculto */
 (function(){
+ var vb=document.getElementById('vt-abrir');if(vb)vb.style.visibility='hidden';
+ Promise.all(window.CENE_VOLS.map(function(vol){return Promise.all(vol.items.map(function(it){return Promise.all(it.v.map(window.ceneExiste)).then(function(ok){it.v=it.v.filter(function(_,i){return ok[i]});return it.v.length>0})})).then(function(okI){vol.items=vol.items.filter(function(_,i){return okI})})})).then(function(){window.CENE_VOLS=window.CENE_VOLS.filter(function(v){return v.items.length});if(vb)vb.style.visibility=''});
+})();
+window.carruselCene=function(cfg){
  var BASE=window.CENE_SALUD_BASE||'';
- var sec=document.getElementById('salud-seccion'),tr=document.getElementById('salud-track'),dots=document.getElementById('sl-dots');
- var ui=false,usr=false,vis=false,idx=0,N=0,busy=false,tm=null;
+ var sec=document.getElementById(cfg.sec),tr=document.getElementById(cfg.tr),dots=document.getElementById(cfg.dots);
+ if(!sec||!tr||!dots)return;
+ var ui=false,usr=false,vis=false,st=null;
  addEventListener('pointerdown',function(){ui=true},{capture:true,passive:true});
- var L=[];window.CENE_SALUD.forEach(function(d){d.v.forEach(function(s,k){L.push({t:d.t,l:String.fromCharCode(65+k),s:BASE+s})})});
- N=L.length;
+ var L0=cfg.list.filter(window.ceneVisible);
+ if(!L0.length){sec.style.display='none';return}
+ window.ceneExisten(L0,function(L){
+ if(!L.length){sec.style.display='none';return}
+ var N=L.length;
  var SHI='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',DLI='<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>';
  function acciones(d,it){
   var url=new URL(it.s,location.href).href,pg=location.href.split('#')[0].split('?')[0];
-  var tx='CENESPHE: '+it.t+' (Video '+it.l+'). Aprende sobre tu salud. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815';
-  var fn='cenesphe-'+it.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-video-'+it.l.toLowerCase()+'.mp4';
+  var tx=it.sh;
+  var fn='cenesphe-'+it.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+(it.l?'-video-'+it.l.toLowerCase():'')+'.mp4';
   function blob(){return fetch(url).then(function(r){return r.blob()}).catch(function(){return null})}
   function bt(h,et,fx){var b=document.createElement('button');b.type='button';b.innerHTML=h;b.setAttribute('aria-label',et);b.title=et;b.addEventListener('click',function(e){e.stopPropagation();fx()});return b}
   var w=document.createElement('div');w.className='sl-acc';w.style.cssText='margin-top:12px;text-align:center';
@@ -700,64 +820,104 @@ window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.i
    window.open('https://wa.me/?text='+encodeURIComponent(tx+' '+pg),'_blank','noopener')})}));
   ac.appendChild(bt(DLI,'Descargar video',function(){blob().then(function(b){var u=b?URL.createObjectURL(b):url,a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();if(b)URL.revokeObjectURL(u)},1500)})}));
   var wa=document.createElement('a');wa.className='pc-cta';wa.target='_blank';wa.rel='noopener';wa.style.cssText='display:inline-block;margin-top:12px';
-  wa.href='https://wa.me/529516516815?text='+encodeURIComponent('Hola, vi el video de CENESPHE sobre '+it.t+' y quiero informaci\u00f3n.');wa.textContent='Preguntar por WhatsApp';
+  wa.href='https://wa.me/529516516815?text='+encodeURIComponent(it.wa);wa.textContent='Preguntar por WhatsApp';
   w.appendChild(ac);w.appendChild(wa);d.appendChild(w);
  }
  function slide(it,clone){
-  var d=document.createElement('div');d.className='sl-slide';if(clone)d.setAttribute('data-clone','1');
-  d.innerHTML='<div class="sl-nom"></div><div class="sl-ver"></div><div class="sl-box"><video playsinline muted preload="'+(clone?'metadata':'auto')+'" src="'+it.s+(clone?'#t=0.1':'')+'"></video><button type="button" class="sl-snd" aria-label="Activar o quitar sonido">\uD83D\uDD07</button><button type="button" class="sl-pp" aria-label="Pausar o reproducir">\u25B6</button></div>';
-  d.querySelector('.sl-nom').textContent=it.t;d.querySelector('.sl-ver').textContent='Video '+it.l;acciones(d,it);
+  var d=document.createElement('div');d.className='sl-slide';if(clone){d.setAttribute('data-clone','1');d.setAttribute('aria-hidden','true')}
+  d.innerHTML='<div class="sl-nom"></div><div class="sl-ver"'+(it.l?'':' style="display:none"')+'></div><div class="sl-box"><video playsinline muted loop preload="'+(clone?'metadata':'auto')+'" src="'+it.s+(clone?'#t=0.1':'')+'"></video><button type="button" class="sl-snd" aria-label="Activar o quitar sonido">🔇</button><button type="button" class="sl-pp" aria-label="Pausar o reproducir">▶</button></div>';
+  d.querySelector('.sl-nom').textContent=it.t;if(it.l)d.querySelector('.sl-ver').textContent='Video '+it.l;acciones(d,it);
   return d;
  }
  L.forEach(function(it){tr.appendChild(slide(it,false))});
+ /* Bucle infinito como promos: clon de la última al inicio y de la primera al final */
+ tr.insertBefore(slide(L[N-1],true),tr.firstChild);
  tr.appendChild(slide(L[0],true));
  dots.innerHTML=L.map(function(_,i){return '<i data-i="'+i+'"'+(i===0?' class="on"':'')+'></i>'}).join('');
- function step(){return tr.clientWidth+10}
- function vid(i){var s=tr.children[i];return s?s.querySelector('video'):null}
- function pos(){return Math.round(tr.scrollLeft/step())}
- function pintaDots(i){var a=dots.children;for(var k=0;k<a.length;k++)a[k].className=(k===(i%N))?'on':''}
- function pausaTodos(except){[].forEach.call(tr.querySelectorAll('video'),function(v){if(v!==except&&!v.paused)v.pause()})}
- function play(i){
-  var v=vid(i);if(!v||i>=N)return;
-  pausaTodos(v);
-  v.muted=!(ui&&!v.__mute);
-  var b=tr.children[i].querySelector('.sl-snd');if(b)b.textContent=v.muted?'\uD83D\uDD07':'\uD83D\uDD0A';
-  var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;if(b)b.textContent='\uD83D\uDD07';v.play().catch(function(){})});
+ function paso(){var sl=tr.querySelector('.sl-slide');return sl?sl.offsetWidth+10:tr.clientWidth}
+ function pos(){return Math.round(tr.scrollLeft/paso())}
+ function realIdx(p){if(p<=0)return N-1;if(p>=N+1)return 0;return p-1}
+ function pintaDots(p){var r=realIdx(p),a=dots.children;for(var k=0;k<a.length;k++)a[k].className=k===r?'on':''}
+ function playV(v){v.muted=!(ui&&!v.__mute);var b=v.parentElement.querySelector('.sl-snd');if(b)b.textContent=v.muted?'🔇':'🔊';
+  var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;if(b)b.textContent='🔇';v.play().catch(function(){})})}
+ function centro(){
+  var p=pos();pintaDots(p);
+  tr.querySelectorAll('.sl-slide').forEach(function(s){s.classList.remove('pausa')});
+  [].forEach.call(tr.querySelectorAll('video'),function(v,k){if(k!==p&&!v.paused)v.pause()});
+  var s=tr.children[p];if(!s||s.hasAttribute('data-clone'))return;
+  var v=s.querySelector('video');
+  if(v&&vis&&!usr){try{v.currentTime=0}catch(e){}playV(v)}
  }
- function activa(i,auto){
-  idx=i%N;pintaDots(idx);
-  tr.querySelectorAll('.sl-slide').forEach(function(s,k){s.classList.remove('pausa')});
-  [].forEach.call(tr.querySelectorAll('video'),function(v,k){if(k!==idx&&!v.paused)v.pause()});
-  if(vis&&!usr)play(idx);
+ /* Cinta continua suave, igual que promos */
+ var auto=true,gliding=false,raf=null,lastTs=0,vel=0,posF=0,resumeTimer=null;
+ var cinta=document.querySelector('.marquee .pista'),speed=55;
+ if(cinta){var cw=cinta.scrollWidth/2,cd=parseFloat(getComputedStyle(cinta).animationDuration)||0;if(cw&&cd)speed=cw/cd}
+ function setSnap(v){tr.style.scrollSnapType=v}
+ function glideStart(){if(gliding||!auto)return;setSnap('none');gliding=true;vel=0;lastTs=0;posF=tr.scrollLeft;raf=requestAnimationFrame(frame)}
+ function glideStop(){gliding=false;if(raf)cancelAnimationFrame(raf);raf=null}
+ function frame(ts){
+  if(!gliding)return;if(!lastTs)lastTs=ts;
+  var dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
+  var p=paso();vel+=(speed-vel)*Math.min(1,dt*4);posF+=vel*dt;var lw=N*p;
+  if(posF>=lw+p)posF-=lw;else if(posF<=0)posF+=lw;
+  tr.scrollLeft=posF;raf=requestAnimationFrame(frame);
  }
- function ir(i,smooth){busy=true;tr.style.scrollSnapType='none';tr.scrollTo({left:i*step(),behavior:smooth?'smooth':'auto'});
-  clearTimeout(tm);tm=setTimeout(fin,smooth?650:60)}
- function fin(){
-  var prev=idx,i=pos();
-  if(i>=N){tr.style.scrollSnapType='none';tr.scrollLeft=0;i=0}
-  tr.style.scrollSnapType='';busy=false;
-  if(i!==prev){var v=vid(i);try{v.currentTime=0}catch(e){}activa(i)}
- }
- tr.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(fin,140)},{passive:true});
- function sig(){ir(idx+1,true)}
- function ant(){ir(idx===0?0:idx-1,true)}
- document.getElementById('sl-next').addEventListener('click',function(){ui=true;usr=false;sig()});
- document.getElementById('sl-prev').addEventListener('click',function(){ui=true;usr=false;ant()});
- dots.addEventListener('click',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-i');if(i==null)return;ui=true;usr=false;ir(+i,true)});
+ function corrige(){var p=pos();if(p===0){setSnap('none');tr.scrollLeft=N*paso()}else if(p===N+1){setSnap('none');tr.scrollLeft=paso()}}
+ function pausar(){auto=false;glideStop();setSnap('x mandatory');clearTimeout(resumeTimer)}
+ function reanudar(){glideStop();setSnap('x mandatory');clearTimeout(resumeTimer);resumeTimer=setTimeout(function(){auto=true;glideStart()},7000)}
+ function irApos(p){setSnap('x mandatory');tr.scrollTo({left:p*paso(),behavior:'smooth'})}
+ tr.addEventListener('scroll',function(){centro();clearTimeout(st);st=setTimeout(function(){corrige();centro()},220)},{passive:true});
+ var bn=document.getElementById(cfg.next),bp=document.getElementById(cfg.prev);
+ if(bn)bn.addEventListener('click',function(){ui=true;usr=false;reanudar();var p=pos();irApos(p>=N?N+1:p+1)});
+ if(bp)bp.addEventListener('click',function(){ui=true;usr=false;reanudar();var p=pos();irApos(p<=1?0:p-1)});
+ dots.addEventListener('click',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-i');if(i==null)return;ui=true;usr=false;reanudar();irApos(+i+1)});
  tr.addEventListener('click',function(e){
   var s=e.target.closest('.sl-slide');if(!s)return;var v=s.querySelector('video');
   var sb=e.target.closest('.sl-snd');
-  if(sb){ui=true;v.muted=!v.muted;v.__mute=v.muted;sb.textContent=v.muted?'\uD83D\uDD07':'\uD83D\uDD0A';if(v.paused){usr=false;play(idx)}return}
-  if(e.target.closest('.sl-pp')||e.target.closest('video')){ui=true;if(v.paused){usr=false;play(idx);s.classList.remove('pausa')}else{usr=true;v.pause();s.classList.add('pausa')}}
+  if(sb){ui=true;v.muted=!v.muted;v.__mute=v.muted;sb.textContent=v.muted?'🔇':'🔊';if(v.paused){usr=false;playV(v)}return}
+  if(e.target.closest('.sl-pp')||e.target.closest('video')){ui=true;if(v.paused){usr=false;playV(v);s.classList.remove('pausa')}else{usr=true;v.pause();s.classList.add('pausa')}}
  });
- tr.addEventListener('ended',function(e){if(e.target.tagName==='VIDEO'&&!usr)sig()},true);
+ tr.addEventListener('pointerdown',pausar,{passive:true});
+ tr.addEventListener('pointerup',reanudar,{passive:true});
+ tr.addEventListener('pointercancel',reanudar,{passive:true});
+ tr.addEventListener('touchstart',pausar,{passive:true});
+ tr.addEventListener('touchend',reanudar,{passive:true});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)pausar();else reanudar()});
  /* Un solo video con sonido a la vez en toda la pagina */
  document.addEventListener('play',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO')return;
   if(v.parentElement&&v.parentElement.classList.contains('sl-box')&&v.closest('.sl-slide').hasAttribute('data-clone')){v.pause();return}
   [].forEach.call(document.querySelectorAll('video'),function(o){if(o!==v&&!o.paused)o.pause()})},true);
  new IntersectionObserver(function(es){es.forEach(function(en){vis=en.isIntersecting;
-  if(vis){if(!usr)play(idx)}else{pausaTodos(null)}})},{threshold:.35}).observe(sec);
-})();
+  if(vis){centro()}else{[].forEach.call(tr.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})}})},{threshold:.35}).observe(sec);
+ tr.scrollLeft=paso();centro();
+ setTimeout(function(){glideStart()},4500);
+ });
+};
+/* Instanciación diferida: los divs de ubi/saludos están DESPUÉS de este script en el documento */
+function ceneInitCarruseles(){
+ var L=[];window.CENE_SALUD.forEach(function(d){d.v.forEach(function(s,k){var l=String.fromCharCode(65+k);
+  L.push({t:d.t,l:l,s:s,sh:'CENESPHE: '+d.t+' (Video '+l+'). Aprende sobre tu salud. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE sobre '+d.t+' y quiero información.'})})});
+ carruselCene({sec:'salud-seccion',tr:'salud-track',dots:'sl-dots',prev:'sl-prev',next:'sl-next',list:L});
+ carruselCene({sec:'ubi-carrusel',tr:'ubi-track',dots:'ubi-dots',prev:'ubi-prev',next:'ubi-next',list:[{t:'Cómo llegar al laboratorio',l:null,s:'salud/como-llegar-cenesphe.mp4',sh:'CENESPHE: cómo llegar al laboratorio. Esquina Valerio Trujano y Av. Juárez, San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815',wa:'Hola, vi el video de cómo llegar a CENESPHE y quiero información.'}]});
+ carruselCene({sec:'dom-carrusel',tr:'dom-track',dots:'dom-dots',prev:'dom-prev',next:'dom-next',list:[{t:'Toma de muestras a domicilio',l:null,s:'salud/toma-muestras-domicilio.mp4',sh:'CENESPHE: toma de muestras a domicilio SIN COSTO en San Pablo Huixtepec y alrededores. WhatsApp 951 651 6815',wa:'Hola, vi el video de CENESPHE sobre la toma de muestras a domicilio y quiero información.'}]});
+ /* Saludos del día al tocar el logo: overlay con su carrusel; sin saludo hoy, el logo hace lo de siempre */
+ var ov=document.getElementById('saludos-overlay'),logo=document.querySelector('.marca');
+ if(ov&&logo){
+  var LS=(window.CENE_SALUDOS||[]).map(function(x){x.t=x.t||'Buenos días';x.sh=x.sh||'CENESPHE te desea un excelente día. San Pablo Huixtepec, Oaxaca. WhatsApp 951 651 6815';x.wa=x.wa||'Hola, vi el saludo de CENESPHE y quiero información.';return x});
+  var ini=false;
+  logo.addEventListener('click',function(e){
+   var hoy=LS.filter(window.ceneVisible);if(!hoy.length)return;
+   window.ceneExisten(hoy,function(hay){if(!hay.length)return;
+   e.preventDefault();ov.style.display='flex';document.body.style.overflow='hidden';
+   if(!ini){ini=true;carruselCene({sec:'saludos-carrusel',tr:'bd-track',dots:'bd-dots',prev:'bd-prev',next:'bd-next',list:LS})}
+   });
+  });
+  var cerrar=function(){ov.style.display='none';document.body.style.overflow='';[].forEach.call(ov.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})};
+  document.getElementById('so-cerrar').addEventListener('click',cerrar);
+  document.getElementById('so-fondo').addEventListener('click',cerrar);
+ }
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ceneInitCarruseles)}else{ceneInitCarruseles()}
 </script>
 
 <style id="pm19-css">
@@ -1023,6 +1183,7 @@ window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.i
       </script>
       </div>
     </div>
+    <div id="ubi-carrusel" class="cene-car"><h2 class="sl-tit">Cómo llegar</h2><div class="sl-wrap"><button class="sl-btn sl-prev" id="ubi-prev" aria-label="Anterior">&#8249;</button><div class="sl-track" id="ubi-track"></div><button class="sl-btn sl-next" id="ubi-next" aria-label="Siguiente">&#8250;</button><div class="sl-dots" id="ubi-dots"></div></div></div>
   </div>
 </section>
 
@@ -1128,7 +1289,7 @@ window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.i
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
 (function(){
- var P=window.CENE_PROMOS||[],track=document.getElementById('pc-track');if(!track)return;
+ var P=(window.CENE_PROMOS||[]).filter(function(x){if(x.off)return false;if(!x.f)return true;var d=new Date(),pf=function(n){return('0'+n).slice(-2)};return x.f===d.getFullYear()+'-'+pf(d.getMonth()+1)+'-'+pf(d.getDate())}),track=document.getElementById('pc-track');if(!track)return;
  var WA_LAB='529516516815';
  function esc(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
  track.innerHTML=P.map(function(x){
@@ -1638,7 +1799,8 @@ setInterval(function(){var m=document.querySelector('.mini-repro');if(!m)return;
 },400);
 document.addEventListener('visibilitychange',function(){var m=document.querySelector('.mini-repro');if(m&&!document.hidden)m.classList.add('visible')});
 })();
-</script>\n<style id="pm17-css">#salud-seccion .pm-acc{display:flex;justify-content:center;gap:14px;margin:0}#salud-seccion .pm-acc button{width:46px;height:46px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}#salud-seccion .pm-acc button:active{background:var(--teal);color:#fff}#salud-seccion .pm-acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#salud-seccion .pc-cta{display:inline-block;background:var(--verde-wa);color:#fff;border-radius:999px;padding:13px 26px;font-size:1.05rem;font-weight:700;text-decoration:none;margin-top:12px}</style>
+</script>\n<div id="saludos-overlay"><div id="so-fondo"></div><div id="so-caja"><button id="so-cerrar" aria-label="Cerrar">&times;</button><div id="saludos-carrusel" class="cene-car"><h2 class="sl-tit" style="color:#fff">Saludos de CENESPHE</h2><div class="sl-wrap"><button class="sl-btn sl-prev" id="bd-prev" aria-label="Anterior">&#8249;</button><div class="sl-track" id="bd-track"></div><button class="sl-btn sl-next" id="bd-next" aria-label="Siguiente">&#8250;</button><div class="sl-dots" id="bd-dots"></div></div></div></div>
+<style id="pm17-css">#salud-seccion .pm-acc{display:flex;justify-content:center;gap:14px;margin:0}#salud-seccion .pm-acc button{width:46px;height:46px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}#salud-seccion .pm-acc button:active{background:var(--teal);color:#fff}#salud-seccion .pm-acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#salud-seccion .pc-cta{display:inline-block;background:var(--verde-wa);color:#fff;border-radius:999px;padding:13px 26px;font-size:1.05rem;font-weight:700;text-decoration:none;margin-top:12px}</style>
 </body>
                                </html>
 
