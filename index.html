@@ -2156,6 +2156,16 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
  document.addEventListener('click',function(e){if(menu.classList.contains('abierto')&&!menu.contains(e.target)&&!flot.contains(e.target))menu.classList.remove('abierto')});
 })();
 </script>
+<style id="pm23-css">
+/* pm23: el carrusel de enfermedades hereda EXACTAMENTE el ancho del de promos en TODOS los anchos (medido en vivo).
+   Cadena promos: .contenedor(1120px, padding 22px) > .banda-promo(borde 1px) > .promo-carrusel(padding 12px) = inset lateral 35px.
+   Aqui: mismo .contenedor + .sl-wrap padding 13px (12 del promo-carrusel + 1 del borde de banda que esta cadena no tiene) = mismo inset 35px.
+   Ademas slides al 50% en >=761px como .pc-slide. */
+#salud-seccion .contenedor{max-width:1120px;margin:0 auto;padding:0 22px}
+#salud-seccion .sl-tit{padding:0 13px}
+#salud-seccion .sl-wrap{max-width:none;margin:0;padding:0 13px}
+@media(min-width:761px){#salud-seccion .sl-slide{flex-basis:calc(50% - 5px)}}
+</style>
 </body>
                                </html>
 
