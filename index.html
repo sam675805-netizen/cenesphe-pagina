@@ -742,7 +742,7 @@ window.CENE_VOLS=[
  ]}
 ];
 window.CENE_SALUD=[].concat.apply([],window.CENE_VOLS.map(function(x){return x.items}));
-window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-01-07.mp4'},
+window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-01-07-reel.mp4'},
 {t:'Buenos días',f:'2026-11-24',s:'saludos/saludo-2026-11-24-07.mp4'},
 {t:'Buenas tardes',f:'2026-11-24',s:'saludos/saludo-2026-11-24-15.mp4'},
 {t:'Buenas noches',f:'2026-11-24',s:'saludos/saludo-2026-11-24-20.mp4'},
@@ -888,7 +888,7 @@ window.carruselCene=function(cfg){
   if(v.parentElement&&v.parentElement.classList.contains('sl-box')&&v.closest('.sl-slide').hasAttribute('data-clone')){v.pause();return}
   [].forEach.call(document.querySelectorAll('video'),function(o){if(o!==v&&!o.paused)o.pause()})},true);
  new IntersectionObserver(function(es){es.forEach(function(en){vis=en.isIntersecting;
-  if(vis){centro()}else{[].forEach.call(tr.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})}})},{threshold:.35}).observe(sec);
+  if(vis){centro()}else if(sec.id!=='saludos-carrusel'){[].forEach.call(tr.querySelectorAll('video'),function(v){if(!v.paused)v.pause()})}})},{threshold:.35}).observe(sec);
  tr.scrollLeft=SOLO?0:paso();if(SOLO){dots.style.display='none';[bn,bp].forEach(function(b){if(b)b.style.display='none'})}centro();
  setTimeout(function(){glideStart()},4500);
  });
@@ -2217,6 +2217,7 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
  setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}var lc=document.querySelector(".car-hu .leaflet-container");if(lc)lc.style.touchAction="pan-x pan-y"},900);
 })();
 (function(){var w=document.querySelector(".hero-logo-wrap");if(!w||!window.ceneVisible||!window.ceneExisten)return;var hoy=(window.CENE_SALUDOS||[]).filter(window.ceneVisible);if(!hoy.length)return;window.ceneExisten(hoy,function(h){if(!h.length)return;w.classList.add("tiene-saludo");w.setAttribute("role","button");w.setAttribute("tabindex","0");w.setAttribute("aria-label","Ver saludos de hoy ("+h.length+")");var b=document.createElement("span");b.className="saludo-num";b.textContent=h.length;w.appendChild(b);var go=function(){var m=document.querySelector(".marca");if(m)m.click()};w.addEventListener("click",go);w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})})})();</script>
+<style id="pm28-css">@media (pointer:coarse) and (min-width:761px) and (max-width:1100px){.car-hu>.panel.ubi-video{flex:0 0 min(320px,calc(100% - 24px))}.car-hu>.panel.ubi-video video{max-height:560px}}</style>
 </body>
                                </html>
 
