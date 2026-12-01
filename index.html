@@ -354,6 +354,12 @@
   .pc-slide .pc-precio .pm-b{order:2;margin:0;align-self:center}
   .pc-slide .pc-precio .pm-ah{order:3;align-self:center;background:#dcfce7;color:#166534;font:700 12px system-ui,sans-serif;padding:3px 8px;border-radius:999px;line-height:1.2}
   .pc-slide .pc-precio .pm-v{order:4;flex-basis:100%;text-align:center;margin-top:6px}
+  .pc-slide .pc-cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .pc-slide .pc-precio{font-size:5.2rem}
+  .pc-slide .pm-info{margin:8px 0 6px;padding:10px 12px;background:#f3f8fc;border:1px solid #e2ecf4;border-radius:14px;text-align:left;font:500 13.5px/1.35 system-ui,sans-serif;color:#33475b}
+  .pc-slide .pm-info div+div{margin-top:6px}
+  .pc-slide .pm-info b{color:var(--azul-osc);font-weight:700}
+  .pc-slide .pm-info .pm-cat{display:inline-block;background:#e6f6f3;color:#0f766e;font-weight:700;font-size:11.5px;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-bottom:6px}
   .pc-tit{font-family:'Poppins',sans-serif;font-weight:800;color:var(--azul-osc);font-size:1.05rem;margin-bottom:10px}
   .pc-wrap{position:relative}
   .pc-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
@@ -1218,6 +1224,7 @@ document.querySelectorAll('[data-abrir-chat]').forEach(function(a){a.addEventLis
 })();
 </script>
 <script>/* Ahorro calculado con los precios de los datos (normal menos promo), sin inventar */(function(){function f(){document.querySelectorAll('.pc-slide .pc-precio').forEach(function(p){if(p.querySelector('.pm-ah'))return;var r=p.querySelector('.pm-r');if(!r)return;var n=parseFloat((p.textContent.match(/\$\s*([\d,]+)/)||[])[1].replace(/,/g,'')),g=parseFloat(r.textContent.replace(/[^\d.]/g,''));if(!(g>n&&n>0))return;var s=document.createElement('span');s.className='pm-ah';s.textContent='Ahorras $'+(g-n)+' ('+Math.round((g-n)/g*100)+'%)';var v=p.querySelector('.pm-v');p.insertBefore(s,v||null)})}setInterval(f,1000);setTimeout(f,300)})();</script>
+<script>/* Datos del estudio en la lámina de promoción: solo lo que ya existe en el catálogo */(function(){var M=null;function mapa(){if(M)return M;var D=window.CENE_DATOS;if(!D||!D.est)return null;M={};D.est.forEach(function(e){if(e.p&&e.p.t==='promocion'){M[String(e.pn||e.n).replace(/\s*\(PROMO\)\s*$/,'')]=e}});return M}function fila(box,k,v){var d=document.createElement('div'),b=document.createElement('b');b.textContent=k+': ';d.appendChild(b);d.appendChild(document.createTextNode(v));box.appendChild(d)}function f(){var m=mapa();if(!m)return;document.querySelectorAll('.pc-slide').forEach(function(s){if(s.querySelector('.pm-info'))return;var n=s.querySelector('.pc-nom'),c=s.querySelector('.pc-cuerpo');if(!n||!c||!s.querySelector('.pc-precio'))return;var e=m[n.textContent.trim()];if(!e)return;var box=document.createElement('div');box.className='pm-info';if(e.cat){var g=document.createElement('span');g.className='pm-cat';g.textContent=e.cat;box.appendChild(g)}if(e.i)fila(box,'Incluye',e.i);if(e.m)fila(box,'Muestra',e.m);if(e.en)fila(box,'Resultados',e.en);if(e.pr&&e.pr.t)fila(box,'Preparación',e.pr.t);if(!box.children.length)return;var d=c.querySelector('.pc-desc');c.insertBefore(box,d?d.nextSibling:null)})}setInterval(f,1000);setTimeout(f,300)})();</script>
 </body>
                                </html>
 
