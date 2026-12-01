@@ -2072,7 +2072,7 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
   if(o===v){[].forEach.call(document.querySelectorAll('video'),function(x){if(x!==v&&!x.paused)x.pause()})}
   else if(!v.paused){v.pause()}
  },true);
- function otroSonando(){return [].some.call(document.querySelectorAll('video'),function(x){return x!==v&&!x.paused&&!x.ended&&x.readyState>2&&!x.closest('.mini-repro')})}
+ function otroSonando(){var so=document.getElementById('saludos-overlay');if(so&&getComputedStyle(so).display!=='none')return true;return [].some.call(document.querySelectorAll('video'),function(x){return x!==v&&!x.paused&&!x.ended&&x.readyState>2&&!x.closest('.mini-repro')})}
  /* primer toque en la pagina: activa el sonido del mini (el navegador no deja sonar antes) */
  function gesto(){
   if(st.gesto)return;
@@ -2218,6 +2218,7 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
 })();
 (function(){var w=document.querySelector(".hero-logo-wrap");if(!w||!window.ceneVisible||!window.ceneExisten)return;var hoy=(window.CENE_SALUDOS||[]).filter(window.ceneVisible);if(!hoy.length)return;window.ceneExisten(hoy,function(h){if(!h.length)return;w.classList.add("tiene-saludo");w.setAttribute("role","button");w.setAttribute("tabindex","0");w.setAttribute("aria-label","Ver saludos de hoy ("+h.length+")");var b=document.createElement("span");b.className="saludo-num";b.textContent=h.length;w.appendChild(b);var go=function(){var m=document.querySelector(".marca");if(m)m.click()};w.addEventListener("click",go);w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})})})();</script>
 <style id="pm28-css">@media (pointer:coarse) and (min-width:761px) and (max-width:1100px){.car-hu>.panel.ubi-video{flex:0 0 min(320px,calc(100% - 24px))}.car-hu>.panel.ubi-video video{max-height:560px}}</style>
+<style id="pm30-css">#saludos-carrusel .sl-snd{top:auto;left:auto;right:10px;bottom:10px;width:34px;height:34px;font-size:.95rem}</style>
 </body>
                                </html>
 
