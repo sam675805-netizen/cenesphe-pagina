@@ -2286,7 +2286,7 @@ window.ceneExisten(hoy,function(h){if(!h.length)return;
 })();
 
 </script>
-<script id="pm33-js">(function(){if(window.__pm33)return;window.__pm33=1;
+<script id="pm33-js" data-fix="pm34fix">(function(){if(window.__pm33)return;window.__pm33=1;
 var hecho=false;
 function so(){var o=document.getElementById('saludos-overlay');return o&&getComputedStyle(o).display!=='none'}
 function hero(){return document.querySelector('.hero-circ')}
@@ -2299,14 +2299,48 @@ function turnoHero(h){
  if(p&&p.catch)p.catch(function(){finVoz(h)});
  h.addEventListener('ended',function f(){h.removeEventListener('ended',f);if(!h.muted)setTimeout(function(){finVoz(h)},60)});
 }
-function gest(e){if(hecho)return;var enLogo=!!(e&&e.target&&e.target.closest&&e.target.closest('.hero-logo-wrap'));
+function gest(e){if(hecho||!e||!e.isTrusted)return;var enLogo=!!(e&&e.target&&e.target.closest&&e.target.closest('.hero-logo-wrap'));
  setTimeout(function(){if(hecho||so())return;
   var h=hero();
   if(enLogo)return;
-  if(h&&!h.paused&&enVista()){hecho=true;turnoHero(h)}
+  if(h&&!h.paused&&enVista()){hecho=true;turnoHero(h);setTimeout(function(){if(h.muted&&!h.ended){hecho=false}},400)}
  },70)}
 ['pointerdown','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,gest,true)});
 setInterval(function(){var h=hero();if(h&&!h.muted&&(!enVista()||so()||document.hidden)){h.muted=true;h.loop=unico()}},500);
+})();
+</script>
+<script id="pm35-js">(function(){if(window.__pm35)return;window.__pm35=1;
+var T=4500,PAUSA=8000,ult=0,cars=[];
+function usr(){ult=Date.now()}
+['pointerdown','touchstart','touchmove','wheel','keydown'].forEach(function(t){document.addEventListener(t,function(e){if(e.isTrusted)usr()},{capture:true,passive:true})});
+function enVista(el){var r=el.getBoundingClientRect(),h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return h>=.4*Math.min(r.height,innerHeight)&&h>0}
+function suena(el){return [].some.call(el.querySelectorAll('video'),function(v){return !v.paused&&!v.ended&&v.readyState>1})}
+function idx(el){var k=el.children,best=0,bd=1e9,sl=el.scrollLeft,base=k[0]?k[0].offsetLeft:0;for(var i=0;i<k.length;i++){var d=Math.abs((k[i].offsetLeft-base)-sl);if(d<bd){bd=d;best=i}}return best}
+function avanza(el){
+ var k=el.children;if(k.length<2)return;
+ var i=idx(el),base=k[0].offsetLeft,max=el.scrollWidth-el.clientWidth;
+ var ni=(i+1)%k.length,x=k[ni].offsetLeft-base;
+ if(x>max+4||el.scrollLeft>=max-4){ni=0;x=0}
+ el.__auto=Date.now();
+ el.scrollTo({left:x,behavior:'smooth'});
+}
+function reg(el){if(!el||el.__pm35)return;el.__pm35=1;cars.push(el)}
+function busca(){
+ reg(document.querySelector('#horario .car-hu'));
+ [].forEach.call(document.querySelectorAll('#servicios .grid-3,#resultados .grid-3,#contacto .contacto-grid'),function(e){if(e.scrollWidth>e.clientWidth+20)reg(e)});
+}
+setInterval(function(){
+ busca();
+ if(document.hidden)return;
+ var so=document.getElementById('saludos-overlay');if(so&&getComputedStyle(so).display!=='none')return;
+ if(Date.now()-ult<PAUSA)return;
+ cars.forEach(function(el){
+  if(!el.offsetParent||el.scrollWidth<=el.clientWidth+20)return;
+  if(!enVista(el)||suena(el))return;
+  if(Date.now()-(el.__auto||0)<T-300)return;
+  avanza(el);
+ });
+},1500);
 })();
 </script>
 </body>
