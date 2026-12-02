@@ -849,7 +849,7 @@ window.carruselCene=function(cfg){
   [].forEach.call(tr.querySelectorAll('video'),function(v,k){if(k!==p&&!v.paused)v.pause()});
   var s=tr.children[p];if(!s||s.hasAttribute('data-clone'))return;
   var v=s.querySelector('video');
-  if(v&&vis&&!usr){if(!(SOLO&&v.currentTime>0&&!v.ended)){try{v.currentTime=0}catch(e){}}playV(v)}
+  if(v&&vis&&!usr){if(v.__cen!==p){v.__cen=p;if(!(SOLO&&v.currentTime>0&&!v.ended)){try{v.currentTime=0}catch(e){}}}if(v.paused)playV(v)}
  }
  /* Cinta continua suave, igual que promos */
  var auto=true,gliding=false,raf=null,lastTs=0,vel=0,posF=0,resumeTimer=null;
@@ -2590,7 +2590,7 @@ if(wasPlay){m.estado.userPaused=false;var p=m.video.play();if(p&&p.catch)p.catch
 wasPlay=false}
 },250);
 })();</script>
-</body>
+<script id="pm52-js">/* pm52: el video centrado solo reinicia al cambiar de lamina; antes se reiniciaba en cada scroll del autoplay y quedaba congelado */</script></body>
 
                                </html>
 
