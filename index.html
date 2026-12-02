@@ -2574,7 +2574,24 @@ var n=0,tt=setInterval(function(){var t=document.getElementById("dest-track");
  if(++n>90)clearInterval(tt)},1000);
 })();</script>
 
+<script id="pm50-js">(function(){if(window.__pm50)return;window.__pm50=1;
+/* Saludos: mientras el overlay esta abierto, el reproductor flotante (#sp) se pausa y no se reanuda solo; al cerrar, vuelve si estaba sonando */
+var ov=document.getElementById('saludos-overlay');if(!ov)return;
+var abierto=false,wasPlay=false,prevUP=false;
+setInterval(function(){
+var a=getComputedStyle(ov).display!=='none';
+if(a===abierto)return;abierto=a;
+var m=window.ceneMini;if(!m||!m.video||!m.estado)return;
+if(a){prevUP=m.estado.userPaused;wasPlay=!m.video.paused;
+if(!m.video.paused)m.video.pause();
+m.estado.userPaused=true;
+}else{m.estado.userPaused=prevUP;
+if(wasPlay){m.estado.userPaused=false;var p=m.video.play();if(p&&p.catch)p.catch(function(){})}
+wasPlay=false}
+},250);
+})();</script>
 </body>
+
                                </html>
 
 
