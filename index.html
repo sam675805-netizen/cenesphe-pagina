@@ -539,6 +539,8 @@ header{
         <a href="#resultados">Resultados</a>
         <a href="#preparacion">Prepárate</a>
         <a href="#horario">Ubicación</a>
+        <a href="#sucursales">Sucursales</a>
+        <a href="#medicos" id="menu-medicos" style="display:none">Médicos</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <div class="menu-btns">
@@ -1189,6 +1191,39 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
   </div>
 </section>
 
+<style id="pm56-css">#sucursales .suc-card{max-width:540px;margin:0 auto;background:#fff;border:1px solid rgba(11,38,80,.10);border-radius:18px;padding:26px 24px;box-shadow:0 8px 24px rgba(11,38,80,.08)}#sucursales .suc-card h3{display:flex;align-items:center;gap:8px;color:#0b2650;margin:0 0 12px;font-size:19px}#sucursales .suc-card h3 svg{width:20px;height:20px;stroke:#1c6dd9;flex:none}#sucursales .suc-dir{color:#33475e;line-height:1.55;margin:0 0 14px;font-size:15px}#sucursales .suc-fila{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed rgba(11,38,80,.15);font-size:15px;color:#33475e}#sucursales .suc-fila strong{color:#0b2650;white-space:nowrap}#sucursales .suc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}</style><section id="sucursales" style="background:#edf4fa">
+  <div class="contenedor">
+    <div class="titulo-seccion reveal">
+      <div class="kicker">Cerca de ti</div>
+      <h2>Sucursales</h2>
+      <div class="raya"></div>
+      <p class="subh">Por ahora atendemos en una sola ubicación.</p>
+    </div>
+    <div class="reveal">
+      <div class="suc-card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sucursal San Pablo Huixtepec</h3>
+        <p class="suc-dir">Esquina Valerio Trujano y Av. Juárez,<br>Barrio San Antonio,<br>San Pablo Huixtepec, Zimatlán, Oaxaca</p>
+        <div class="suc-fila"><span>Lunes a domingo</span><strong>7:00 – 19:00</strong></div>
+        <div class="suc-fila"><span>Toma de muestras a domicilio</span><strong>Sin costo</strong></div>
+        <div class="suc-btns">
+          <a class="btn btn-azul" href="https://maps.app.goo.gl/P8hjCZTjE975R2tL8" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+de+CENESPHE." target="_blank" rel="noopener">WhatsApp 951 651 6815</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="medicos" style="display:none">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <div class="kicker">Equipo</div>
+      <h2>Médicos</h2>
+      <div class="raya"></div>
+    </div>
+    <div id="medicos-lista"></div>
+  </div>
+</section>
+<!-- pm56: seccion Sucursales con la unica direccion real; seccion Medicos lista pero oculta hasta tener los datos de Sam -->
 <section id="contacto" style="background:#edf4fa">
   <div class="contenedor">
     <div class="titulo-seccion reveal">
