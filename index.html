@@ -2590,7 +2590,27 @@ if(wasPlay){m.estado.userPaused=false;var p=m.video.play();if(p&&p.catch)p.catch
 wasPlay=false}
 },250);
 })();</script>
-<script id="pm52-js">/* pm52: el video centrado solo reinicia al cambiar de lamina; antes se reiniciaba en cada scroll del autoplay y quedaba congelado */</script></body>
+<script id="pm52-js">/* pm52: el video centrado solo reinicia al cambiar de lamina; antes se reiniciaba en cada scroll del autoplay y quedaba congelado */</script><style id="pm53-z">.car-fle{z-index:500}</style><style id="pm53-css">@media (pointer:coarse) and (min-width:761px) and (max-width:1100px){#horario .car-wrap{position:relative;min-width:0}#horario .car-fle{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:36px;height:36px;border-radius:50%;border:1px solid rgba(11,38,80,.18);background:rgba(255,255,255,.95);color:#0b2650;font:700 20px/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0 0 2px}#horario .car-fle.izq{left:2px}#horario .car-fle.der{right:2px}#horario .car-fle.off{opacity:.35}}</style><script id="pm53-js">(function(){if(window.__pm53)return;window.__pm53=1;
+/* Flechas del carrusel de paneles Horario/Ubicacion/Mapa/Como llegar en tablet (761-1100 tactil); en movil ya las pone cene-datos */
+var n=0,tt=setInterval(function(){
+var g=document.querySelector('#horario .car-hu');
+if(g&&!g.__pm53f){g.__pm53f=1;
+ if(!(g.parentElement&&g.parentElement.querySelector&&g.parentElement.querySelector('.car-fle'))){
+  var w=g.parentElement;if(!w)return;
+  var wrap=document.createElement('div');wrap.className='car-wrap';w.insertBefore(wrap,g);wrap.appendChild(g);
+  function paso(){var ch=g.children[0];return ch?ch.getBoundingClientRect().width+14:g.clientWidth}
+  var fi=document.createElement('button');fi.type='button';fi.className='car-fle izq';fi.setAttribute('aria-label','Tarjeta anterior');fi.textContent='‹';
+  var fd=document.createElement('button');fd.type='button';fd.className='car-fle der';fd.setAttribute('aria-label','Tarjeta siguiente');fd.textContent='›';
+  fi.addEventListener('click',function(){g.scrollTo({left:Math.max(0,g.scrollLeft-paso()),behavior:'smooth'})});
+  fd.addEventListener('click',function(){g.scrollTo({left:g.scrollLeft+paso(),behavior:'smooth'})});
+  function act(){var max=g.scrollWidth-g.clientWidth-2;fi.classList.toggle('off',g.scrollLeft<=2);fd.classList.toggle('off',g.scrollLeft>=max)}
+  g.addEventListener('scroll',function(){setTimeout(act,60)},{passive:true});
+  wrap.appendChild(fi);wrap.appendChild(fd);act();
+ }
+}
+if(++n>90)clearInterval(tt)},1000);
+})();</script>
+</body>
 
                                </html>
 
