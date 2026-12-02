@@ -811,4 +811,10 @@ function chatTocable(){
 
 
 /* Publicaciones programadas (pm60): cada pieza {tipo,t,s,v:[urls],pub:"AAAA-MM-DDTHH:MM:SS-06:00"} aparece a su hora. */
-window.CENE_PROGRAMADO=window.CENE_PROGRAMADO||[];
+window.CENE_PROGRAMADO=[
+{tipo:'promo',t:'Promoción Navidad: prueba de embarazo $50',s:'salud/promo-embarazo-2026-12-02.mp4',v:['salud/promo-embarazo-2026-12-02.mp4'],pub:'2026-12-02T10:00:00-06:00'},
+{tipo:'consejo',t:'Consejo: Sjögren, ¿anticuerpos negativos significa que tu resequedad no importa?',s:'salud/consejo-sjogren-2026-12-02.mp4',v:['salud/consejo-sjogren-2026-12-02.mp4'],pub:'2026-12-02T15:05:00-06:00'},
+{tipo:'promo',t:'Entre luces, nochebuenas y un cielo de ilusión…',s:'salud/post-navidad-2026-12-02.jpg',img:'salud/post-navidad-2026-12-02.jpg',pub:'2026-12-02T17:00:00-06:00'},
+{tipo:'capsula',t:'Cápsula: vitaminas, tu cuerpo necesita 13 vitaminas',s:'salud/capsula-vitaminas-2026-12-02.mp4',v:['salud/capsula-vitaminas-2026-12-02.mp4'],pub:'2026-12-02T20:00:00-06:00'},
+{tipo:'capsula',t:'Cápsula: infección estomacal, el norovirus',s:'salud/consejo-norovirus-2026-12-03.mp4',v:['salud/consejo-norovirus-2026-12-03.mp4'],pub:'2026-12-03T20:05:00-06:00'}
+];
