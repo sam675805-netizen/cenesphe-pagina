@@ -540,7 +540,7 @@ header{
         <a href="#preparacion">Prepárate</a>
         <a href="#horario">Ubicación</a>
         <a href="#sucursales">Sucursales</a>
-        <a href="#medicos" id="menu-medicos" style="display:none">Médicos</a>
+        <a href="#medicos" id="menu-medicos">Médicos</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <div class="menu-btns">
@@ -1191,7 +1191,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
   </div>
 </section>
 
-<style id="pm56-css">#sucursales .suc-card{max-width:540px;margin:0 auto;background:#fff;border:1px solid rgba(11,38,80,.10);border-radius:18px;padding:26px 24px;box-shadow:0 8px 24px rgba(11,38,80,.08)}#sucursales .suc-card h3{display:flex;align-items:center;gap:8px;color:#0b2650;margin:0 0 12px;font-size:19px}#sucursales .suc-card h3 svg{width:20px;height:20px;stroke:#1c6dd9;flex:none}#sucursales .suc-dir{color:#33475e;line-height:1.55;margin:0 0 14px;font-size:15px}#sucursales .suc-fila{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed rgba(11,38,80,.15);font-size:15px;color:#33475e}#sucursales .suc-fila strong{color:#0b2650;white-space:nowrap}#sucursales .suc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}</style><section id="sucursales" style="background:#edf4fa">
+<style id="pm56-css">#sucursales .suc-card,#medicos .suc-card{max-width:540px;margin:0 auto;background:#fff;border:1px solid rgba(11,38,80,.10);border-radius:18px;padding:26px 24px;box-shadow:0 8px 24px rgba(11,38,80,.08)}#sucursales .suc-card h3{display:flex;align-items:center;gap:8px;color:#0b2650;margin:0 0 12px;font-size:19px}#sucursales .suc-card h3 svg{width:20px;height:20px;stroke:#1c6dd9;flex:none}#sucursales .suc-dir{color:#33475e;line-height:1.55;margin:0 0 14px;font-size:15px}#sucursales .suc-fila{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed rgba(11,38,80,.15);font-size:15px;color:#33475e}#sucursales .suc-fila strong{color:#0b2650;white-space:nowrap}#sucursales .suc-btns,#medicos .suc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}</style><section id="sucursales" style="background:#edf4fa">
   <div class="contenedor">
     <div class="titulo-seccion reveal">
       <div class="kicker">Cerca de ti</div>
@@ -1213,14 +1213,14 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
     </div>
   </div>
 </section>
-<section id="medicos" style="display:none">
+<section id="medicos" style="background:#fff">
   <div class="contenedor">
     <div class="titulo-seccion">
       <div class="kicker">Equipo</div>
       <h2>Médicos</h2>
       <div class="raya"></div>
     </div>
-    <div id="medicos-lista"></div>
+    <div id="medicos-lista" class="reveal"><div class="suc-card"><p style="color:#33475e;line-height:1.55;font-size:15px;margin:0 0 8px">Estamos preparando el directorio de médicos que trabajan con CENESPHE.</p><p style="color:#33475e;line-height:1.55;font-size:15px;margin:0">Mientras tanto, cualquier duda o referencia la atendemos por WhatsApp.</p><div class="suc-btns"><a class="btn btn-wa" href="https://wa.me/529516516815?text=Hola%2C+quiero+informaci%C3%B3n+de+CENESPHE." target="_blank" rel="noopener">WhatsApp 951 651 6815</a></div></div></div>
   </div>
 </section>
 <!-- pm56: seccion Sucursales con la unica direccion real; seccion Medicos lista pero oculta hasta tener los datos de Sam -->
@@ -2651,7 +2651,7 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted||e.repeat)return
  var b=document.body;if(!b)return;
  try{b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(x){var ev=document.createEvent('Event');ev.initEvent('pointerdown',true,true);b.dispatchEvent(ev)}
 },true);
-})();</script></body>
+})();</script><!-- pm57: seccion Medicos visible con texto neutro, sin nombres, hasta que Sam de los datos --></body>
 
                                </html>
 
