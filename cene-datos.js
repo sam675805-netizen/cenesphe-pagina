@@ -809,3 +809,6 @@ function chatTocable(){
 })();
 
 
+
+/* Publicaciones programadas (pm60): cada pieza {tipo,t,s,v:[urls],pub:"AAAA-MM-DDTHH:MM:SS-06:00"} aparece a su hora. */
+window.CENE_PROGRAMADO=window.CENE_PROGRAMADO||[];
