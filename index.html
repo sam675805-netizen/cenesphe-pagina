@@ -2610,7 +2610,13 @@ if(g&&!g.__pm53f){g.__pm53f=1;
 }
 if(++n>90)clearInterval(tt)},1000);
 })();</script>
-</body>
+<script id="pm55-js">(function(){if(window.__pm55)return;window.__pm55=1;
+/* Voz por teclado: una tecla confiable cuenta como el primer toque para el sonido de los carruseles y el mini */
+document.addEventListener('keydown',function(e){if(!e.isTrusted||e.repeat)return;
+ var b=document.body;if(!b)return;
+ try{b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}catch(x){var ev=document.createEvent('Event');ev.initEvent('pointerdown',true,true);b.dispatchEvent(ev)}
+},true);
+})();</script></body>
 
                                </html>
 
