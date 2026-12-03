@@ -768,7 +768,7 @@ window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-
 {t:'Buenas tardes',f:'2026-11-30',s:'saludos/saludo-2026-11-30-15.mp4'},
 {t:'Buenas noches',f:'2026-11-30',s:'saludos/saludo-2026-11-30-20.mp4'},
 {t:'Buenos días',f:'2026-12-02',s:'saludos/saludo-2026-12-02-07.mp4'},
-{t:'Buenas tardes',f:'2026-12-02',s:'saludos/saludo-2026-12-02-15.mp4'}];
+{t:'Buenas tardes',f:'2026-12-02',s:'saludos/saludo-2026-12-02-15.mp4'},{t:'Buenos días',f:'2026-12-03',s:'saludos/saludo-2026-12-03-07.mp4'}];
 (function(){if(window.__pmEco)return;window.__pmEco=1;var P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){try{if(this.tagName==='VIDEO'&&this.classList.contains('pc-media')){var r=this.getBoundingClientRect();if(!r.width||!r.height){this.muted=true;this.pause();return Promise.resolve()}}}catch(e){}return P.apply(this,arguments)};setInterval(function(){[].forEach.call(document.querySelectorAll('video.pc-media'),function(x){if(!x.paused){var r=x.getBoundingClientRect();if(!r.width||!r.height){x.pause()}}})},400);var iv=setInterval(function(){var m=window.ceneMini,sp=document.getElementById('sp');if(!m||!m.estado||!sp)return;clearInterval(iv);m.estado.auto=false;m.estado.min=true;sp.classList.add('min');sp.classList.remove('lst')},300)})();
 /* Carruseles CENESPHE (enfermedades, ubicación, domicilio, saludos): mismas reglas que el de promos (láminas vecinas visibles, cinta continua, último->primero hacia adelante, swipe/flechas/puntos, tap pausa, un solo audio).
    Visibilidad genérica por datos: cualquier video de cualquier carrusel puede llevar f:'AAAA-MM-DD' (se muestra solo ese día) u off:1 (oculto); sin edición manual. */
