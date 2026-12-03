@@ -2265,10 +2265,10 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
  var pan=hu.querySelector(".panel"),map=hu.querySelector(".mapa"),msg=hu.querySelector(".mapa-msg");
  if(!pan||!map)return;
  var pan2=document.createElement("div");pan2.className="panel panel-u";var mov=false;
- [].slice.call(pan.children).forEach(function(el){if(!mov&&el.tagName==="H3"&&el.textContent.indexOf("Ubicación")>=0)mov=true;if(mov)pan2.appendChild(el)});
+
  var h3u=pan2.querySelector("h3");if(h3u)h3u.style.marginTop="";
  var c=document.createElement("div");c.className="car-hu";hu.insertBefore(c,msg||null);
- c.appendChild(pan);c.appendChild(pan2);c.appendChild(map);
+c.appendChild(pan);c.appendChild(map);
  var bv=document.createElement("button");bv.type="button";bv.className="mapa-volver";bv.textContent="‹ Horario";
  bv.addEventListener("click",function(){c.scrollTo({left:0,behavior:"smooth"})});map.appendChild(bv);
  var d=document.createElement("div");d.className="car-puntos";d.innerHTML='<i class="on"></i><i></i><i></i>';hu.insertBefore(d,c.nextSibling);
