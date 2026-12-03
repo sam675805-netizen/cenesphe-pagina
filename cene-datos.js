@@ -560,21 +560,25 @@ function chatTocable(){
   var mov=false;
   [].slice.call(pan.children).forEach(function(el){
    if(!mov&&el.tagName==='H3'&&el.textContent.indexOf('Ubicación')>=0)mov=true;
-   if(mov)pan2.appendChild(el);
+
   });
   var h3u=pan2.querySelector('h3');if(h3u)h3u.style.marginTop='';
   var st3=document.createElement('style');st3.textContent='@media(max-width:760px){'
    +'.car-hu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 6px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}'
    +'.car-hu::-webkit-scrollbar{display:none}'
    +'.car-hu>.panel,.car-hu>.mapa{flex:0 0 calc(100% - 24px);scroll-snap-align:start;scroll-margin-left:12px;margin:0 12px;box-sizing:border-box}'
-   +'.car-hu>.mapa{min-height:340px}'
++'.car-hu>.mapa{min-height:340px}'
+   +'#horario .car-hu>.panel:first-child{padding-top:16px;padding-bottom:16px}'
+   +'#horario .car-hu>.panel:first-child h3{margin-bottom:8px}'
+   +'#horario .car-hu>.panel:first-child h3:nth-of-type(2){margin-top:14px!important}'
+   +'#horario .car-hu>.panel:first-child .direccion{margin-bottom:10px}'
    +'.car-hu .leaflet-container,.car-hu .leaflet-pane{touch-action:pan-x pan-y!important}'
    +'.mapa-volver{position:absolute;left:10px;top:86px;z-index:1100;background:rgba(255,255,255,.95);border:1px solid rgba(11,38,80,.2);border-radius:999px;padding:7px 12px;font:700 .8rem sans-serif;color:var(--azul-osc,#0b2650);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}'
    +'}';
   document.head.appendChild(st3);
   var c=document.createElement('div');c.className='car-hu';
   hu.insertBefore(c,msg||null);
-  c.appendChild(pan);c.appendChild(pan2);c.appendChild(map);
+c.appendChild(pan);c.appendChild(map);
   var bv=document.createElement('button');bv.type='button';bv.className='mapa-volver';bv.textContent='‹ Horario';
   bv.addEventListener('click',function(){c.scrollTo({left:0,behavior:'smooth'})});
   map.appendChild(bv);
@@ -817,3 +821,4 @@ window.CENE_PROGRAMADO=[
 {tipo:'capsula',t:'Cápsula: vitaminas, tu cuerpo necesita 13 vitaminas',s:'salud/capsula-vitaminas-2026-12-02.mp4',v:['salud/capsula-vitaminas-2026-12-02.mp4'],pub:'2026-12-02T20:00:00-06:00'},
 {tipo:'capsula',t:'Cápsula: infección estomacal, el norovirus',s:'salud/consejo-norovirus-2026-12-03.mp4',v:['salud/consejo-norovirus-2026-12-03.mp4'],pub:'2026-12-03T20:05:00-06:00'}
 ];
+(function(){var iv=setInterval(function(){var m=window.ceneMini,sp=document.getElementById('sp');if(!m||!m.estado||!sp)return;clearInterval(iv);m.estado.auto=false;m.estado.min=true;sp.classList.add('min');sp.classList.remove('lst')},300)})();
