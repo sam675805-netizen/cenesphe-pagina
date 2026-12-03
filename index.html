@@ -1446,7 +1446,7 @@ track.addEventListener('click',function(e){var b=e.target.closest&&e.target.clos
     vel+=(speed-vel)*Math.min(1,dt*4);
     posF+=vel*dt;
     var lw=P.length*p;
-    if(posF>=lw+p)posF-=lw;
+var mx=Math.max(lw,Math.min(lw+p,track.scrollWidth-track.clientWidth));if(posF>=mx-.5)posF-=lw;
     else if(posF<=0)posF+=lw;
     track.scrollLeft=posF;
     raf=requestAnimationFrame(frame);
