@@ -770,7 +770,7 @@ window.CENE_SALUDOS=[{t:'Buenos días',f:'2026-12-01',s:'saludos/saludo-2026-12-
 {t:'Buenas tardes',f:'2026-11-30',s:'saludos/saludo-2026-11-30-15.mp4'},
 {t:'Buenas noches',f:'2026-11-30',s:'saludos/saludo-2026-11-30-20.mp4'},
 {t:'Buenos días',f:'2026-12-02',s:'saludos/saludo-2026-12-02-07.mp4'},
-{t:'Buenas tardes',f:'2026-12-02',s:'saludos/saludo-2026-12-02-15.mp4'},{t:'Buenos días',f:'2026-12-03',s:'saludos/saludo-2026-12-03-07.mp4'},{t:'Buenas tardes',f:'2026-12-03',s:'saludos/saludo-2026-12-03-15.mp4'},{t:'Buenas noches',f:'2026-12-03',s:'saludos/saludo-2026-12-03-20.mp4'}];
+{t:'Buenas tardes',f:'2026-12-02',s:'saludos/saludo-2026-12-02-15.mp4'},{t:'Buenos días',f:'2026-12-03',s:'saludos/saludo-2026-12-03-07.mp4'},{t:'Buenas tardes',f:'2026-12-03',s:'saludos/saludo-2026-12-03-15.mp4'},{t:'Buenas noches',f:'2026-12-03',s:'saludos/saludo-2026-12-03-20.mp4'},{t:'Buenos días',f:'2026-12-04',s:'saludos/saludo-2026-12-04-07.mp4'},{t:'Buenas tardes',f:'2026-12-04',s:'saludos/saludo-2026-12-04-15.mp4'},{t:'Buenas noches',f:'2026-12-04',s:'saludos/saludo-2026-12-04-20.mp4'}];
 /* Carruseles CENESPHE (enfermedades, ubicación, domicilio, saludos): mismas reglas que el de promos (láminas vecinas visibles, cinta continua, último->primero hacia adelante, swipe/flechas/puntos, tap pausa, un solo audio).
    Visibilidad genérica por datos: cualquier video de cualquier carrusel puede llevar f:'AAAA-MM-DD' (se muestra solo ese día) u off:1 (oculto); sin edición manual. */
 window.ceneVisible=window.ceneVisible||function(it){if(!it)return false;if(it.off)return false;if(it.f){var d=new Date(),p=function(n){return('0'+n).slice(-2)};if(it.f!==d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()))return false}return true};
