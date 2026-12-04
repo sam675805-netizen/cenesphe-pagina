@@ -812,7 +812,7 @@ window.carruselCene=function(cfg){
  }
  function slide(it,clone){
   var d=document.createElement('div');d.className='sl-slide';if(clone){d.setAttribute('data-clone','1');d.setAttribute('aria-hidden','true')}
-  d.innerHTML='<div class="sl-nom"></div><div class="sl-ver"'+(it.l?'':' style="display:none"')+'></div><div class="sl-box"><video playsinline muted'+(SOLO?'':' loop')+' preload="'+((clone||!SOLO)?'metadata':'auto')+'" src="'+it.s+(clone?'#t=0.1':'')+'"></video><button type="button" class="sl-snd" aria-label="Activar o quitar sonido">🔇</button><button type="button" class="sl-pp" aria-label="Pausar o reproducir">▶</button></div>';
+  d.innerHTML='<div class="sl-nom"></div><div class="sl-ver"'+(it.l?'':' style="display:none"')+'></div><div class="sl-box"><video playsinline muted'+(SOLO?'':' loop')+' preload="'+((clone||!SOLO)?'metadata':'auto')+'" src="'+it.s+'#t=0.1'+'"></video><button type="button" class="sl-snd" aria-label="Activar o quitar sonido">🔇</button><button type="button" class="sl-pp" aria-label="Pausar o reproducir">▶</button></div>';
   d.querySelector('.sl-nom').textContent=it.t;if(it.l)d.querySelector('.sl-ver').textContent='Video '+it.l;acciones(d,it);
   return d;
  }
