@@ -1334,7 +1334,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 </script>
 
 
-<script src="cene-datos.js?v=20261130z63"></script>
+<script src="cene-datos.js?v=20261207a"></script>
 <style>.mini-repro .mr-lista{max-height:78px;overflow:auto;display:flex;flex-direction:column;background:#0b2650}.mini-repro .mr-lista button{background:none;border:0;border-top:1px solid rgba(255,255,255,.18);color:#fff;font-size:.62rem;line-height:1.15;text-align:left;padding:5px 6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-repro .mr-lista button.on{background:#17a58f;font-weight:700}.mini-repro .mr-lista button.off{opacity:.5}.mini-repro.min .mr-lista{display:none}</style>
 <script>
 /* ===== Carrusel de promociones (datos en cene-datos.js: window.CENE_PROMOS) ===== */
@@ -1601,8 +1601,6 @@ function procesar(raw0){
    var encontrados=[];
    it2.forEach(function(z){var gz=grupo(z);if(gz){todo=false;ln.push('• '+esc(gz.n)+' ('+esc((gz.g.nombres||[]).join(', '))+'): precio por confirmar');return}
     var rr=busca(z),u1=unico(rr);
-    if(!u1&&rr.length){var mx=rr[0].s,con=rr.filter(function(w){return w.s===mx&&w.x.e.p&&w.x.e.p.mxn!=null});
-     if(con.length&&(con.length===1||con.every(function(w){return w.x.e.p.mxn===con[0].x.e.p.mxn}))){var ex=con.filter(function(w){return norm(w.x.e.n)===toks(z).join(' ')});u1=ex.length?ex[0]:con[0]}}
     if(!u1){todo=false;ln.push('• '+esc(z.slice(0,40))+': '+(rr.length?'hay varios con ese nombre, la química te confirma cuál':'no lo encuentro en el catálogo, la química te confirma'));return}
     var e3=u1.x.e,p3=e3.p;encontrados.push(String(e3.c));
     if(p3&&p3.mxn!=null){tot+=p3.mxn;ln.push('• '+esc(e3.n)+': $'+p3.mxn+' MXN')}else{todo=false;ln.push('• '+esc(e3.n)+': precio por confirmar')}});
