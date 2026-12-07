@@ -2130,7 +2130,7 @@ document.addEventListener('visibilitychange',function(){var m=document.querySele
   if(o===v){[].forEach.call(document.querySelectorAll('video'),function(x){if(x!==v&&!x.paused&&!(x.classList.contains('hero-circ')&&x.muted)&&!(x.classList.contains('dest-vid')&&x.muted))x.pause()})}
   else if(!v.paused){v.pause()}
  },true);
- function otroSonando(){var so=document.getElementById('saludos-overlay');if(so&&getComputedStyle(so).display!=='none')return true;return [].some.call(document.querySelectorAll('video'),function(x){return x!==v&&!x.paused&&!x.ended&&(!x.muted)&&!x.closest('.mini-repro')&&!(x.classList.contains('hero-circ')&&x.muted)&&!(x.classList.contains('dest-vid')&&x.muted)&&!(x.classList.contains('pc-media')&&x.muted)})}
+ function otroSonando(){var so=document.getElementById('saludos-overlay');if(so&&getComputedStyle(so).display!=='none')return true;return [].some.call(document.querySelectorAll('video'),function(x){return x!==v&&!x.paused&&!x.ended&&(!x.muted)&&!x.closest('.mini-repro')&&!(x.classList.contains('hero-circ')&&x.muted)&&!(x.classList.contains('dest-vid')&&x.muted)})}
  /* primer toque en la pagina: activa el sonido del mini (el navegador no deja sonar antes) */
  function gesto(e){if(e&&e.type==='pointerdown')return;
   window.__userG=1;
@@ -2677,4 +2677,5 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted||e.repeat)return
 })();</script><!-- pm57: seccion Medicos visible con texto neutro, sin nombres, hasta que Sam de los datos --></body>
 
                                </html>
-<!-- v2 -->
+<script id="pm-un-audio">/* Nunca dos audios a la vez: si el mini reproductor suena y cualquier otro video suena con volumen, el mini se pausa */(function(){function g(){var m=window.ceneMini,v=m&&m.video;if(!v||v.paused||v.muted)return;var o=[].some.call(document.querySelectorAll("video"),function(x){return x!==v&&!x.paused&&!x.ended&&!x.muted&&x.volume>0&&x.readyState>2&&!x.closest(".mini-repro")});if(o)v.pause()}["play","playing","volumechange"].forEach(function(e){document.addEventListener(e,g,true)});setInterval(g,300)})();</script>
+<!-- v3 -->
